@@ -88,14 +88,6 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ### [Unreleased]
 
-#### Fixed
-- Quick-add is no longer marked "Unavailable" on ordinary pages whose content
-  script is not injected in the current tab (typically a tab opened before the
-  extension was installed or updated). A missing probe receiver only means the
-  entry takes effect after a refresh, which the popup now hints below the
-  button; only protected schemes (`chrome:`, `chrome-extension:`, …) keep the
-  disabled state.
-
 ### [1.8.0] — 2026-11-24
 
 #### Added
@@ -136,11 +128,12 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
   format, so a JSON file exported from the userscript could not be imported
   into the extension. The shared `extractDomainsFromPayload` helper makes the
   parsing logic consistent and testable.
-- The popup no longer offers to whitelist a page the browser protects. Chrome
-  never injects content scripts on pages it owns end to end (Web Store,
-  `chrome://` internals, other extensions' pages, and similar), so such an
-  entry could never take effect. Quick-add is disabled there and the reason is
-  shown inline. Reported against the Web Store developer console.
+- Quick-add is no longer marked "Unavailable" on ordinary pages whose content
+  script is not injected in the current tab (typically a tab opened before the
+  extension was installed or updated). A missing probe receiver only means the
+  entry takes effect after a refresh, which the popup now hints below the
+  button; only protected schemes (`chrome:`, `chrome-extension:`, …) keep the
+  disabled state.
 
 ### [1.7.5] — 2026-10-24
 
