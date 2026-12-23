@@ -73,7 +73,7 @@ Force links to open in a new tab — only on sites you whitelist. One click adds
 
 Paste into **Store listings → Details for → Description**. Required for every
 language the package ships, minimum 250 and maximum 10,000 characters; the text
-below is 1,308 characters.
+below is 1,375 characters.
 
 ```text
 Open In New Tab opens links in new tabs on the websites you choose, so the page you are reading stays where it is.
@@ -92,7 +92,7 @@ Privacy
 No analytics, no tracking, and no account. Your domain list and preferences are stored by Microsoft Edge, and Edge may sync them across your signed-in devices. The developer has no access to that data.
 
 Requirements and limits
-Works in Microsoft Edge on Windows, macOS, and Linux. Browser-internal pages (edge://) and the Microsoft Edge Add-ons gallery are protected by the browser itself, so no extension can run there; the popup says so instead of offering an add that would never take effect.
+Works in Microsoft Edge on Windows, macOS, and Linux. It also works in other Chromium browsers that support Manifest V3. Browser-internal pages (edge://) and the Microsoft Edge Add-ons gallery are protected by the browser itself, so no extension can run there; the popup says so instead of offering an add that would never take effect.
 
 Source code and issue reports: https://github.com/shiroixw/OpenInNewTab
 ```
@@ -119,7 +119,7 @@ productivity
 
 ## Long description (Simplified Chinese)
 
-For the `zh-CN` row. 648 characters, inside the 250–10,000 range. Written for
+For the `zh-CN` row. 629 characters, inside the 250–10,000 range. Written for
 the locale rather than translated line by line: the terms follow the shipped
 `zh-CN` strings (`白名单`, `标签页`, `域名`, `弹窗`, `设置`, `工具栏`), and UI
 elements are quoted with the full-width corner brackets `「」` the Chinese UI
@@ -142,14 +142,14 @@ Open In New Tab 只在你指定的网站上，把链接改为在新标签页中�
 没有统计分析，没有跟踪，也不需要注册账号。白名单和偏好设置保存在 Microsoft Edge 里，登录后可能由 Edge 在你的设备之间同步，开发者无法访问这些数据。
 
 系统要求与限制
-适用于 Windows、macOS 和 Linux 上的 Microsoft Edge，也适用于 Chrome、Brave、Opera 等支持 Manifest V3 的 Chromium 系浏览器。浏览器内置页面（edge://）和 Microsoft Edge 加载项网站由浏览器本身保护，任何扩展都无法在其中运行；遇到这类页面时，弹窗会直接说明原因，而不是给出一个永远不会生效的「添加」。
+适用于 Windows、macOS 和 Linux 上的 Microsoft Edge，也适用于其他支持 Manifest V3 的 Chromium 系浏览器。浏览器内置页面（edge://）和 Microsoft Edge 加载项网站由浏览器本身保护，任何扩展都无法在其中运行；遇到这类页面时，弹窗会直接说明原因，而不是给出一个永远不会生效的「添加」。
 
 免费、开源，源码与问题反馈：https://github.com/shiroixw/OpenInNewTab
 ```
 
 ## Long description (Traditional Chinese)
 
-For the `zh-TW` row. 656 characters, inside the same range. Mirrors the
+For the `zh-TW` row. 637 characters, inside the same range. Mirrors the
 Simplified Chinese version fact for fact, in the register the `zh-TW` strings
 already use (`白名單`, `分頁`, `網域`, `擴充功能`, `設定`, `彈出介面`,
 `工具列`), and uses `其他`, never `其它`.
@@ -171,7 +171,7 @@ Open In New Tab 只在你指定的網站上，把連結改為在新分頁中開�
 沒有分析工具，沒有追蹤，也不需要註冊帳號。白名單和偏好設定保存在 Microsoft Edge 裡，登入後可能由 Edge 在你的裝置之間同步，開發者無法存取這些資料。
 
 系統需求與限制
-適用於 Windows、macOS 和 Linux 上的 Microsoft Edge，也適用於 Chrome、Brave、Opera 等支援 Manifest V3 的 Chromium 系瀏覽器。瀏覽器內建頁面（edge://）和 Microsoft Edge 附加元件網站由瀏覽器本身保護，任何擴充功能都無法在其中執行；遇到這類頁面時，彈出介面會直接說明原因，而不是給出一個永遠不會生效的「加入」。
+適用於 Windows、macOS 和 Linux 上的 Microsoft Edge，也適用於其他支援 Manifest V3 的 Chromium 系瀏覽器。瀏覽器內建頁面（edge://）和 Microsoft Edge 附加元件網站由瀏覽器本身保護，任何擴充功能都無法在其中執行；遇到這類頁面時，彈出介面會直接說明原因，而不是給出一個永遠不會生效的「加入」。
 
 免費、開源，原始碼與問題回報：https://github.com/shiroixw/OpenInNewTab
 ```
@@ -182,26 +182,14 @@ tabs, import and export, three theme options, three languages, no analytics or
 account, storage held by the browser and synced by the browser, protected
 internal pages and store gallery, free and open source.
 
-One intentional difference: the Chinese versions name Chrome, Brave, and Opera
-alongside Microsoft Edge, while the English text says only "Microsoft Edge".
-This is the broader claim, it is true (the package is Manifest V3, and the
-website FAQ already lists those browsers), and it is here because the Chinese
-sentence reads as incomplete without saying which other browsers work. The
-English description was left untouched as instructed; if strict parity is
-wanted later, extend the English sentence rather than narrowing the Chinese.
-
-Worth knowing before submitting: Edge's porting guide requires a Chrome
-extension's name and description to be rebranded to Microsoft Edge, and the
-developer policies say an extension "must not reference other browsers". Naming
-Chrome, Brave, and Opera in the requirements line is therefore a small, avoidable
-review risk — the reviewer is looking at a sentence that names Chrome in an Edge
-listing. The name and short description are clean, so this is the only place the
-word appears. If certification comes back with a rejection on that ground, the
-fix is to cut the clause to `也適用於其他支援 Manifest V3 的 Chromium 系瀏覽器`
-(Traditional) or `也适用于其他支持 Manifest V3 的 Chromium 系浏览器` (Simplified),
-which keeps the claim true and removes every other browser name. Do not
-pre-emptively delete it: the reviewer may well accept it, since the sentence is
-about compatibility rather than about another store.
+All three descriptions use the same compliant phrasing for the other browsers:
+`other Chromium browsers that support Manifest V3`, `其他支持 Manifest V3 的
+Chromium 系浏览器`, and `其他支援 Manifest V3 的 Chromium 系瀏覽器`. No other
+browser is named anywhere in the listing copy, which keeps the requirement line
+true — the package is Manifest V3 and runs in any Chromium browser that supports
+it — without tripping Edge's rules that a Chrome extension's description be
+rebranded to Microsoft Edge and that a listing "must not reference other
+browsers".
 
 ## Properties
 
@@ -282,9 +270,9 @@ shortly after submitting; it is a policy-text change, not a behaviour change.
 Edge requires a long description and a logo **for each language** in the
 package, not just one. All three descriptions now exist in this file:
 
-- `en` — 1,308 characters, above.
-- `zh-CN` — 648 characters, above.
-- `zh-TW` — 656 characters, above.
+- `en` — 1,375 characters, above.
+- `zh-CN` — 629 characters, above.
+- `zh-TW` — 637 characters, above.
 
 The manifest short descriptions are already localized and cannot substitute
 for these; they are a different, 132-character field.
