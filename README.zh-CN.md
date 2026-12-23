@@ -2,10 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-一个 Monorepo，提供两种白名单实现，强制链接在新标签页打开。**Chrome 扩展是主产品**；油猴脚本仍可用，但与扩展不在同一条发布轨道上。
-
--   **Chrome 扩展**：原生弹窗、选项页与 content script
--   **油猴脚本**：Tampermonkey / Greasemonkey 菜单 + 设置模态框
+![扩展弹窗把当前域名加入白名单，链接在新标签页中打开](store/screenshots/marketing/zh-CN/01-hero.png)
 
 📖 **[官方网站](https://open-in-new-tab.vercel.app/)** | 🧩 **[Chrome Web Store](https://chromewebstore.google.com/detail/open-in-new-tab/dncofijfkmdpjpidepjjicpmojdecgoo)** | 🎯 **[Greasy Fork 脚本](https://greasyfork.org/zh-CN/scripts/551033-open-in-new-tab)** | 🌟 **[在 GitHub 上点赞](https://github.com/shiroixw/OpenInNewTab)**
 
@@ -20,6 +17,11 @@
 5. **部分页面不在管辖范围** - Chrome 禁止扩展在应用商店与浏览器内置页面上运行，这些页面扩展保持静默，弹窗会说明原因
 
 **示例**：如果您将 `github.com` 添加到白名单，GitHub 上的所有链接都会在新标签页中打开。其他网站（如 Google、Twitter 等）将保持不变，除非您也将它们添加到白名单中。
+
+一个 Monorepo，提供两种白名单实现，强制链接在新标签页打开。**Chrome 扩展是主产品**；油猴脚本仍可用，但与扩展不在同一条发布轨道上。
+
+-   **Chrome 扩展**：原生弹窗、选项页与 content script
+-   **油猴脚本**：Tampermonkey / Greasemonkey 菜单 + 设置模态框
 
 ## 项目结构
 
