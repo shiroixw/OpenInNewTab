@@ -2,12 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-A monorepo with two whitelist-based implementations that force links to open
-in a new tab. **The Chrome extension is the primary product**; the Tampermonkey
-userscript remains available but is not on the same release track.
-
--   **Chrome Extension**: native popup, options page, and content script
--   **Userscript**: Tampermonkey / Greasemonkey menu + settings modal
+![The extension popup adding the current domain to the whitelist while a link opens in a second tab](store/screenshots/marketing/en/01-hero.png)
 
 📖 **[Official Website](https://open-in-new-tab.vercel.app/)** | 🧩 **[Chrome Web Store](https://chromewebstore.google.com/detail/open-in-new-tab/dncofijfkmdpjpidepjjicpmojdecgoo)** | 🎯 **[Greasy Fork Script](https://greasyfork.org/en/scripts/551033-open-in-new-tab)** | 🌟 **[Star on GitHub](https://github.com/shiroixw/OpenInNewTab)**
 
@@ -22,6 +17,13 @@ The whitelist-based approach means:
 5. **Some pages stay out of reach** - Chrome blocks extensions on the Web Store and browser-internal pages; the extension stays silent there and the popup explains why
 
 **Example**: If you add `github.com` to your whitelist, all links on GitHub will open in new tabs. Other websites like Google, Twitter, etc., will remain unchanged unless you also add them to the whitelist.
+
+A monorepo with two whitelist-based implementations that force links to open
+in a new tab. **The Chrome extension is the primary product**; the Tampermonkey
+userscript remains available but is not on the same release track.
+
+-   **Chrome Extension**: native popup, options page, and content script
+-   **Userscript**: Tampermonkey / Greasemonkey menu + settings modal
 
 ## Project Structure
 
