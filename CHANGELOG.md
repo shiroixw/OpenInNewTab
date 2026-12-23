@@ -88,6 +88,13 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ### [Unreleased]
 
+#### Changed
+- The store summary now leads with the whitelist behaviour — links open in a
+  new tab only on the sites you add, and nothing happens anywhere else — instead
+  of listing what the extension can do. Applied to all three store languages in
+  `extension/_locales/{en,zh_CN,zh_TW}/messages.json`; the English string is 131
+  of the 132 characters the store allows, and a test now enforces that limit.
+
 #### Fixed
 - The popup no longer promises "refresh to activate" on extension-store pages,
   where the browser blocks injection permanently. Chrome Web Store

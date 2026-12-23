@@ -4,7 +4,7 @@
         "description": "The name of the extension."
     },
     "extDesc": {
-        "message": "Force all links on selected websites to open in new tabs. Simply click the extension icon and add any website to your whitelist.",
+        "message": "Force links to open in a new tab — only on sites you whitelist. One click adds the current domain; everything else stays untouched.",
         "description": "The description of the extension."
     },
     "actionTitle": {
