@@ -33,6 +33,26 @@ const hardcodedErrorNotification =
     /showNotification\s*\(\s*(["'`])Error /
 
 describe("extension quality contracts", () => {
+    it("store summary stays within the 132-character listing limit", () => {
+        // `extDesc` is the manifest description, which is what the Chrome Web
+        // Store shows as the summary in search results. The store rejects a
+        // longer one, and the edit happens by hand in three JSON files, so the
+        // limit is asserted here instead of being rediscovered at upload time.
+        for (const locale of ["en", "zh_CN", "zh_TW"]) {
+            const messages = JSON.parse(
+                readFileSync(
+                    join(root, "extension/_locales", locale, "messages.json"),
+                    "utf8"
+                )
+            )
+            const length = [...messages.extDesc.message].length
+            assert.ok(
+                length <= 132,
+                `${locale} extDesc is ${length} characters (limit 132)`
+            )
+        }
+    })
+
     it("popup and options update the document language", () => {
         assert.match(popupScript, documentLangAssignment)
         assert.match(optionsScript, documentLangAssignment)

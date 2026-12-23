@@ -4,7 +4,7 @@
         "description": "The name of the extension."
     },
     "extDesc": {
-        "message": "强制在所选网站上的所有链接在新标签页中打开。只需点击扩展图标，并将任何网站添加到您的白名单中。",
+        "message": "只在你加入白名单的网站，让链接在新标签页打开，正在读的页面不会丢。一次点击加入当前域名，其它网站完全不受影响。",
         "description": "The description of the extension."
     },
     "actionTitle": {
