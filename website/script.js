@@ -228,6 +228,17 @@
             document.documentElement.setAttribute("lang", lang)
         }
 
+        function updateFooterCopyright(lang) {
+            const year = new Date().getFullYear()
+            document
+                .querySelectorAll('[data-i18n="footerCopyright"]')
+                .forEach((el) => {
+                    el.textContent = i18n.getText("footerCopyright", lang, {
+                        year,
+                    })
+                })
+        }
+
         function updateFooterReleaseVersion(lang) {
             const el = document.getElementById("footerReleaseVersion")
             if (!el) {
@@ -246,6 +257,7 @@
         function updateComplexElements(lang) {
             const t = translations[lang]
 
+            updateFooterCopyright(lang)
             updateFooterReleaseVersion(lang)
 
             const greasyForkUrl = `https://greasyfork.org/${i18n.greasyForkLangPrefix(lang)}/scripts/551033-open-in-new-tab`
@@ -262,17 +274,6 @@
                     text !== t.btnCopyFailed
                 ) {
                     btn.textContent = t.btnCopyLink
-                }
-            })
-
-            const codeHeaders = document.querySelectorAll(".code-header span")
-            codeHeaders.forEach((span) => {
-                if (
-                    span.textContent.includes("Download") ||
-                    span.textContent.includes("下载") ||
-                    span.textContent.includes("下載")
-                ) {
-                    span.textContent = t.installUserscriptDownload
                 }
             })
         }
@@ -339,19 +340,6 @@
     /**
      * Initialize all functionality when DOM is ready
      */
-    function updateCopyrightYear() {
-        const year = new Date().getFullYear()
-        const footerCopyright = document.getElementById("footerCopyright")
-        if (footerCopyright) {
-            const currentLang = document.documentElement.getAttribute("lang") || "en"
-            const isZh = currentLang.indexOf("zh") === 0
-            const suffix = isZh
-                ? " Open In New Tab. 基于 MIT 许可证发布。"
-                : " Open In New Tab. Released under MIT License."
-            footerCopyright.innerHTML = `&copy; ${year}${suffix}`
-        }
-    }
-
     function initialize() {
         initLanguageSystem()
         initThemeSystem()
@@ -360,7 +348,6 @@
         initSmoothScroll()
         initScrollAnimations()
         initNavbarScroll()
-        updateCopyrightYear()
     }
 
     if (document.readyState === "loading") {
