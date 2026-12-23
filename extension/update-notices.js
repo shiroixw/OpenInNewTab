@@ -26,6 +26,18 @@
  */
 
 const UPDATE_NOTICES = {
+    "1.8.1": {
+        showUpdateNotice: true,
+        en: {
+            title: "Store pages no longer ask for a refresh",
+        },
+        "zh-CN": {
+            title: "应用商店页面不再提示刷新",
+        },
+        "zh-TW": {
+            title: "商店頁面不再提示重新整理",
+        },
+    },
     "1.8.0": {
         showUpdateNotice: true,
         en: {
