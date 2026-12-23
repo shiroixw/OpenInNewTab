@@ -372,13 +372,32 @@ async function main() {
                 expectRestricted: true,
             },
             {
-                // The store blocks content scripts, but quick-add stays open
-                // like on any stale tab: only protected schemes disable the
-                // button, and a stored entry is harmless.
+                // A store gallery is the one https page whose missing content
+                // script is permanent, so the button must be disabled and no
+                // entry may be written. "Refresh to activate" would be a lie.
                 name: "chrome-web-store",
                 url: "https://chromewebstore.google.com/",
+                expectRestricted: true,
+                optional: true,
+            },
+            {
+                // The gallery host blocks every path, not just /webstore. This
+                // one does not redirect, so the assertion sees the real page.
+                // (A signed-out /webstore/devconsole redirects to
+                // accounts.google.com, which is an ordinary page where the
+                // content script does run — so the popup correctly offers Add.)
+                name: "chrome-web-store-host",
+                url: "https://chrome.google.com/chrome/",
+                expectRestricted: true,
+                optional: true,
+            },
+            {
+                // A non-gallery google.com page must stay usable: the rule is
+                // an explicit store list, not "google is special".
+                name: "ordinary-google",
+                url: "https://www.google.com/",
                 expectRestricted: false,
-                expectAdd: "chromewebstore.google.com",
+                expectAdd: "www.google.com",
                 optional: true,
             },
         ]

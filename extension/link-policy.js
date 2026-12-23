@@ -83,8 +83,7 @@ export function isHostAllowed(hostname, whitelist) {
 /**
  * Schemes of documents the browser never lets an extension script: internal
  * pages, other extensions' pages, and the viewer wrappers it serves for them.
- * Kept as a synchronous fast path; host denylists are not used — those rot as
- * store domains change across Chrome / Edge / Firefox.
+ * Kept as a synchronous fast path.
  */
 const RESTRICTED_SCHEMES = new Set([
     "about:",
@@ -97,6 +96,47 @@ const RESTRICTED_SCHEMES = new Set([
 ])
 
 /**
+ * Extension-store galleries that are ordinary https pages yet still refuse
+ * injection.
+ *
+ * Chrome and Edge hardcode a block on their own gallery: no extension may run
+ * there, so a whitelist entry can never take effect and "refresh to activate"
+ * would be a lie. These origins are the only hosts where an https URL is
+ * treated as restricted — deliberately an explicit, measured list rather than
+ * a general denylist, which rots as stores move. `pathPrefix` is omitted when
+ * the whole host was measured to block (Chrome's gallery host also serves the
+ * developer console and marketing pages, all blocked alike).
+ * @type {Array<{ host: string, pathPrefix?: string }>}
+ */
+const RESTRICTED_STORE_ORIGINS = [
+    { host: "chromewebstore.google.com" },
+    { host: "chrome.google.com" },
+    // Edge blocks /addons/*. Chrome injects on that same path, but a store
+    // gallery is not a page worth whitelisting, so one deterministic answer
+    // beats a hint that is wrong in one of the two browsers.
+    { host: "microsoftedge.microsoft.com", pathPrefix: "/addons" },
+]
+
+/**
+ * @param {URL} url
+ * @returns {boolean}
+ */
+function isRestrictedStoreOrigin(url) {
+    const host = url.hostname.toLowerCase()
+    const path = url.pathname
+    return RESTRICTED_STORE_ORIGINS.some(({ host: entryHost, pathPrefix }) => {
+        if (host !== entryHost) {
+            return false
+        }
+        return (
+            !pathPrefix ||
+            path === pathPrefix ||
+            path.startsWith(pathPrefix + "/")
+        )
+    })
+}
+
+/**
  * Message type the popup sends to ask whether the content script is alive on
  * the active tab. Kept in this shared module so the probe classifier and the
  * popup agree on the string; the content script registers the same literal
@@ -105,12 +145,14 @@ const RESTRICTED_SCHEMES = new Set([
 export const CONTENT_SCRIPT_PING = "OINT_PING"
 
 /**
- * Whether the URL scheme alone proves content scripts cannot run.
+ * Whether the URL alone proves content scripts cannot run.
  *
- * Host-level blocks (Web Store, etc.) are detected at runtime by probing the
- * content script instead of maintaining a denylist. Unparseable input counts
- * as unprotected — a false "restricted" verdict would disable the extension on
- * a real site, which is the worse mistake.
+ * Two fast paths, both synchronous: a protected scheme, and an extension-store
+ * gallery. Everything else is decided at runtime by probing the content
+ * script, so an ordinary https page — including a tab that was simply open
+ * before install — is never declared unusable from its URL. Unparseable input
+ * counts as unprotected: a false "restricted" verdict would disable the
+ * extension on a real site, which is the worse mistake.
  * @param {string|URL|null|undefined} url
  * @returns {boolean}
  */
@@ -125,7 +167,10 @@ export function isRestrictedUrl(url) {
     } catch {
         return false
     }
-    return RESTRICTED_SCHEMES.has(parsed.protocol)
+    return (
+        RESTRICTED_SCHEMES.has(parsed.protocol) ||
+        isRestrictedStoreOrigin(parsed)
+    )
 }
 
 /**
@@ -179,14 +224,15 @@ export function classifyContentScriptProbe(outcome = {}) {
 /**
  * Whether quick-add must be disabled for the active tab.
  *
- * Only a protected scheme disables quick-add. A "missing" probe on an
- * ordinary page does not: it just means the content script is not injected in
- * *this* tab right now — typically a tab that was open before the extension
- * was installed or updated. The whitelist entry applies on the next page load,
- * so quick-add stays available and the popup offers a refresh hint instead of
- * declaring the page unusable.
+ * Only a URL that proves protection disables quick-add: a protected scheme or
+ * an extension-store gallery. A "missing" probe on an ordinary page does not:
+ * it just means the content script is not injected in *this* tab right now —
+ * typically a tab that was open before the extension was installed or updated,
+ * or one where the user set the extension's site access to "on click". The
+ * whitelist entry applies on the next page load, so quick-add stays available
+ * and the popup offers a refresh hint instead of declaring the page unusable.
  *
- * The one exception is a hidden URL with a missing probe: the scheme cannot be
+ * The one exception is a hidden URL with a missing probe: the URL cannot be
  * checked and such tabs (usually chrome://) can never run the content script.
  * Uncertainty otherwise fails open.
  *

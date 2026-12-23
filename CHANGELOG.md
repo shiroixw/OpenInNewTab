@@ -88,6 +88,16 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ### [Unreleased]
 
+#### Fixed
+- The popup no longer promises "refresh to activate" on extension-store pages,
+  where the browser blocks injection permanently. Chrome Web Store
+  (`chromewebstore.google.com`, and `chrome.google.com` in full — the developer
+  console lives there too) and Edge Add-ons (`microsoftedge.microsoft.com/addons`)
+  now count as restricted: quick-add is disabled and the inline hint explains
+  why, instead of offering an entry that could never apply. Still an explicit,
+  measured list rather than a general host denylist — every other https page,
+  including `www.google.com`, is decided by probing the content script.
+
 ### [1.8.0] — 2026-11-24
 
 #### Added
