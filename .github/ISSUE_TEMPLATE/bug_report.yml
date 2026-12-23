@@ -1,0 +1,83 @@
+name: Bug report
+description: Something did not work as described
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Links are only rewritten on domains in your whitelist. If a site is not whitelisted, nothing is expected to change there.
+
+        Chrome Web Store pages and browser-internal pages (`chrome://`, `edge://`, `about:`) cannot be modified by any extension. A report about those pages is expected behaviour, not a bug.
+
+  - type: dropdown
+    id: product
+    attributes:
+      label: Which product are you using?
+      options:
+        - Chrome extension
+        - Tampermonkey userscript
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      description: For example Chrome 131 or Edge 131 with Tampermonkey 5.5.0.
+      placeholder: Chrome 131
+    validations:
+      required: true
+
+  - type: input
+    id: product-version
+    attributes:
+      label: Extension or script version
+      description: Shown on the extension popup, or in the userscript header as @version.
+      placeholder: 1.8.0
+    validations:
+      required: true
+
+  - type: input
+    id: domain
+    attributes:
+      label: Domain where it did not work
+      description: The site you were on, for example example.com.
+      placeholder: example.com
+    validations:
+      required: true
+
+  - type: dropdown
+    id: whitelisted
+    attributes:
+      label: Is that domain already in your whitelist?
+      description: The extension and the script do nothing until a domain is added. Check the popup list or the userscript menu before answering.
+      options:
+        - "Yes"
+        - "No"
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the link you clicked and what the browser did.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Optional. Drag an image here if it helps show the page and the link.
+    validations:
+      required: false
