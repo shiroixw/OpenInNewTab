@@ -33,9 +33,9 @@ describe("isHostAllowed", () => {
 })
 
 describe("isRestrictedUrl", () => {
-    // Scheme-only fast path. Host denylists rot (Web Store domains change across
-    // Chrome / Edge / Firefox); whether a page can be whitelisted is decided by
-    // a live content-script probe, not by a maintained host list.
+    // Two synchronous fast paths: protected schemes, and the extension-store
+    // galleries that block injection despite being ordinary https pages.
+    // Everything else is decided by a live content-script probe.
     it("flags browser-internal and other-extension schemes", () => {
         for (const url of [
             "chrome://extensions/",
@@ -51,14 +51,61 @@ describe("isRestrictedUrl", () => {
         }
     })
 
-    it("does not treat https hosts as restricted by themselves", () => {
+    it("flags the Chrome Web Store gallery and developer console", () => {
+        // Chrome hardcodes a block on its own gallery, so no whitelist entry can
+        // ever apply there and the popup must say so instead of offering a
+        // refresh that cannot help.
+        for (const url of [
+            "https://chromewebstore.google.com",
+            "https://chromewebstore.google.com/",
+            "https://chromewebstore.google.com/detail/open-in-new-tab/dncofijfkmdpjpidepjjicpmojdecgoo",
+            "https://chromewebstore.google.com/category/extensions",
+            "https://chrome.google.com/webstore",
+            "https://chrome.google.com/webstore/",
+            "https://chrome.google.com/webstore/category/extensions",
+            "https://chrome.google.com/webstore/detail/open-in-new-tab/dncoifjf",
+            "https://chrome.google.com/webstore/devconsole",
+            "https://chrome.google.com/webstore/devconsole/f7f8a757/edit",
+            // Measured: Chrome blocks its gallery host on every path, not just
+            // /webstore — the console and the marketing pages are blocked too.
+            "https://chrome.google.com/",
+            "https://chrome.google.com/chrome/",
+            "https://chrome.google.com/robots.txt",
+        ]) {
+            assert.equal(isRestrictedUrl(url), true, `expected restricted: ${url}`)
+        }
+    })
+
+    it("flags the Edge Add-ons gallery only under /addons", () => {
+        for (const url of [
+            "https://microsoftedge.microsoft.com/addons",
+            "https://microsoftedge.microsoft.com/addons/",
+            "https://microsoftedge.microsoft.com/addons/Microsoft-Edge-Extensions-Home",
+            "https://microsoftedge.microsoft.com/addons/detail/open-in-new-tab/abc",
+        ]) {
+            assert.equal(isRestrictedUrl(url), true, `expected restricted: ${url}`)
+        }
+        // Same host, other paths: not a gallery, so the probe decides.
+        for (const url of [
+            "https://microsoftedge.microsoft.com/",
+            "https://microsoftedge.microsoft.com/addonsomething",
+            "https://microsoftedge.microsoft.com/favicon.ico",
+        ]) {
+            assert.equal(isRestrictedUrl(url), false, `expected allowed: ${url}`)
+        }
+    })
+
+    it("does not treat other https hosts as restricted by themselves", () => {
         for (const url of [
             "https://github.com/shiroixw/OpenInNewTab",
+            // google.com subdomains that are not a gallery stay probe-decided.
+            "https://www.google.com/",
             "https://www.google.com/webstore",
-            "https://chrome.google.com/webstore/devconsole/f7f8a757/edit",
-            "https://chrome.google.com/robots.txt",
-            "https://chromewebstore.google.com/detail/abc",
+            "https://accounts.google.com/",
+            // Suffix and prefix lookalikes must not match.
             "https://chrome.google.com.example.com/webstore",
+            "https://chromewebstore.google.com.example.com/",
+            "https://evilchromewebstore.google.com/",
             "http://localhost:8080/",
             "https://example.com/",
         ]) {
@@ -69,6 +116,10 @@ describe("isRestrictedUrl", () => {
     it("accepts a URL object and treats empty or unparseable input as allowed", () => {
         assert.equal(
             isRestrictedUrl(new URL("chrome://extensions/")),
+            true
+        )
+        assert.equal(
+            isRestrictedUrl(new URL("https://chromewebstore.google.com/")),
             true
         )
         for (const value of [null, undefined, "", "not a url"]) {
@@ -140,13 +191,15 @@ describe("isPageRestrictedForQuickAdd", () => {
 
     it("does not block when the content script is missing on an ordinary https page", () => {
         // A missing receiver only means the content script is not injected in
-        // *this* tab right now (typically opened before install/update). The
-        // whitelist entry applies on the next load, so quick-add must stay
-        // available and the popup shows a refresh hint instead of blocking.
+        // *this* tab right now (typically opened before install/update, or under
+        // "on click" site access). The whitelist entry applies on the next load,
+        // so quick-add must stay available and the popup shows a refresh hint
+        // instead of blocking.
         for (const url of [
             "https://git.woa.com/xiaowuruan/OpenInNewTab",
-            "https://chromewebstore.google.com/detail/abc",
             "https://example.com/",
+            "https://www.google.com/",
+            "https://accounts.google.com/",
         ]) {
             assert.equal(
                 isPageRestrictedForQuickAdd({ url, probe: "missing" }),
@@ -156,8 +209,28 @@ describe("isPageRestrictedForQuickAdd", () => {
         }
     })
 
-    it("leaves ordinary sites alone when the content script is alive", () => {
-        assert.equal(
+    it("blocks store galleries even when the probe is missing", () => {
+        // The reported misjudgment: a store page has no content script, but that
+        // is permanent, not a stale tab. Refresh cannot help and an entry can
+        // never apply, so the popup must show the restricted hint and keep
+        // quick-add disabled.
+        for (const url of [
+            "https://chromewebstore.google.com/",
+            "https://chromewebstore.google.com/detail/open-in-new-tab/dncoifjf",
+            "https://chrome.google.com/webstore/devconsole",
+            "https://chrome.google.com/webstore/devconsole/f7f8a757/edit",
+            "https://chrome.google.com/",
+            "https://microsoftedge.microsoft.com/addons/Microsoft-Edge-Extensions-Home",
+        ]) {
+            assert.equal(
+                isPageRestrictedForQuickAdd({ url, probe: "missing" }),
+                true,
+                `expected quick-add to be disabled: ${url}`
+            )
+        }
+    })
+
+    it("leaves ordinary sites alone when the content script is alive", () => {        assert.equal(
             isPageRestrictedForQuickAdd({
                 url: "https://example.com/",
                 probe: "alive",

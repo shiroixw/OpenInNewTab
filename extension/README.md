@@ -149,13 +149,20 @@ The extension supports both exact domain matching and subdomain matching:
 
 ### Pages the browser protects
 
-Chrome refuses to run content scripts on some pages (browser internals, the
-Web Store, other extensions' pages, and anything else it protects), and no
-permission can change that. The popup detects this by asking whether its
-content script is alive on the active tab — protected URL schemes are a fast
-path; otherwise a short ping decides. When the script is not there, quick-add
-is disabled and the reason is shown inline instead of storing an entry that
-would never apply. Existing whitelist rows are left alone.
+Chrome refuses to run content scripts on some pages (browser internals, other
+extensions' pages, and anything else it protects), and no permission can change
+that. The popup detects this two ways: protected URL schemes and the extension
+store galleries (`chromewebstore.google.com`, `chrome.google.com`, and
+`microsoftedge.microsoft.com/addons`) are a fast path, because the browser
+blocks injection there permanently; everything else is decided by a short ping
+to the content script. When the script is not there, quick-add is disabled and
+the reason is shown inline instead of storing an entry that would never apply.
+Existing whitelist rows are left alone.
+
+A missing content script on an ordinary page is different — typically a tab
+opened before the extension was installed or updated, or a site you set to
+"on click" access. The entry applies on the next load, so the popup keeps
+quick-add available and shows a refresh hint instead.
 
 Links on those pages open exactly as the site intends, in the same tab. The
 rest of the web is unaffected.

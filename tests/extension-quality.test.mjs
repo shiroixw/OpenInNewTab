@@ -278,20 +278,37 @@ describe("extension quality contracts", () => {
         assert.doesNotMatch(userscript, /link\.href/)
     })
 
-    it("does not maintain a host denylist for restricted-page detection", () => {
-        // Host lists rot (Web Store domains already moved; Edge/Firefox differ).
-        // Scheme checks may stay; whether https pages can be whitelisted is
-        // decided by probing the content script.
+    it("detects store galleries without a general host denylist", () => {
+        // Store galleries are the one host-level block a URL can prove: the
+        // browser refuses injection there, so the popup must not promise that a
+        // refresh will activate an entry. This stays a short, explicit list —
+        // every other https page is still decided by probing the content
+        // script, which is why a general denylist is forbidden here.
         const policy = readFileSync(
             join(root, "extension/link-policy.js"),
             "utf8"
         )
         assert.doesNotMatch(policy, /RESTRICTED_HOSTS/)
-        assert.doesNotMatch(
+        assert.match(policy, /RESTRICTED_STORE_ORIGINS/)
+        assert.match(
             policy,
             /chromewebstore\.google\.com/,
-            "link-policy must not hardcode Web Store hosts"
+            "link-policy must name the Chrome Web Store gallery"
         )
+        assert.match(
+            policy,
+            /microsoftedge\.microsoft\.com/,
+            "link-policy must name the Edge Add-ons gallery"
+        )
+        // A hand-written suffix match would swallow lookalike hosts such as
+        // `chromewebstore.google.com.example.com`; the gallery check must
+        // compare hostnames exactly.
+        const storeCheck = policy.match(
+            /function isRestrictedStoreOrigin\(url\) \{([\s\S]*?)\n\}/
+        )?.[1]
+        assert.ok(storeCheck, "link-policy defines isRestrictedStoreOrigin")
+        assert.doesNotMatch(storeCheck, /endsWith\(/)
+        assert.match(storeCheck, /host !== entryHost/)
         assert.match(policy, /CONTENT_SCRIPT_PING/)
         assert.match(policy, /classifyContentScriptProbe/)
         assert.match(policy, /isPageRestrictedForQuickAdd/)
