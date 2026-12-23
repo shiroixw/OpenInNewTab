@@ -1,0 +1,262 @@
+# Microsoft Edge Add-ons listing
+
+Copy-ready text and answers for the Partner Center submission of the extension
+in `extension/`. Verified against the Microsoft Edge documentation on
+2026-12-23; re-check the linked pages before a submission, because field limits
+and the Privacy page have both changed during 2026.
+
+Sources:
+
+- Publish a Microsoft Edge extension —
+  <https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/publish-extension>
+- Port a Chrome extension to Microsoft Edge —
+  <https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/port-chrome-extension>
+- Register as a Microsoft Edge extension developer —
+  <https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/create-dev-account>
+- Supported APIs —
+  <https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/api-support>
+- Developer policies —
+  <https://learn.microsoft.com/en-us/legal/microsoft-edge/extensions/developer-policies>
+- Extension `name` length limits (45 characters for Edge) — MDN,
+  <https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/name>
+
+## Fields that come from the package
+
+The manifest `name` and `description` are read from the uploaded `.zip` and are
+read-only in Partner Center: changing either means editing
+`extension/_locales/*/messages.json`, repackaging, and re-uploading. Measure
+before packaging, because an over-long value is a package validation error and
+cannot be corrected in the listing form.
+
+| Field | Source | Edge limit | `en` | `zh_CN` | `zh_TW` |
+| --- | --- | --- | --- | --- | --- |
+| Extension name | `extName` | 45 characters | 15 | 25 | 23 |
+| Short description | `extDesc` | 132 characters | 131 | 55 | 54 |
+
+All three locales are under both limits, so no package change is needed. Do not
+pad the Chinese short descriptions towards 132: Edge measures the string it
+gets, and a longer one adds nothing.
+
+The 45-character name limit is not printed in Microsoft's publishing article.
+It comes from MDN's manifest reference and from an answer by the Microsoft Edge
+extensions team
+([discussion #55](https://github.com/microsoft/MicrosoftEdge-Extensions/discussions/55)),
+and both agree. Treat it as real but soft: a name near 45 may also be truncated
+in the install dialog, so leave room rather than aiming at the limit.
+
+Partner Center derives the available languages from `default_locale` plus the
+`_locales/` folders, so the listing arrives with `en`, `zh-CN`, and `zh-TW`
+rows. Each row needs its own long description and logo (see
+[Per-language requirements](#per-language-requirements)).
+
+### Listing name
+
+```text
+Open In New Tab
+```
+
+This is the shipped `extName` for `en`. The `zh_CN` and `zh_TW` names add the
+localized parenthetical (`Open In New Tab（在新标签页中打开）`,
+`Open In New Tab（在新分頁開啟）`) and are also under 45 characters. Keep the
+name identical to the Chrome Web Store listing and to the GitHub repository —
+the name is the only identifier users can search across both stores.
+
+### Short description
+
+Shipped, English (`131` of 132 characters):
+
+```text
+Force links to open in a new tab — only on sites you whitelist. One click adds the current domain; everything else stays untouched.
+```
+
+## Long description (English)
+
+Paste into **Store listings → Details for → Description**. Required for every
+language the package ships, minimum 250 and maximum 10,000 characters; the text
+below is 1,308 characters.
+
+```text
+Open In New Tab opens links in new tabs on the websites you choose, so the page you are reading stays where it is.
+
+Nothing changes by default. Open a site, click the toolbar icon, and add the current domain. Only that site is affected; every other website keeps its normal behaviour. Remove a domain the same way, or manage the whole list on the settings page.
+
+Features
+- Whitelist only: the extension does nothing until you add a site.
+- One-click add or remove of the current domain from the popup.
+- Open new tabs in the foreground, or in background tabs.
+- Import and export your domain list from the settings page.
+- Light, dark, or follow the system theme.
+- English, Simplified Chinese, and Traditional Chinese interface.
+
+Privacy
+No analytics, no tracking, and no account. Your domain list and preferences are stored by Microsoft Edge, and Edge may sync them across your signed-in devices. The developer has no access to that data.
+
+Requirements and limits
+Works in Microsoft Edge on Windows, macOS, and Linux. Browser-internal pages (edge://) and the Microsoft Edge Add-ons gallery are protected by the browser itself, so no extension can run there; the popup says so instead of offering an add that would never take effect.
+
+Source code and issue reports: https://github.com/shiroixw/OpenInNewTab
+```
+
+The copy is deliberately whitelist-first: "nothing changes by default" is the
+first thing after the one-line summary, because that is what separates this
+extension from the "force every link on every site" tools. It also names
+Microsoft Edge explicitly and states the protected-page limit, so a reviewer
+does not have to discover either from the code.
+
+### Search terms (optional)
+
+Up to 7 terms, 30 characters each, 21 words in total:
+
+```text
+open link new tab
+new tab
+whitelist
+link behavior
+tab management
+reading
+productivity
+```
+
+## Properties
+
+| Field | Value |
+| --- | --- |
+| Category | Productivity |
+| Website | `https://open-in-new-tab.vercel.app/` |
+| Support contact detail | `https://github.com/shiroixw/OpenInNewTab/issues` |
+| Mature content | No |
+| Visibility | Public |
+| Markets | All markets |
+
+`Productivity` is the closest of Edge's twelve categories: the store has no
+`Tools` category, and the extension changes how a page opens links rather than
+adding developer tooling. The Chrome listing's `Tools` category therefore has
+no direct Edge equivalent.
+
+## Privacy page
+
+### Single purpose
+
+```text
+Open links in a new tab, but only on the websites the user adds to a whitelist. On every other website the extension does nothing.
+```
+
+### Permission justification
+
+Paste one block per permission. The manifest declares exactly three, all of
+which are used:
+
+**`storage`**
+
+```text
+Saves the user's own settings so they survive a restart: the domain whitelist, the open-in-background preference, the theme, and the language. Written with chrome.storage.sync so the list follows the signed-in profile. Nothing is sent to a server; the extension has no backend.
+```
+
+**`activeTab`**
+
+```text
+Lets the popup read the address of the tab the user is on when they open the popup, so it can show that domain and offer one-click add or remove. The permission is granted only by that click, only for that tab, and the URL is never stored or transmitted.
+```
+
+**Host permission (`*://*/*`)**
+
+```text
+The content script has to be present on ordinary web pages before the user whitelists a domain, because an entry takes effect on the next page load, and the popup must be able to tell a page that cannot be scripted from one that simply has not loaded the script yet. On non-whitelisted sites the script reads no page content, changes no links, and sends nothing; it only answers a liveness ping from the popup. Link rewriting and click interception run solely on domains in the user's whitelist.
+```
+
+### Remote code
+
+**No, I am not using remote code.** Every script ships inside the package. The
+only `import()` calls load `chrome-extension://…/link-policy.js`, a file in the
+`.zip`.
+
+### Data usage
+
+Select **no** data-type checkboxes: the extension collects no personal data,
+no web history, no location, and no usage analytics. Then check every
+"I certify that the following disclosures are true" box, which is consistent
+with `PRIVACY_POLICY.md`.
+
+### Privacy policy URL
+
+```text
+https://open-in-new-tab.vercel.app/privacy-policy
+```
+
+The URL is optional when nothing is collected, but supplying it removes a
+review question. Note that `PRIVACY_POLICY.md` and the website page describe
+`chrome.storage.sync` as "Chrome sync storage" and refer to Chrome throughout.
+The API is the same one Edge exposes, so the statements stay true, but Edge's
+developer policies ask that a policy supplied for an Edge listing refer to
+Microsoft Edge rather than another browser. Reword those passages before or
+shortly after submitting; it is a policy-text change, not a behaviour change.
+
+## Per-language requirements
+
+Edge requires a long description and a logo **for each language** in the
+package, not just one:
+
+- `en` — the description above.
+- `zh-CN` — a 250+ character Simplified Chinese description.
+- `zh-TW` — a 250+ character Traditional Chinese description.
+
+The manifest short descriptions are already localized and cannot substitute
+for these; they are a different, 132-character field. Either write the two
+Chinese long descriptions or remove those languages from the package for the
+first Edge release — dropping them means deleting `_locales/zh_CN` and
+`_locales/zh_TW`, which is not worth it for a listing that already exists in
+Chinese on Chrome.
+
+## Assets
+
+| Slot | Requirement | Available file |
+| --- | --- | --- |
+| Extension logo | 1:1, 300×300 recommended, 128×128 minimum | `extension/icons/icon128.png` meets the minimum; a 300×300 export is better |
+| Small promotional tile | 440×280 | `store/promo/promo-small-{en,zh}.png` |
+| Large promotional tile | 1400×560 | `store/promo/promo-marquee-{en,zh}.png` |
+| Screenshots | 640×480 or 1280×800, up to 6 | `store/screenshots/marketing/{en,zh-CN}/0{1..4}-*.png` (1280×800) |
+| YouTube video | Optional | `https://www.youtube.com/watch?v=MJrU5rUz8Dg` |
+
+The existing store graphics were produced for the Chrome Web Store but their
+pixel sizes are exactly what Edge asks for, so they can be uploaded unchanged.
+Edge allows six screenshots per language; the four composed shots per locale
+are enough, and the raw captures in `store/screenshots/*.png` can fill the
+remaining slots if wanted.
+
+## Notes for certification
+
+Paste into **Notes for certification** when publishing. Reviewers cannot see
+the whitelist behaviour without adding a domain first, and a tester who skips
+that step will report the extension as doing nothing.
+
+```text
+The extension intentionally does nothing until a site is added to the whitelist.
+
+To test:
+1. Open https://example.com/ and click the extension icon. The popup shows "example.com" with an Add button.
+2. Click Add. example.com now appears in the whitelist.
+3. Reload https://example.com/ and left-click any link. It opens in a new tab and the original page stays open.
+4. Remove example.com in the popup and reload: links open in the same tab again.
+
+On browser-internal pages (edge://...) and on the Microsoft Edge Add-ons gallery the popup disables the Add button and explains that the browser blocks extensions there; this is expected, not a failure.
+
+No account, no network requests, no remote code. The domain list is stored with chrome.storage.sync.
+```
+
+## Manual steps in Partner Center
+
+None of the following can be automated from this repository:
+
+1. Enrol in the Microsoft Edge program with a Microsoft account. There is no
+   fee; account verification must finish before publishing.
+2. Create the extension and upload
+   `release/OpenInNewTab-extension-<version>.zip` from `npm run pack:extension`.
+   The manifest must not contain `update_url` — it does not, and packaging does
+   not add one.
+3. Fill Availability, Properties, and the Privacy page with the values above.
+4. Add the `zh-CN` and `zh-TW` long descriptions and a logo per language.
+5. Upload the tiles and screenshots per language.
+6. Publish, then wait for certification (up to seven business days).
+
+After the first release, each new version is a package upload plus a listing
+check; see the Edge paragraph in the root `README.md`.
