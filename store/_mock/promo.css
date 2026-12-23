@@ -42,6 +42,8 @@
 
 	/* App-icon plate (the shipped icon is a blue glyph on transparency) */
 	--color-mark-plate: #ffffff;
+	/* The glyph's own colour, sampled from extension/icons/icon128.png */
+	--color-mark: #2196f3;
 
 	/* Mock popup — the extension's light theme (extension/popup.css) */
 	--popup-bg: #ffffff;

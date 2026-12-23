@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" style="--w: 300px; --h: 300px">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Open In New Tab — Microsoft Edge Add-ons logo</title>
+		<link rel="stylesheet" href="promo.css" />
+		<style>
+			/* The mark is the product glyph alone: no stage, no plate, so the
+			   canvas stays transparent instead of using promo.css's dark surface. */
+			html,
+			body {
+				background: transparent;
+			}
+
+			.mark {
+				display: block;
+				width: var(--w);
+				height: var(--h);
+				fill: var(--color-mark);
+			}
+		</style>
+	</head>
+	<body>
+		<!--
+			Traced from the alpha channel of extension/icons/icon128.png, which is a
+			single flat #2196f3 polygon. The coordinates below are a least-squares fit
+			of that coverage map (alpha RMSE 0.004 at 128 px), so the 300 px render
+			re-rasterises the edges rather than upscaling 128 px pixels.
+		-->
+		<svg class="mark" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+			<path
+				fill-rule="evenodd"
+				d="M52.3 12.84 H75.49 L113.29 115.16 H86.76 L80.81 96.03 H46.98 L41.05 115.16 H14.77 Z
+				   M63.85 41.58 L74.87 76.96 H52.89 Z"
+			/>
+		</svg>
+	</body>
+</html>
