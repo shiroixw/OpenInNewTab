@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest a change or an addition
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the situation you are in, not only the feature you have in mind.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: product
+    attributes:
+      label: Which product is this for?
+      options:
+        - Chrome extension
+        - Tampermonkey userscript
+        - Both
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you have considered
+      description: Optional. Other ways you solved this, or other tools that do it differently.
+    validations:
+      required: false
