@@ -2,17 +2,19 @@
 
 Last updated: 2026-08-24
 
+This policy applies to the Open In New Tab extension in Chrome and other Chromium browsers, including Microsoft Edge.
+
 ## Data Collection
 Open In New Tab does not collect, store, or transmit any personal data to external servers.
 
-## Chrome Sync Storage
-The extension uses Chrome sync storage (`chrome.storage.sync`) to save these four fields:
+## Sync Storage
+The extension stores these four fields in your browser's sync storage (`chrome.storage.sync`):
 - `userWhitelist` — your whitelist of domain names
 - `openInBackground` — whether new tabs open in the background
 - `userTheme` — your theme preference (light, dark, or auto)
 - `userLanguage` — your language preference
 
-This data stays in Chrome's storage. When you are signed in to Chrome, Chrome may synchronize it across your signed-in browsers; this is handled by Chrome, not by any external service the extension controls. We do not have access to this data.
+This data stays in your browser's storage. When you are signed in to your browser, it may synchronize this data across your signed-in browsers; this is handled by the browser, not by any external service the extension controls. We do not have access to this data.
 
 ## Permissions
 - **storage**: Used to save the four fields listed above via `chrome.storage.sync`
