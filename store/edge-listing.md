@@ -286,7 +286,7 @@ uploaded to every row with the **Duplicate** action on the Details page. See
 
 | Slot | Requirement | Available file |
 | --- | --- | --- |
-| Extension logo | 1:1, 300×300 recommended, 128×128 minimum | No suitable source in the repository; see below |
+| Extension logo | 1:1, 300×300 recommended, 128×128 minimum | `store/logo/logo-300.png` (300×300) |
 | Small promotional tile | 440×280 | `store/promo/promo-small-{en,zh}.png` |
 | Large promotional tile | 1400×560 | `store/promo/promo-marquee-{en,zh}.png` |
 | Screenshots | 640×480 or 1280×800, up to 6 | `store/screenshots/marketing/{en,zh-CN}/0{1..4}-*.png` (1280×800) |
@@ -298,28 +298,19 @@ Edge allows six screenshots per language; the four composed shots per locale
 are enough, and the raw captures in `store/screenshots/*.png` can fill the
 remaining slots if wanted.
 
-### The logo needs a fresh render
+### The logo
 
-`extension/icons/icon128.png` is the largest icon in the repository, and there
-is no vector source behind it. Measured facts:
+`store/logo/logo-300.png` is the 300×300 upload for every language row; see
+[`store/logo/README.md`](./logo/README.md) for how it is produced and how to
+regenerate it.
 
-- The five PNGs in `extension/icons/` are 16, 24, 32, 64, and 128 px. Nothing
-  larger exists; `store/_mock/icon128.png` is a byte-identical copy of the 128.
-- The 128 px file is 8-bit RGBA with 200 distinct colours. The glyph covers
-  100×104 px of the 128 px canvas (14 px inset left and right, 12 px top and
-  bottom), and its edges are anti-aliased across 198 partial-alpha colours.
-- Upscaling 128 → 300 is a 2.34× resample of already-anti-aliased edges. A
-  bilinear probe puts 11.4% of the covered pixels in a soft edge band, which is
-  visible as blur along the diagonals of the "A".
-
-So the file clears Edge's 128 px minimum but not the 300×300 recommendation at
-acceptable quality. Render the logo fresh at 300×300 (and ideally keep a 1024 px
-master) from the same source that produced the icons. The promo tiles already
-embed the mark at 30 px, so they do not help.
-
-The store also accepts 128×128, so shipping `icon128.png` as-is is possible if a
-fresh render is not worth it before the first submission — but it is the one
-asset in this listing that would visibly be a compromise.
+It is not an upscale. `extension/icons/icon128.png` — the largest icon in the
+package, and a byte-identical copy of `store/_mock/icon128.png` — is a single
+flat `#2196f3` glyph on transparency, so its edges can be re-rasterised at
+300 px from measured geometry rather than stretched. A plain 2.34× resample of
+the 128 px file would have put 11.4% of the covered pixels into a soft edge
+band, which reads as blur along the diagonals of the "A"; the committed render
+avoids that.
 
 ## Notes for certification
 
@@ -353,8 +344,8 @@ None of the following can be automated from this repository:
    not add one.
 3. Fill Availability, Properties, and the Privacy page with the values above.
 4. Paste the `zh-CN` and `zh-TW` long descriptions into their Store-listing rows.
-5. Render the 300×300 logo, upload it, and use **Duplicate** to copy it to the
-   other language rows.
+5. Upload `store/logo/logo-300.png` as the Extension logo, then use
+   **Duplicate this logo for all languages** to reuse it across the other rows.
 6. Upload the tiles and screenshots per language.
 7. Publish, then wait for certification (up to seven business days).
 
