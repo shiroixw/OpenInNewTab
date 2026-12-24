@@ -14,6 +14,13 @@ is a purpose-built mock rather than a capture of a live page.
 
 All four are 8-bit RGB PNGs (color type 2, **no alpha**), which the store requires.
 
+The Microsoft Edge Add-ons listing needs a separate 1:1 logo instead of a tile.
+[`../logo/logo-300.png`](../logo/README.md) is that asset: a 300×300 RGBA PNG
+rasterised from the measured geometry of `extension/icons/icon128.png` by
+`../_mock/logo-300.html`, so it stays sharp at 300 px rather than upscaling the
+128 px icon. Edge accepts transparency there, so it keeps the mark's transparent
+background; its README carries the render command.
+
 ## What the art says
 
 - **Small tile** — brand mark + a two-line headline that names the core
