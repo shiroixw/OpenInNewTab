@@ -122,6 +122,30 @@ The Chrome Web Store upload stays manual: attach `release/OpenInNewTab-extension
 
 To skip hooks (e.g. `git commit --amend`), use `HUSKY=0 git commit` on Unix shells, or disable Husky for that command per your environment.
 
+#### Microsoft Edge Add-ons
+
+The same zip ships to the Microsoft Edge Add-ons store: no separate build, no
+manifest change. Submit it as part of the same release, after the Chrome
+listing:
+
+1. Check the two package fields against Edge's limits — name ≤ 45 characters
+   per locale, manifest description ≤ 132. `npm test` asserts the 132-character
+   summary; nothing asserts the 45 yet, so re-check
+   `extension/_locales/*/messages.json` when a name changes.
+2. Upload `release/OpenInNewTab-extension-<version>.zip` in Partner Center →
+   the extension → **Packages** → new version.
+3. Re-check the listing. Name and short description are read-only and come from
+   the package, so a changed string only appears after the upload; long
+   descriptions, tiles, and screenshots are per language and persist between
+   versions, so update them only when the copy changed.
+4. Publish and wait for certification (up to seven business days).
+
+Copy-ready listing text, permission justifications, and the Privacy page
+answers live in [`store/edge-listing.md`](./store/edge-listing.md). Keep
+"Chrome" out of Edge listing fields: Edge's porting guide requires a Chrome
+extension's name and description to be rebranded to Microsoft Edge, and the
+shipped strings already avoid the word.
+
 ## License
 
 MIT License - see LICENSE file for details
