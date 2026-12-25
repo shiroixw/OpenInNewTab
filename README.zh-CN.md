@@ -88,7 +88,7 @@
 -   ✅ **持久化存储**：保存用户偏好设置
 -   ✅ **暗色模式支持**：自动适配系统暗色/亮色模式偏好
 -   ✅ **现代化 UI**：简洁、响应式设计，流畅的动画和悬停效果
--   ✅ **国际化**：根据浏览器设置自动检测语言（English / 简体中文 / 繁體中文）
+-   ✅ **国际化**：根据浏览器设置自动检测语言（English / 简体中文 / 繁體中文 / 日本語 / 한국어）
 
 ## 版本对比
 
@@ -131,6 +131,25 @@ MIT License - 详见 LICENSE 文件
 - 只有在真正发布该产品时才升版本号。
 
 **Git 钩子**：暂存区包含 `extension/`、`userscript/` 或 `website/` 下文件时，pre-commit 会跑 `version:verify`；暂存了 `extension/` 还会跑 `npm run pack:extension`。**钩子不再自动 bump 版本号**——major / minor / patch 由开发者手动设置或显式运行对应的 `version:bump:*` 命令。
+
+### 发布扩展
+
+发布由 CI 构建，不手工上传：
+
+1. 在普通 PR 中升版本号并补 CHANGELOG，然后合并到 `main`。
+2. 在最新的 `main` 上打并推送带命名空间的 tag：
+
+    ```bash
+    git checkout main && git pull
+    npm run release:tag -- --dry-run   # 只做全部检查，不创建任何东西
+    npm run release:tag                # 按 manifest 版本打 tag 并推送
+    ```
+
+    `release:tag` 读取 `extension/manifest.json` 得到 `extension-v<版本>`；在创建任何东西之前，只要 tag 已存在于本地或 origin、工作区不干净、当前分支不是 `main`、或本地 `main` 未推送 / 落后于 `origin/main`，它就会拒绝并说明下一步该怎么做。随后它执行 `npm run version:verify`，创建附注 tag 并只推送这一个 tag——绝不 force-push，也绝不删除 tag。
+
+3. [`.github/workflows/release-extension.yml`](./.github/workflows/release-extension.yml) 会跑 `version:verify`、lint、类型检查与测试，打包 `release/OpenInNewTab-extension-<version>.zip`，并以该版本的 CHANGELOG 段落作为正文发布 GitHub Release。
+
+当 tag 与 `extension/manifest.json` 不一致、tag 所在提交不在 `main` 上、CHANGELOG 没有对应段落，或该 tag 已有 Release 时，工作流会报错而不发布。tag 带命名空间（`extension-v…`，日后 `userscript-v…`）是因为两个产品的版本号互相独立——裸的 `v1.8.0` 会有歧义。
 
 详见 [`CHANGELOG.md`](./CHANGELOG.md)（按产品分两栏维护）。
 

@@ -63,6 +63,19 @@ describe("i18n runtime: normalizeLocale", () => {
         ["fr", "en"],
         ["EN-US", "en"],
         ["zhx", "zh-CN"],
+        // Japanese and Korean route on an exact id or a "-" suffix only.
+        ["ja", "ja"],
+        ["ja-JP", "ja"],
+        ["JA-jp", "ja"],
+        ["ja_JP", "ja"],
+        ["ko", "ko"],
+        ["ko-KR", "ko"],
+        ["ko-KR-extra", "ko"],
+        // Near-misses stay on the default locale.
+        ["kok", "en"],
+        ["jv", "en"],
+        ["jam", "en"],
+        ["kor", "en"],
     ]
 
     for (const [input, expected] of cases) {
@@ -74,13 +87,23 @@ describe("i18n runtime: normalizeLocale", () => {
 
 describe("i18n runtime: locale detection", () => {
     it("prefers an explicit hint over the browser language", () => {
-        const runtime = loadCreateI18n({ navigator: { language: "ja-JP" } })
+        const runtime = loadCreateI18n({ navigator: { language: "th-TH" } })
         assert.equal(runtime().detectLocale("zh-HK"), "zh-TW")
     })
 
     it("reads navigator.language when no hint is given", () => {
         const runtime = loadCreateI18n({ navigator: { language: "zh-Hant" } })
         assert.equal(runtime().detectLocale(), "zh-TW")
+    })
+
+    it("routes ja and ko browser languages to their locale", () => {
+        for (const [language, expected] of [
+            ["ja-JP", "ja"],
+            ["ko-KR", "ko"],
+        ]) {
+            const runtime = loadCreateI18n({ navigator: { language } })
+            assert.equal(runtime().detectLocale(), expected)
+        }
     })
 
     it("falls back to the default locale when navigator is absent", () => {
@@ -182,10 +205,10 @@ describe("i18n runtime: language select", () => {
         const select = { innerHTML: "", value: "" }
         i18n.fillLanguageSelect(select, "zh")
         assert.equal(select.value, "zh-CN")
-        for (const label of ["English", "简体中文", "繁體中文"]) {
+        for (const label of ["English", "简体中文", "繁體中文", "日本語", "한국어"]) {
             assert.ok(select.innerHTML.includes(label), `missing ${label}`)
         }
-        assert.equal(select.innerHTML.match(/<option/g).length, 3)
+        assert.equal(select.innerHTML.match(/<option/g).length, 5)
     })
 
     it("is a no-op when the element is absent", () => {
@@ -211,7 +234,10 @@ describe("i18n runtime: exposed contract", () => {
     it("freezes the constants it hands out", () => {
         assert.equal(Object.isFrozen(i18n.SUPPORTED_LOCALES), true)
         assert.equal(Object.isFrozen(i18n.LOCALE_LABELS), true)
-        assert.deepEqual([...i18n.SUPPORTED_LOCALES], ["en", "zh-CN", "zh-TW"])
+        assert.deepEqual(
+            [...i18n.SUPPORTED_LOCALES],
+            ["en", "zh-CN", "zh-TW", "ja", "ko"]
+        )
         assert.equal(i18n.DEFAULT_LOCALE, "en")
     })
 

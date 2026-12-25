@@ -1,0 +1,14 @@
+{
+    "extName": {
+        "message": "Open In New Tab(새 탭에서 열기)",
+        "description": "The name of the extension."
+    },
+    "extDesc": {
+        "message": "화이트리스트에 추가한 사이트에서만 링크를 새 탭으로 열어요. 클릭 한 번으로 현재 도메인을 추가하고, 다른 사이트는 그대로 둬요.",
+        "description": "The description of the extension."
+    },
+    "actionTitle": {
+        "message": "Open In New Tab - 화이트리스트 관리",
+        "description": "The default title of the extension's action."
+    }
+}

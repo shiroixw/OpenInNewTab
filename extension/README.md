@@ -41,7 +41,7 @@ You can also manually add domains by typing them in the input field (e.g., `stac
 -   **Persistent Storage**: Uses Chrome's storage APIs to store user preferences
 -   **Dark Mode Support**: Automatically adapts to system dark/light mode preferences
 -   **Modern UI**: Clean, responsive design with smooth animations and hover effects
--   **Internationalization**: Automatic language detection (English / 简体中文 / 繁體中文) based on browser settings
+-   **Internationalization**: Automatic language detection (English / 简体中文 / 繁體中文 / 日本語 / 한국어) based on browser settings
 -   **Open in background** (optional): New tabs open without stealing focus from the current page
 -   **Onboarding**: A welcome page opens on first install to explain whitelist mode and guide first-time setup
 -   **Update notes**: A release that changes how the extension behaves says so in one dismissible line at the bottom of the popup (`v1.8.0 · …` plus a link to the full release notes), out of the way of the whitelist. Silent releases stay silent, nothing is opened automatically, and `Settings → Updates` turns the notes off
@@ -136,7 +136,7 @@ Click the extension icon in the browser toolbar to open the popup interface.
 2. Click "More settings" at the bottom of the settings panel
 3. Access the full configuration page with:
     - Theme settings (Light/Dark/Auto)
-    - Language settings (English / 简体中文 / 繁體中文)
+    - Language settings (English / 简体中文 / 繁體中文 / 日本語 / 한국어)
     - Complete whitelist management
     - Import/Export whitelist data
 
@@ -218,13 +218,15 @@ rest of the web is unaffected.
 
 The extension automatically detects your browser's language and displays the interface accordingly. You can also pick a language manually from the popup / options language selector.
 
--   **English** (default): used when the browser language is not Chinese
+-   **English** (default): used when the browser language is not one of the shipped locales
 -   **简体中文 (zh-CN)**: used when the browser language starts with `zh` (e.g. zh-CN)
 -   **繁體中文 (zh-TW)**: used for zh-TW / zh-HK / zh-MO / zh-Hant variants
+-   **日本語 (ja)**: used for `ja` and any `ja-*` tag (e.g. ja-JP)
+-   **한국어 (ko)**: used for `ko` and any `ko-*` tag (e.g. ko-KR)
 
-All user interface elements are internationalized including the popup, notifications, and settings. Chrome Web Store listing metadata (`extension/_locales/{en,zh_CN,zh_TW}/messages.json`) is localized too.
+All user interface elements are internationalized including the popup, notifications, and settings. Chrome Web Store listing metadata (`extension/_locales/{en,zh_CN,zh_TW,ja,ko}/messages.json`) is localized too.
 
-Translation strings live in `shared/locales/ext/{en,zh-CN,zh-TW}.json` as the single source of truth. Run `npm run i18n:sync` to regenerate `extension/i18n-bundle.js` after editing them.
+Translation strings live in `shared/locales/ext/{en,zh-CN,zh-TW,ja,ko}.json` as the single source of truth. Run `npm run i18n:sync` to regenerate `extension/i18n-bundle.js` after editing them. The `us` namespace stays at its three locales — see `scripts/sync-locales.mjs`.
 
 ## Dark Mode Support
 
