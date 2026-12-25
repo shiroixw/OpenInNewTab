@@ -26,6 +26,24 @@
  */
 
 const UPDATE_NOTICES = {
+    "1.9.0": {
+        showUpdateNotice: true,
+        en: {
+            title: "Japanese and Korean are here",
+        },
+        "zh-CN": {
+            title: "新增日语与韩语界面",
+        },
+        "zh-TW": {
+            title: "新增日語與韓語介面",
+        },
+        ja: {
+            title: "日本語と韓国語に対応しました",
+        },
+        ko: {
+            title: "일본어와 한국어를 지원해요",
+        },
+    },
     "1.8.1": {
         showUpdateNotice: true,
         en: {
