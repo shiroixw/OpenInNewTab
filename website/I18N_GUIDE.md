@@ -1,23 +1,23 @@
 # Internationalization (i18n) Guide
 
-The website supports **English**, **简体中文 (zh-CN)**, and **繁體中文 (zh-TW)** with the following features:
+The website supports **English**, **简体中文 (zh-CN)**, **繁體中文 (zh-TW)**, **日本語 (ja)**, and **한국어 (ko)** with the following features:
 
-1.  **Language Detection**: Automatically detects browser language on first load (zh-TW / zh-HK / zh-MO / zh-Hant → 繁體中文; other zh* → 简体中文; everything else → English).
+1.  **Language Detection**: Automatically detects browser language on first load (ja / ja-* → 日本語; ko / ko-* → 한국어; zh-TW / zh-HK / zh-MO / zh-Hant → 繁體中文; other zh* → 简体中文; everything else → English).
 2.  **Persistent Storage**: Saves the user's language preference in `localStorage` (`user-language` key, BCP-47 value). Legacy stored `"zh"` canonicalizes to `"zh-CN"`.
-3.  **Manual Switch**: The nav-bar language button cycles `en → zh-CN → zh-TW → en` and shows the label of the locale you will switch to.
+3.  **Manual Switch**: The nav-bar language button cycles `en → zh-CN → zh-TW → ja → ko → en` and shows the label of the locale you will switch to.
 4.  **Complete Coverage**: All user-facing text is translated.
 
 ## Single source of truth
 
-Translation strings are authored in [`shared/locales/site/{en,zh-CN,zh-TW}.json`](../shared/locales/site/) and the shared runtime in [`shared/i18n.js`](../shared/i18n.js). `website/i18n.js` is **generated** — do not edit it by hand.
+Translation strings are authored in [`shared/locales/site/{en,zh-CN,zh-TW,ja,ko}.json`](../shared/locales/site/) and the shared runtime in [`shared/i18n.js`](../shared/i18n.js). `website/i18n.js` is **generated** — do not edit it by hand.
 
 ```bash
-npm run i18n:sync   # regenerates website/i18n.js (and the extension/userscript bundles)
+npm run i18n:sync   # regenerates website/i18n.js (and the extension bundle)
 ```
 
 The generated `website/i18n.js` exposes two globals:
 
--   `window.translations` — the raw `{ en, "zh-CN", "zh-TW" }` map, consumed by the `data-i18n` bulk-apply loop.
+-   `window.translations` — the raw `{ en, "zh-CN", "zh-TW", ja, ko }` map, consumed by the `data-i18n` bulk-apply loop.
 -   `window.i18n` — the `createI18n` runtime (detect / normalize / getText / greasyForkLangPrefix).
 
 ## Implementation
@@ -36,12 +36,37 @@ The generated `website/i18n.js` exposes two globals:
 
 ## Adding a new language
 
-1.  Create `shared/locales/site/<locale>.json` with every key from `en.json`.
-2.  Add the locale id to `LOCALES` in `scripts/sync-locales.mjs` and to `SUPPORTED_LOCALES` / `LOCALE_LABELS` in `shared/i18n.js`.
-3.  Run `npm run i18n:sync`.
-4.  Update the `detectLocale` mapping in `shared/i18n.js` if the new locale needs browser-language routing.
+Both the website and the extension read their locale list from
+`scripts/sync-locales.mjs`, so one pass covers both:
+
+1.  Create `shared/locales/site/<locale>.json` and `shared/locales/ext/<locale>.json`,
+    each with every key from the matching `en.json`.
+2.  Add the locale id to `LOCALES` in `scripts/sync-locales.mjs`. That one array
+    feeds the `ext` and `site` namespaces; `NAMESPACE_LOCALES` pins `us` to the
+    locales it ships, and it is deliberately frozen there — do not add the new
+    locale to it.
+3.  Add the id to `SUPPORTED_LOCALES` and `LOCALE_LABELS` in `shared/i18n.js`,
+    and mirror the `<option>` list in `extension/popup.html` and
+    `extension/options.html` so the first paint matches the runtime.
+4.  Route the browser language in `normalizeLocale` (`shared/i18n.js`). Match an
+    exact id or a `-` suffix (`lower === "ja" || lower.indexOf("ja-") === 0`); a
+    bare prefix would swallow unrelated tags such as Kokani (`kok`).
+5.  Add `extension/_locales/<code>/messages.json` for the store listing. The
+    directory name is Chrome's format (`zh_CN`, not `zh-CN`) and the three keys
+    (`extName` / `extDesc` / `actionTitle`) do not overlap with
+    `shared/locales/ext/`. Add the directory to the loop in
+    `tests/extension-quality.test.mjs` so an over-long `extDesc` fails the build.
+6.  Run `npm run i18n:sync`, then bump the `i18n.js?v=` query string in
+    `website/index.html` and `website/privacy-policy.html`. The bundle is
+    strongly cached and no script maintains that key.
+7.  Add the locale to `NOTICE_LOCALES` in `extension/update-notices.js` **and**
+    fill the copy for every historical entry in the same commit; the release
+    gate validates all of them.
+8.  Add the locale to `LOCALES` in `scripts/generate-store-shots.mjs` only after
+    `store/_mock/shot-parts.js` has the matching `EXT` entry and captions —
+    otherwise the renderer silently writes a blank PNG.
 
 ## Notes
 
--   Locale ids are BCP-47 (`en`, `zh-CN`, `zh-TW`).
+-   Locale ids are BCP-47 (`en`, `zh-CN`, `zh-TW`, `ja`, `ko`).
 -   The `<html lang>` attribute is set to the resolved locale.
