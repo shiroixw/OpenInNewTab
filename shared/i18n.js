@@ -7,6 +7,7 @@
  * Locale ids are BCP-47: en, zh-CN, zh-TW, ja, ko.
  * Legacy stored "zh" canonicalizes to zh-CN.
  * zh-HK / zh-MO / zh-Hant* map to zh-TW; other zh* map to zh-CN.
+ * ja / ja-* map to ja; ko / ko-* map to ko.
  */
 
 /**
@@ -81,6 +82,14 @@ function createI18n(locales) {
         }
         if (lower.indexOf("zh") === 0) {
             return "zh-CN"
+        }
+        // Exact id or a region/script suffix only: a bare prefix would swallow
+        // Kokani ("kok") and Javanese ("jv").
+        if (lower === "ja" || lower.indexOf("ja-") === 0) {
+            return "ja"
+        }
+        if (lower === "ko" || lower.indexOf("ko-") === 0) {
+            return "ko"
         }
         return DEFAULT_LOCALE
     }
