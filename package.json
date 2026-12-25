@@ -11,6 +11,7 @@
         "release:check": "node scripts/verify-release-notice.mjs",
         "version:bump:ext": "node scripts/bump-extension.mjs",
         "version:bump:us": "node scripts/bump-userscript.mjs",
+        "release:tag": "node scripts/release-tag.mjs",
         "pack:extension": "npm run release:check && node scripts/pack-extension.mjs",
         "i18n:sync": "node scripts/sync-locales.mjs",
         "store:screenshots": "node scripts/generate-store-screenshots.mjs",

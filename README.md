@@ -105,13 +105,15 @@ See [`CHANGELOG.md`](./CHANGELOG.md) for release notes (split per product).
 Releases are built by CI, never by hand:
 
 1. Bump the version and write the changelog entry in a normal PR (see above), then merge to `main`.
-2. Push a namespaced tag on that merge commit:
+2. From an up-to-date `main`, cut and push the namespaced tag:
 
     ```bash
     git checkout main && git pull
-    git tag extension-v1.7.5
-    git push origin extension-v1.7.5
+    npm run release:tag -- --dry-run   # every check, nothing created
+    npm run release:tag                # tag the manifest version, push it
     ```
+
+    `release:tag` reads `extension/manifest.json`, derives `extension-v<version>`, and refuses before creating anything when the tag already exists locally or on origin, the working tree is dirty, the branch is not `main`, or local `main` has not been pushed / is behind `origin/main`. It then runs `npm run version:verify`, creates an annotated tag and pushes that one tag — it never force-pushes and never deletes a tag.
 
 3. [`.github/workflows/release-extension.yml`](./.github/workflows/release-extension.yml) runs `version:verify`, lint, type-check and the test suite, packs `release/OpenInNewTab-extension-<version>.zip`, and publishes a GitHub Release whose body is the changelog section for that version.
 
