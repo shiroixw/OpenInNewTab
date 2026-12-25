@@ -44,7 +44,16 @@
 	}
 
 	/* ------------------------------------------------------------ extension strings
-	   MIRROR: shared/locales/ext/{en,zh-CN}.json */
+	   MIRROR: shared/locales/ext/{en,zh-CN,ja,ko}.json */
+
+	/** The popup / options language select, in the order the runtime fills it. */
+	const LANGUAGE_OPTIONS = [
+		"English",
+		"简体中文",
+		"繁體中文",
+		"日本語",
+		"한국어",
+	];
 
 	const EXT = {
 		"zh-CN": {
@@ -81,6 +90,76 @@
 			domainsCount: (n) => `${n} 个域名`,
 			languageOption: "简体中文",
 			newTabBadge: "新标签页",
+		},
+		ko: {
+			modalTitle: "화이트리스트 관리",
+			currentDomainLabel: "현재 도메인:",
+			quickAddBtnText: "추가",
+			whitelistTitle: "화이트리스트",
+			removeButton: "삭제",
+			settingsTitle: "설정",
+			themeLabel: "테마",
+			themeLightText: "라이트",
+			themeDarkText: "다크",
+			themeAutoText: "자동",
+			languageLabel: "언어",
+			openInBackgroundLabel: "백그라운드에서 열기",
+			openInBackgroundDesc: "링크를 열 때 현재 탭에 계속 머물러요",
+			moreSettings: "설정 더 보기",
+			optionsTitle: "확장 프로그램 설정",
+			optionsSubtitle: "환경 설정을 조정하고 화이트리스트를 관리해요",
+			appearanceHeading: "모양 및 언어",
+			themeDesc: "원하는 테마를 선택하세요",
+			languageDesc: "사용할 언어를 선택하세요",
+			linkBehaviorHeading: "링크 동작",
+			whitelistHeading: "화이트리스트 관리",
+			importExportLabel: "가져오기 / 내보내기",
+			importExportDesc: "화이트리스트를 백업하거나 복원해요",
+			exportBtnText: "내보내기",
+			importBtnText: "가져오기",
+			addDomainLabel: "도메인 추가",
+			addDomainDesc: "화이트리스트에 새 도메인을 추가해요",
+			addBtnText: "추가",
+			inputPlaceholder: "example.com",
+			footerText: "Open In New Tab 확장 프로그램 v1.7.0",
+			domainsCount: (n) => `도메인 ${n}개`,
+			languageOption: "한국어",
+			newTabBadge: "새 탭",
+		},
+		ja: {
+			modalTitle: "ホワイトリスト管理",
+			currentDomainLabel: "現在のドメイン：",
+			quickAddBtnText: "追加",
+			whitelistTitle: "ホワイトリスト",
+			removeButton: "削除",
+			settingsTitle: "設定",
+			themeLabel: "テーマ",
+			themeLightText: "ライト",
+			themeDarkText: "ダーク",
+			themeAutoText: "自動",
+			languageLabel: "言語",
+			openInBackgroundLabel: "バックグラウンドで開く",
+			openInBackgroundDesc: "リンクを開くときも現在のタブからフォーカスを移しません",
+			moreSettings: "その他の設定",
+			optionsTitle: "拡張機能の設定",
+			optionsSubtitle: "環境設定を調整し、ホワイトリストを管理します",
+			appearanceHeading: "外観と言語",
+			themeDesc: "お好みのテーマを選択してください",
+			languageDesc: "使用する言語を選択してください",
+			linkBehaviorHeading: "リンクの動作",
+			whitelistHeading: "ホワイトリスト管理",
+			importExportLabel: "インポート / エクスポート",
+			importExportDesc: "ホワイトリストをバックアップまたは復元します",
+			exportBtnText: "エクスポート",
+			importBtnText: "インポート",
+			addDomainLabel: "ドメインを追加",
+			addDomainDesc: "ホワイトリストに新しいドメインを追加します",
+			addBtnText: "追加",
+			inputPlaceholder: "example.com",
+			footerText: "Open In New Tab 拡張機能 v1.7.0",
+			domainsCount: (n) => `${n} 件のドメイン`,
+			languageOption: "日本語",
+			newTabBadge: "新しいタブ",
 		},
 		en: {
 			modalTitle: "Whitelist Management",
@@ -176,7 +255,6 @@
 			["dark", s.themeDarkText, ICON.moon],
 			["auto", s.themeAutoText, ICON.monitor],
 		];
-		const options = ["English", "简体中文", "繁體中文"];
 
 		return (
 			'<div class="modal show"><div class="modal-content">' +
@@ -202,11 +280,10 @@
 			'<div class="setting-item">' +
 			`<label class="setting-label">${s.languageLabel}</label>` +
 			'<select class="language-select">' +
-			options
-				.map(
-					(option) =>
-						`<option${option === s.languageOption ? " selected" : ""}>${option}</option>`
-				)
+			LANGUAGE_OPTIONS.map(
+				(option) =>
+					`<option${option === s.languageOption ? " selected" : ""}>${option}</option>`
+			)
 				.join("") +
 			"</select>" +
 			"</div>" +
@@ -268,11 +345,10 @@
 			`<span class="setting-description">${s.languageDesc}</span>` +
 			"</div>" +
 			'<select class="language-select">' +
-			["English", "简体中文", "繁體中文"]
-				.map(
-					(option) =>
-						`<option${option === s.languageOption ? " selected" : ""}>${option}</option>`
-				)
+			LANGUAGE_OPTIONS.map(
+				(option) =>
+					`<option${option === s.languageOption ? " selected" : ""}>${option}</option>`
+			)
 				.join("") +
 			"</select>" +
 			"</div>" +
@@ -388,6 +464,16 @@
 					title: 'Every link opens<br /><span class="accent">in a new tab</span>',
 					desc: "Whitelist mode — nothing changes by default; only the domains you add are affected.",
 				},
+				ja: {
+					eyebrow: "Chrome 拡張機能",
+					title: 'すべてのリンクを<br /><span class="accent">新しいタブで</span>',
+					desc: "ホワイトリスト方式 —— 初期状態では何も変えず、追加したドメインだけに作用します。",
+				},
+				ko: {
+					eyebrow: "Chrome 확장 프로그램",
+					title: '모든 링크를<br /><span class="accent">새 탭에서</span>',
+					desc: "화이트리스트 방식 — 기본 상태에서는 아무것도 바꾸지 않고, 추가한 도메인에만 적용해요.",
+				},
 			},
 			visuals(lang) {
 				return (
@@ -420,6 +506,24 @@
 						{ t: "Press Add", d: "Links on that site open in new tabs from now on" },
 					],
 				},
+				ja: {
+					eyebrow: "ワンクリック",
+					title: 'いま開いているサイトを<br /><span class="accent">ホワイトリストに</span>',
+					desc: "ドメインを入力する必要はありません。サイトを開いて一度クリックするだけ。",
+					steps: [
+						{ t: "ツールバーのアイコンをクリック", d: "ポップアップが現在のドメインを自動で検出します" },
+						{ t: "「追加」を押す", d: "そのサイトのリンクが新しいタブで開くようになります" },
+					],
+				},
+				ko: {
+					eyebrow: "원클릭",
+					title: '지금 보고 있는 사이트를<br /><span class="accent">화이트리스트에</span>',
+					desc: "도메인을 직접 입력할 필요 없이, 사이트를 열고 한 번만 클릭하면 돼요.",
+					steps: [
+						{ t: "툴바의 아이콘 클릭", d: "팝업이 현재 도메인을 자동으로 감지해요" },
+						{ t: "‘추가’ 누르기", d: "그 사이트의 링크가 새 탭에서 열려요" },
+					],
+				},
 			},
 			visuals(lang) {
 				return (
@@ -443,6 +547,16 @@
 					eyebrow: "Full options page",
 					title: 'Manage your<br /><span class="accent">whitelist</span>',
 					desc: "Add, remove, import and export — plus theme and language, all in one page.",
+				},
+				ja: {
+					eyebrow: "設定ページ",
+					title: 'ホワイトリストを<br /><span class="accent">まとめて管理</span>',
+					desc: "追加、削除、インポートとエクスポート、テーマと言語の設定まで、すべて 1 ページで。",
+				},
+				ko: {
+					eyebrow: "전체 설정 페이지",
+					title: '화이트리스트를<br /><span class="accent">한곳에서 관리</span>',
+					desc: "추가, 삭제, 가져오기와 내보내기, 테마와 언어 설정까지 한 페이지에서 해요.",
 				},
 			},
 			// The options page is ~1015px tall at 800px wide, so the panel is sized
@@ -476,6 +590,16 @@
 					title: 'Light, dark<br /><span class="accent">and 5 languages</span>',
 					desc: "Follow the system or pick manually — English, 简体中文, 繁體中文, 日本語 and 한국어.",
 				},
+				ja: {
+					eyebrow: "設定",
+					title: 'ライトもダークも<br /><span class="accent">5 つの言語も</span>',
+					desc: "システムに合わせることも、手動で選ぶこともできます —— English、简体中文、繁體中文、日本語、한국어。",
+				},
+				ko: {
+					eyebrow: "설정",
+					title: '라이트도 다크도<br /><span class="accent">5개 언어도</span>',
+					desc: "시스템 설정을 따르거나 직접 고를 수 있어요 — English, 简体中文, 繁體中文, 日本語, 한국어.",
+				},
 			},
 			visuals(lang) {
 				return (
@@ -502,6 +626,16 @@
 
 	const cap = scene.caption[lang];
 	document.body.style.colorScheme = scene.theme;
+	// The scene's theme is data, not whatever the render machine's OS prefers:
+	// without the attribute, popup.css's prefers-color-scheme block decides and
+	// the dark scene comes out light on a light host.
+	document.body.dataset.colorScheme = scene.theme;
+	// The document language decides which CJK face wins Han unification, so the
+	// Japanese and Korean scenes must not inherit the pages' static lang="en".
+	document.documentElement.lang = lang;
+	// The document language decides which CJK face wins Han unification, so the
+	// Japanese and Korean scenes must not inherit the pages' static lang="en".
+	document.documentElement.lang = lang;
 
 	document.querySelector(".stage").innerHTML =
 		`<section class="caption"${scene.captionStyle ? ` style="${scene.captionStyle}"` : ""}>` +
