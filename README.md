@@ -48,7 +48,8 @@ userscript remains available but is not on the same release track.
 │   ├── script.js
 │   └── README.md
 ├── shared/icons/            # Lucide-sourced SVG icons (website + extension)
-├── shared/locales/         # i18n single source of truth (ext/us/site × en/zh-CN/zh-TW)
+├── shared/locales/         # i18n single source of truth
+│                           # (ext/site × en/zh-CN/zh-TW/ja/ko; us × en/zh-CN/zh-TW)
 ├── shared/i18n.js          # Shared i18n runtime (createI18n)
 ├── scripts/                 # Repo tooling (version sync, extension zip, i18n sync)
 ├── README.md                # This file

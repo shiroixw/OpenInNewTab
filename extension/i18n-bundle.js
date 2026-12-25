@@ -8,9 +8,10 @@
  * Shared i18n runtime. `scripts/sync-locales.mjs` concatenates this after
  * `I18nLocales`. Consumers call `createI18n(I18nLocales)`.
  *
- * Locale ids are BCP-47: en, zh-CN, zh-TW.
+ * Locale ids are BCP-47: en, zh-CN, zh-TW, ja, ko.
  * Legacy stored "zh" canonicalizes to zh-CN.
  * zh-HK / zh-MO / zh-Hant* map to zh-TW; other zh* map to zh-CN.
+ * ja / ja-* map to ja; ko / ko-* map to ko.
  */
 
 /**
@@ -36,11 +37,19 @@ function createI18n(locales) {
     "use strict"
 
     const DEFAULT_LOCALE = "en"
-    const SUPPORTED_LOCALES = Object.freeze(["en", "zh-CN", "zh-TW"])
+    const SUPPORTED_LOCALES = Object.freeze([
+        "en",
+        "zh-CN",
+        "zh-TW",
+        "ja",
+        "ko",
+    ])
     const LOCALE_LABELS = Object.freeze([
         { id: "en", label: "English" },
         { id: "zh-CN", label: "简体中文" },
         { id: "zh-TW", label: "繁體中文" },
+        { id: "ja", label: "日本語" },
+        { id: "ko", label: "한국어" },
     ])
     /** @type {LocaleCatalog} */
     const catalog = locales && typeof locales === "object" ? locales : {}
@@ -77,6 +86,14 @@ function createI18n(locales) {
         }
         if (lower.indexOf("zh") === 0) {
             return "zh-CN"
+        }
+        // Exact id or a region/script suffix only: a bare prefix would swallow
+        // Kokani ("kok") and Javanese ("jv").
+        if (lower === "ja" || lower.indexOf("ja-") === 0) {
+            return "ja"
+        }
+        if (lower === "ko" || lower.indexOf("ko-") === 0) {
+            return "ko"
         }
         return DEFAULT_LOCALE
     }
@@ -433,6 +450,152 @@ var I18nLocales = {
         "welcomeTitle": "歡迎使用 Open In New Tab",
         "whitelistHeading": "白名單管理",
         "whitelistTitle": "白名單"
+    },
+    "ja": {
+        "addBtnText": "追加",
+        "addDomainLabel": "ドメインを追加",
+        "addedToWhitelist": "ホワイトリストに追加しました",
+        "alreadyInWhitelist": "すでにホワイトリストにあります",
+        "alreadyNotInWhitelist": "現在のドメインはホワイトリストにありません",
+        "appearanceHeading": "外観と言語",
+        "cannotDetectCurrentDomain": "現在のドメインを取得できません",
+        "closeSettingsButtonLabel": "設定を閉じる",
+        "currentDomainLabel": "現在のドメイン：",
+        "domainAlreadyCovered": "{domain} は {parent} に含まれています",
+        "domainsCount": "{count} 件のドメイン",
+        "errorAddingDomain": "ドメインを追加できませんでした",
+        "errorExportingWhitelist": "ホワイトリストをエクスポートできませんでした",
+        "errorRemovingDomain": "ドメインを削除できませんでした",
+        "exportBtnText": "エクスポート",
+        "exportSuccess": "ホワイトリストをエクスポートしました",
+        "footerText": "Open In New Tab 拡張機能 v{version}",
+        "getStartedHeading": "3 ステップではじめる",
+        "heroBadge": "インストール済み",
+        "howItWorksDesc": "この拡張機能はホワイトリスト方式です。初期状態では何もせず、どのサイトでもリンクは通常どおりに動作します。ドメインをホワイトリストに追加すると、そのサイトのすべてのリンクが新しいタブで開きます。",
+        "howItWorksHeading": "仕組み",
+        "importBtnText": "インポート",
+        "importError": "ホワイトリストをインポートできませんでした",
+        "importExportLabel": "インポート / エクスポート",
+        "importNothingAdded": "インポートされたドメインはありません（{duplicate} 件は登録済み、{invalid} 件は無効）",
+        "importSuccess": "ホワイトリストをインポートしました",
+        "importSummary": "{added} 件のドメインをインポートし、{skipped} 件をスキップしました",
+        "inputPlaceholder": "example.com",
+        "invalidDomain": "有効なドメインではありません：{domain}",
+        "languageLabel": "言語",
+        "linkBehaviorHeading": "リンクの動作",
+        "modalTitle": "ホワイトリスト管理",
+        "moreSettings": "その他の設定",
+        "noDomains": "ホワイトリストにドメインがありません",
+        "openInBackgroundDesc": "リンクを開くときも現在のタブからフォーカスを移しません",
+        "openInBackgroundLabel": "バックグラウンドで開く",
+        "openInBackgroundTitle": "バックグラウンドで開く",
+        "openOptionsBtnText": "設定を開く",
+        "optionsTitle": "拡張機能の設定",
+        "pendingReloadHint": "このタブではまだ拡張機能が読み込まれていません。追加したあとにページを再読み込みすると有効になります。",
+        "quickAddBtnAddTitle": "現在のドメインをホワイトリストに追加",
+        "quickAddBtnRemove": "削除",
+        "quickAddBtnRemoveTitle": "現在のドメインをホワイトリストから削除",
+        "quickAddBtnText": "追加",
+        "quickAddUnavailable": "利用できません",
+        "releaseNotesLink": "リリースノート",
+        "removeButton": "削除",
+        "removedFromWhitelist": "ホワイトリストから削除しました",
+        "restrictedPageHint": "このページでは拡張機能を実行できないため、ホワイトリストに追加しても効果はありません。",
+        "settingsButtonTitle": "設定",
+        "settingsTitle": "設定",
+        "step1Desc": "ツールバーのパズルアイコンをクリックし、Open In New Tab を固定するとすぐに使えるようになります。",
+        "step1Title": "拡張機能を固定する",
+        "step2Desc": "任意のサイトを開いて拡張機能のアイコンをクリックし、「追加」を押すと現在のドメインがホワイトリストに入ります。",
+        "step2Title": "ウェブサイトを追加する",
+        "step3Desc": "ホワイトリストに入れたサイトのリンクはすべて新しいタブで開きます。サイトの管理は設定からいつでも行えます。",
+        "step3Title": "新しいタブを活用する",
+        "themeAutoText": "自動",
+        "themeDarkText": "ダーク",
+        "themeLabel": "テーマ",
+        "themeLightText": "ライト",
+        "updateNoteDismiss": "閉じる",
+        "updateNoteLink": "新着情報",
+        "updateNoticesDesc": "オフにするとアップデートの通知が表示されなくなります",
+        "updateNoticesLabel": "アップデートの通知",
+        "updatesHeading": "アップデート",
+        "visitSiteBtnText": "ウェブサイトを見る",
+        "welcomeSubtitle": "リンクを新しいタブで開くようにします — 選んだサイトだけで。",
+        "welcomeTitle": "Open In New Tab へようこそ",
+        "whitelistHeading": "ホワイトリスト管理",
+        "whitelistTitle": "ホワイトリスト"
+    },
+    "ko": {
+        "addBtnText": "추가",
+        "addDomainLabel": "도메인 추가",
+        "addedToWhitelist": "화이트리스트에 추가했어요",
+        "alreadyInWhitelist": "이미 화이트리스트에 있어요",
+        "alreadyNotInWhitelist": "현재 도메인이 화이트리스트에 없어요",
+        "appearanceHeading": "모양 및 언어",
+        "cannotDetectCurrentDomain": "현재 도메인을 확인할 수 없어요",
+        "closeSettingsButtonLabel": "설정 닫기",
+        "currentDomainLabel": "현재 도메인:",
+        "domainAlreadyCovered": "{domain}은(는) 이미 {parent}에 포함되어 있어요",
+        "domainsCount": "도메인 {count}개",
+        "errorAddingDomain": "도메인을 추가하지 못했어요",
+        "errorExportingWhitelist": "화이트리스트를 내보내지 못했어요",
+        "errorRemovingDomain": "도메인을 삭제하지 못했어요",
+        "exportBtnText": "내보내기",
+        "exportSuccess": "화이트리스트를 내보냈어요",
+        "footerText": "Open In New Tab 확장 프로그램 v{version}",
+        "getStartedHeading": "3단계로 시작하기",
+        "heroBadge": "설치됨",
+        "howItWorksDesc": "이 확장 프로그램은 화이트리스트 방식을 써요. 기본 상태에서는 아무것도 하지 않고 모든 사이트에서 링크가 평소처럼 동작해요. 도메인을 화이트리스트에 추가하면 그 사이트의 모든 링크가 새 탭에서 열려요.",
+        "howItWorksHeading": "작동 방식",
+        "importBtnText": "가져오기",
+        "importError": "화이트리스트를 가져오지 못했어요",
+        "importExportLabel": "가져오기 / 내보내기",
+        "importNothingAdded": "가져온 도메인이 없어요 ({duplicate}개는 이미 등록됨, {invalid}개는 잘못됨)",
+        "importSuccess": "화이트리스트를 가져왔어요",
+        "importSummary": "도메인 {added}개를 가져오고 {skipped}개를 건너뛰었어요",
+        "inputPlaceholder": "example.com",
+        "invalidDomain": "올바른 도메인이 아니에요: {domain}",
+        "languageLabel": "언어",
+        "linkBehaviorHeading": "링크 동작",
+        "modalTitle": "화이트리스트 관리",
+        "moreSettings": "설정 더 보기",
+        "noDomains": "화이트리스트에 도메인이 없어요",
+        "openInBackgroundDesc": "링크를 열 때 현재 탭에 계속 머물러요",
+        "openInBackgroundLabel": "백그라운드에서 열기",
+        "openInBackgroundTitle": "백그라운드에서 열기",
+        "openOptionsBtnText": "설정 열기",
+        "optionsTitle": "확장 프로그램 설정",
+        "pendingReloadHint": "이 탭에는 아직 확장 프로그램이 로드되지 않았어요. 추가한 뒤 페이지를 새로 고치면 적용돼요.",
+        "quickAddBtnAddTitle": "현재 도메인을 화이트리스트에 추가",
+        "quickAddBtnRemove": "삭제",
+        "quickAddBtnRemoveTitle": "현재 도메인을 화이트리스트에서 삭제",
+        "quickAddBtnText": "추가",
+        "quickAddUnavailable": "사용할 수 없음",
+        "releaseNotesLink": "릴리스 노트",
+        "removeButton": "삭제",
+        "removedFromWhitelist": "화이트리스트에서 삭제했어요",
+        "restrictedPageHint": "이 페이지에서는 확장 프로그램을 실행할 수 없어 화이트리스트에 추가해도 효과가 없어요.",
+        "settingsButtonTitle": "설정",
+        "settingsTitle": "설정",
+        "step1Desc": "툴바의 퍼즐 아이콘을 클릭하고 Open In New Tab을 고정하면 바로 사용할 수 있어요.",
+        "step1Title": "확장 프로그램 고정하기",
+        "step2Desc": "아무 사이트나 연 뒤 확장 프로그램 아이콘을 클릭하고 ‘추가’를 누르면 현재 도메인이 화이트리스트에 들어가요.",
+        "step2Title": "웹사이트 추가하기",
+        "step3Desc": "화이트리스트에 있는 사이트의 링크는 모두 새 탭에서 열려요. 사이트 관리는 언제든 설정에서 할 수 있어요.",
+        "step3Title": "새 탭 누리기",
+        "themeAutoText": "자동",
+        "themeDarkText": "다크",
+        "themeLabel": "테마",
+        "themeLightText": "라이트",
+        "updateNoteDismiss": "닫기",
+        "updateNoteLink": "새 소식",
+        "updateNoticesDesc": "끄면 업데이트 안내가 더 이상 표시되지 않아요",
+        "updateNoticesLabel": "업데이트 안내",
+        "updatesHeading": "업데이트",
+        "visitSiteBtnText": "웹사이트 방문",
+        "welcomeSubtitle": "링크를 새 탭에서 열도록 해요. 선택한 사이트에서만요.",
+        "welcomeTitle": "Open In New Tab에 오신 것을 환영해요",
+        "whitelistHeading": "화이트리스트 관리",
+        "whitelistTitle": "화이트리스트"
     }
 };
 

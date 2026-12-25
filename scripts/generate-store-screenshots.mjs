@@ -437,6 +437,18 @@ async function main() {
                 language: "zh-TW",
                 whitelist: domains,
             },
+            {
+                filename: "popup-ja-light-add.png",
+                theme: "light",
+                language: "ja",
+                whitelist: domains,
+            },
+            {
+                filename: "popup-ko-light-add.png",
+                theme: "light",
+                language: "ko",
+                whitelist: domains,
+            },
         ]
 
         const popup = await createExtensionPage(
@@ -493,6 +505,16 @@ async function main() {
                 filename: "options-zh-tw-light.png",
                 theme: "light",
                 language: "zh-TW",
+            },
+            {
+                filename: "options-ja-light.png",
+                theme: "light",
+                language: "ja",
+            },
+            {
+                filename: "options-ko-light.png",
+                theme: "light",
+                language: "ko",
             },
         ]
         const options = await createExtensionPage(

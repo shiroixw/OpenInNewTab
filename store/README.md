@@ -10,10 +10,14 @@
 | `screenshots/popup-dark-remove.png` | Real popup, dark mode, current domain is enabled |
 | `screenshots/popup-zh-light-add.png` | Real popup, Simplified Chinese (zh-CN), light mode |
 | `screenshots/popup-zh-tw-light-add.png` | Real popup, Traditional Chinese (zh-TW), light mode |
+| `screenshots/popup-ja-light-add.png` | Real popup, Japanese (ja), light mode |
+| `screenshots/popup-ko-light-add.png` | Real popup, Korean (ko), light mode |
 | `screenshots/options-light.png` | Real options page, light mode |
 | `screenshots/options-dark.png` | Real options page, dark mode |
 | `screenshots/options-zh-light.png` | Real options page, Simplified Chinese (zh-CN), light mode |
 | `screenshots/options-zh-tw-light.png` | Real options page, Traditional Chinese (zh-TW), light mode |
+| `screenshots/options-ja-light.png` | Real options page, Japanese (ja), light mode |
+| `screenshots/options-ko-light.png` | Real options page, Korean (ko), light mode |
 
 The screenshots use the current extension HTML, CSS, JavaScript, storage schema,
 and localization strings. No marketing-only mock UI is used.

@@ -29,7 +29,7 @@ const HEIGHT = 800
 /** Let the page's virtual clock advance so shot-parts.js finishes building the DOM. */
 const VIRTUAL_TIME_BUDGET_MS = 2000
 /** MIRROR: the locales `store/_mock/shot-parts.js` can render. */
-const LOCALES = ["zh-CN", "en"]
+const LOCALES = ["zh-CN", "en", "ja", "ko"]
 
 function findScenes() {
     const scenes = readdirSync(mockDir)

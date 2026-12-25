@@ -3,7 +3,7 @@
  *
  * Fails when the extension version being packaged cannot explain itself:
  *   1. `extension/update-notices.js` has an entry for `manifest.version`;
- *   2. every entry is well-formed (a notify release needs copy in all three
+ *   2. every entry is well-formed (a notify release needs copy in all five
  *      shipped locales);
  *   3. `CHANGELOG.md` documents that version, so the "What's new" link always
  *      lands on real notes.
@@ -47,7 +47,7 @@ if (!notice) {
         `extension/update-notices.js has no entry for ${version}. Add one:\n` +
             `\n      "${version}": { showUpdateNotice: false },\n\n` +
             "  Keep it silent for refactors and fixes nobody can see; switch it to\n" +
-            "  `true` and write en / zh-CN / zh-TW copy when the release changes\n" +
+            "  `true` and write en / zh-CN / zh-TW / ja / ko copy when the release changes\n" +
             "  behaviour, defaults, permissions or data."
     )
 }

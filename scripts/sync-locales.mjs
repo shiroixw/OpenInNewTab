@@ -1,7 +1,8 @@
 /**
  * sync-locales.mjs — single source of truth → generated bundles.
  *
- * Sources:  shared/locales/{ext,us,site}/{en,zh-CN,zh-TW}.json
+ * Sources:  shared/locales/{ext,site}/{en,zh-CN,zh-TW,ja,ko}.json
+ *           shared/locales/us/{en,zh-CN,zh-TW}.json
  * Outputs:
  *   - extension/i18n-bundle.js   (ext namespace + createI18n runtime)
  *   - website/i18n.js             (site namespace + createI18n runtime)
@@ -21,7 +22,13 @@ const localesDir = path.join(root, "shared", "locales")
 const runtimePath = path.join(root, "shared", "i18n.js")
 
 const NAMESPACES = ["ext", "us", "site"]
-const LOCALES = ["en", "zh-CN", "zh-TW"]
+const LOCALES = ["en", "zh-CN", "zh-TW", "ja", "ko"]
+/** The userscript is unmaintained; keep its bundle at the locales it ships. */
+const NAMESPACE_LOCALES = {
+    ext: LOCALES,
+    us: ["en", "zh-CN", "zh-TW"],
+    site: LOCALES,
+}
 
 function readJson(p) {
     return JSON.parse(readFileSync(p, "utf8"))
@@ -29,7 +36,7 @@ function readJson(p) {
 
 function loadNamespace(ns) {
     const packs = {}
-    for (const loc of LOCALES) {
+    for (const loc of NAMESPACE_LOCALES[ns]) {
         const file = path.join(localesDir, ns, `${loc}.json`)
         if (!existsSync(file)) {
             throw new Error(`Missing locale file: ${file}`)
@@ -42,7 +49,7 @@ function loadNamespace(ns) {
 function validate(ns, packs) {
     const enKeys = Object.keys(packs.en).sort()
     const errors = []
-    for (const loc of LOCALES) {
+    for (const loc of NAMESPACE_LOCALES[ns]) {
         if (loc === "en") continue
         const keys = Object.keys(packs[loc]).sort()
         const missing = enKeys.filter((k) => !keys.includes(k))
@@ -59,10 +66,10 @@ function validate(ns, packs) {
     }
 }
 
-function serializeLocales(packs) {
+function serializeLocales(packs, locales) {
     // Stable, readable JS object literal (not JSON) so bundles stay diff-friendly.
     const parts = []
-    for (const loc of LOCALES) {
+    for (const loc of locales) {
         const entries = Object.keys(packs[loc])
             .sort()
             .map((k) => {
@@ -85,7 +92,7 @@ function header() {
 
 function buildExtensionBundle(extPacks) {
     const runtime = readFileSync(runtimePath, "utf8")
-    const locales = `var I18nLocales = ${serializeLocales(extPacks)};\n`
+    const locales = `var I18nLocales = ${serializeLocales(extPacks, NAMESPACE_LOCALES.ext)};\n`
     const boot =
         "\n;(function () {\n" +
         '    "use strict"\n' +
@@ -96,7 +103,7 @@ function buildExtensionBundle(extPacks) {
 
 function buildWebsiteBundle(sitePacks) {
     const runtime = readFileSync(runtimePath, "utf8")
-    const locales = `var I18nLocales = ${serializeLocales(sitePacks)};\n`
+    const locales = `var I18nLocales = ${serializeLocales(sitePacks, NAMESPACE_LOCALES.site)};\n`
     const boot =
         "\n;(function () {\n" +
         '    "use strict"\n' +
@@ -113,7 +120,7 @@ function buildUserscriptBlock(usPacks) {
     // data object is generated. Keys are emitted unsorted (insertion order) to
     // match the original hand-written layout and minimize diff noise.
     const parts = []
-    for (const loc of LOCALES) {
+    for (const loc of NAMESPACE_LOCALES.us) {
         const entries = Object.keys(usPacks[loc]).map((k) => {
             const v = JSON.stringify(usPacks[loc][k])
             return `            ${JSON.stringify(k)}: ${v}`

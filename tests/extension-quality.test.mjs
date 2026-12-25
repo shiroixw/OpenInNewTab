@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { readFileSync } from "node:fs"
+import { readFileSync, readdirSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { describe, it } from "node:test"
@@ -32,13 +32,20 @@ const documentLangAssignment = /document\.documentElement\.lang\s*=/
 const hardcodedErrorNotification =
     /showNotification\s*\(\s*(["'`])Error /
 
+/**
+ * The store locale directories `extension/_locales/` must contain, in Chrome's
+ * underscore form. This is the declaration the directory listing is checked
+ * against — add a locale here when adding one to the package.
+ */
+const STORE_LOCALES = ["en", "zh_CN", "zh_TW", "ja", "ko"]
+
 describe("extension quality contracts", () => {
     it("store summary stays within the 132-character listing limit", () => {
         // `extDesc` is the manifest description, which is what the Chrome Web
         // Store shows as the summary in search results. The store rejects a
-        // longer one, and the edit happens by hand in three JSON files, so the
+        // longer one, and the edit happens by hand in five JSON files, so the
         // limit is asserted here instead of being rediscovered at upload time.
-        for (const locale of ["en", "zh_CN", "zh_TW"]) {
+        for (const locale of STORE_LOCALES) {
             const messages = JSON.parse(
                 readFileSync(
                     join(root, "extension/_locales", locale, "messages.json"),
@@ -50,6 +57,41 @@ describe("extension quality contracts", () => {
                 length <= 132,
                 `${locale} extDesc is ${length} characters (limit 132)`
             )
+        }
+    })
+
+    it("ships a complete messages.json for every declared store locale", () => {
+        // The directory set drives the store language rows: a locale present in
+        // the manifest but missing here, or a directory nobody declared, is a
+        // listing that silently loses or gains a row. Neither is caught by
+        // anything else, because `sync-locales.mjs` never touches `_locales`.
+        const declared = [...STORE_LOCALES].sort()
+        const onDisk = readdirSync(join(root, "extension/_locales")).sort()
+        assert.deepEqual(onDisk, declared)
+
+        for (const locale of declared) {
+            const messages = JSON.parse(
+                readFileSync(
+                    join(root, "extension/_locales", locale, "messages.json"),
+                    "utf8"
+                )
+            )
+            assert.deepEqual(
+                Object.keys(messages).sort(),
+                ["actionTitle", "extDesc", "extName"],
+                `${locale} messages.json keys`
+            )
+            for (const [key, entry] of Object.entries(messages)) {
+                assert.equal(
+                    typeof entry.message,
+                    "string",
+                    `${locale}.${key}.message must be a string`
+                )
+                assert.ok(
+                    entry.message.trim() !== "",
+                    `${locale}.${key}.message must not be empty`
+                )
+            }
         }
     })
 

@@ -28,12 +28,12 @@ read-only in Partner Center: changing either means editing
 before packaging, because an over-long value is a package validation error and
 cannot be corrected in the listing form.
 
-| Field | Source | Edge limit | `en` | `zh_CN` | `zh_TW` |
-| --- | --- | --- | --- | --- | --- |
-| Extension name | `extName` | 45 characters | 15 | 25 | 23 |
-| Short description | `extDesc` | 132 characters | 131 | 55 | 54 |
+| Field | Source | Edge limit | `en` | `zh_CN` | `zh_TW` | `ja` | `ko` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Extension name | `extName` | 45 characters | 15 | 25 | 23 | 25 | 25 |
+| Short description | `extDesc` | 132 characters | 131 | 55 | 54 | 68 | 72 |
 
-All three locales are under both limits, so no package change is needed. Do not
+All five locales are under both limits, so no package change is needed. Do not
 pad the Chinese short descriptions towards 132: Edge measures the string it
 gets, and a longer one adds nothing.
 
@@ -45,8 +45,8 @@ and both agree. Treat it as real but soft: a name near 45 may also be truncated
 in the install dialog, so leave room rather than aiming at the limit.
 
 Partner Center derives the available languages from `default_locale` plus the
-`_locales/` folders, so the listing arrives with `en`, `zh-CN`, and `zh-TW`
-rows. Each row needs its own long description and logo (see
+`_locales/` folders, so the listing arrives with `en`, `zh-CN`, `zh-TW`, `ja`,
+and `ko` rows. Each row needs its own long description and logo (see
 [Per-language requirements](#per-language-requirements)).
 
 ### Listing name
@@ -57,7 +57,9 @@ Open In New Tab
 
 This is the shipped `extName` for `en`. The `zh_CN` and `zh_TW` names add the
 localized parenthetical (`Open In New Tab（在新标签页中打开）`,
-`Open In New Tab（在新分頁開啟）`) and are also under 45 characters. Keep the
+`Open In New Tab（在新分頁開啟）`), and `ja` / `ko` do the same
+(`Open In New Tab（新しいタブで開く）`, `Open In New Tab(새 탭에서 열기)`); all five
+are under 45 characters. Keep the
 name identical to the Chrome Web Store listing and to the GitHub repository —
 the name is the only identifier users can search across both stores.
 
@@ -73,7 +75,7 @@ Force links to open in a new tab — only on sites you whitelist. One click adds
 
 Paste into **Store listings → Details for → Description**. Required for every
 language the package ships, minimum 250 and maximum 10,000 characters; the text
-below is 1,375 characters.
+below is 1,393 characters.
 
 ```text
 Open In New Tab opens links in new tabs on the websites you choose, so the page you are reading stays where it is.
@@ -86,7 +88,7 @@ Features
 - Open new tabs in the foreground, or in background tabs.
 - Import and export your domain list from the settings page.
 - Light, dark, or follow the system theme.
-- English, Simplified Chinese, and Traditional Chinese interface.
+- English, Simplified Chinese, Traditional Chinese, Japanese, and Korean interface.
 
 Privacy
 No analytics, no tracking, and no account. Your domain list and preferences are stored by Microsoft Edge, and Edge may sync them across your signed-in devices. The developer has no access to that data.
@@ -119,7 +121,7 @@ productivity
 
 ## Long description (Simplified Chinese)
 
-For the `zh-CN` row. 629 characters, inside the 250–10,000 range. Written for
+For the `zh-CN` row. 637 characters, inside the 250–10,000 range. Written for
 the locale rather than translated line by line: the terms follow the shipped
 `zh-CN` strings (`白名单`, `标签页`, `域名`, `弹窗`, `设置`, `工具栏`), and UI
 elements are quoted with the full-width corner brackets `「」` the Chinese UI
@@ -136,7 +138,7 @@ Open In New Tab 只在你指定的网站上，把链接改为在新标签页中�
 - 新标签页可以在前台打开，也可以留在后台不抢焦点。
 - 设置页支持导入和导出白名单。
 - 浅色、深色，或跟随系统主题。
-- 界面提供 English、简体中文和繁體中文。
+- 界面提供 English、简体中文、繁體中文、日本語与한국어。
 
 隐私
 没有统计分析，没有跟踪，也不需要注册账号。白名单和偏好设置保存在 Microsoft Edge 里，登录后可能由 Edge 在你的设备之间同步，开发者无法访问这些数据。
@@ -149,7 +151,7 @@ Open In New Tab 只在你指定的网站上，把链接改为在新标签页中�
 
 ## Long description (Traditional Chinese)
 
-For the `zh-TW` row. 637 characters, inside the same range. Mirrors the
+For the `zh-TW` row. 645 characters, inside the same range. Mirrors the
 Simplified Chinese version fact for fact, in the register the `zh-TW` strings
 already use (`白名單`, `分頁`, `網域`, `擴充功能`, `設定`, `彈出介面`,
 `工具列`), and uses `其他`, never `其它`.
@@ -165,7 +167,7 @@ Open In New Tab 只在你指定的網站上，把連結改為在新分頁中開�
 - 新分頁可以在前景開啟，也可以留在背景不搶焦點。
 - 設定頁支援匯入和匯出白名單。
 - 淺色、深色，或跟隨系統主題。
-- 介面提供 English、簡體中文與繁體中文。
+- 介面提供 English、簡體中文、繁體中文、日本語與한국어。
 
 隱私
 沒有分析工具，沒有追蹤，也不需要註冊帳號。白名單和偏好設定保存在 Microsoft Edge 裡，登入後可能由 Edge 在你的裝置之間同步，開發者無法存取這些資料。
@@ -178,13 +180,72 @@ Open In New Tab 只在你指定的網站上，把連結改為在新分頁中開�
 
 Every factual claim matches the English text one for one: nothing happens until
 a domain is whitelisted, one-click add and remove, foreground or background
-tabs, import and export, three theme options, three languages, no analytics or
+tabs, import and export, three theme options, five languages, no analytics or
 account, storage held by the browser and synced by the browser, protected
 internal pages and store gallery, free and open source.
 
-All three descriptions use the same compliant phrasing for the other browsers:
+## Long description (Japanese)
+
+For the `ja` row. 881 characters, inside the 250–10,000 range. Written in
+です・ます for the locale rather than translated line by line: the terms follow
+the shipped `ja` strings (`ホワイトリスト`, `新しいタブ`, `ドメイン`,
+`ポップアップ`, `設定`, `ツールバー`).
+
+```text
+Open In New Tab は、指定したウェブサイトのリンクを新しいタブで開く拡張機能です。読んでいるページはその場に残るので、記事を読みながらリンクを次々に開いても、元のページを見失いません。
+
+初期状態では何も変わりません。サイトを開いてツールバーの拡張機能アイコンをクリックし、現在のドメインをホワイトリストに追加してください。対象になるのはそのサイトだけで、ほかのウェブサイトは通常どおりに動作します。削除も同じ手順ででき、設定ページならホワイトリスト全体をまとめて管理できます。
+
+機能
+- ホワイトリスト方式：サイトを追加するまで、拡張機能は何もしません。
+- ポップアップから現在のドメインをワンクリックで追加・削除できます。
+- 新しいタブは前面で開くことも、バックグラウンドで開くこともできます。
+- 設定ページからドメイン一覧をインポート・エクスポートできます。
+- ライト、ダーク、またはシステムのテーマに合わせられます。
+- インターフェースは English、简体中文、繁體中文、日本語、한국어 に対応しています。
+
+プライバシー
+アクセス解析もトラッキングもアカウントもありません。ドメイン一覧と設定は Microsoft Edge に保存され、Edge がログイン中の端末間で同期する場合があります。開発者がそのデータにアクセスすることはありません。
+
+動作環境と制限
+Windows、macOS、Linux 上の Microsoft Edge で動作します。Manifest V3 に対応したその他の Chromium 系ブラウザでも使用できます。ブラウザの内部ページ（edge://）と Microsoft Edge のアドオンサイトはブラウザ自体が保護しているため、どの拡張機能も動作できません。そのようなページでは、効果のない「追加」を出す代わりに、ポップアップが理由を表示します。
+
+無料・オープンソースです。ソースコードと不具合の報告：https://github.com/shiroixw/OpenInNewTab
+```
+
+## Long description (Korean)
+
+For the `ko` row. 967 characters, inside the same range. Written in 해요체 for
+the locale, with the terms the shipped `ko` strings use (`화이트리스트`,
+`새 탭`, `도메인`, `팝업`, `설정`, `툴바`).
+
+```text
+Open In New Tab은 지정한 웹사이트에서 링크를 새 탭으로 열어 주는 확장 프로그램이에요. 읽고 있던 페이지는 그 자리에 그대로 남아 있어서, 기사를 읽다가 링크를 여러 개 열어도 원래 페이지를 놓치지 않아요.
+
+처음에는 아무것도 바뀌지 않아요. 사이트를 열고 툴바의 확장 프로그램 아이콘을 클릭한 다음 현재 도메인을 화이트리스트에 추가하세요. 적용되는 건 그 사이트뿐이고, 다른 웹사이트는 평소처럼 동작해요. 삭제도 같은 방법으로 할 수 있고, 설정 페이지에서는 화이트리스트 전체를 한 번에 관리할 수 있어요.
+
+기능
+- 화이트리스트 방식: 사이트를 추가하기 전까지 확장 프로그램은 아무것도 하지 않아요.
+- 팝업에서 현재 도메인을 클릭 한 번으로 추가하거나 삭제할 수 있어요.
+- 새 탭을 앞에서 열 수도 있고, 백그라운드에서 열 수도 있어요.
+- 설정 페이지에서 도메인 목록을 가져오거나 내보낼 수 있어요.
+- 라이트, 다크, 또는 시스템 테마를 따를 수 있어요.
+- 인터페이스는 English, 简体中文, 繁體中文, 日本語, 한국어를 지원해요.
+
+개인정보
+분석 도구도, 추적도, 계정도 없어요. 도메인 목록과 설정은 Microsoft Edge에 저장되며, Edge가 로그인한 기기 사이에서 동기화할 수 있어요. 개발자는 그 데이터에 접근할 수 없어요.
+
+요구 사항과 제한
+Windows, macOS, Linux의 Microsoft Edge에서 동작해요. Manifest V3를 지원하는 다른 Chromium 기반 브라우저에서도 사용할 수 있어요. 브라우저 내부 페이지(edge://)와 Microsoft Edge 추가 기능 사이트는 브라우저 자체가 보호하기 때문에 어떤 확장 프로그램도 실행될 수 없어요. 그런 페이지에서는 효과가 없는 '추가'를 보여 주는 대신 팝업이 이유를 설명해요.
+
+무료이자 오픈 소스예요. 소스 코드와 문제 신고: https://github.com/shiroixw/OpenInNewTab
+```
+
+All five descriptions use the same compliant phrasing for the other browsers:
 `other Chromium browsers that support Manifest V3`, `其他支持 Manifest V3 的
-Chromium 系浏览器`, and `其他支援 Manifest V3 的 Chromium 系瀏覽器`. No other
+Chromium 系浏览器`, `其他支援 Manifest V3 的 Chromium 系瀏覽器`,
+`Manifest V3 に対応したその他の Chromium 系ブラウザ`, and
+`Manifest V3를 지원하는 다른 Chromium 기반 브라우저`. No other
 browser is named anywhere in the listing copy, which keeps the requirement line
 true — the package is Manifest V3 and runs in any Chromium browser that supports
 it — without tripping Edge's rules that a Chrome extension's description be
@@ -268,11 +329,13 @@ shortly after submitting; it is a policy-text change, not a behaviour change.
 ## Per-language requirements
 
 Edge requires a long description and a logo **for each language** in the
-package, not just one. All three descriptions now exist in this file:
+package, not just one. All five descriptions now exist in this file:
 
-- `en` — 1,375 characters, above.
-- `zh-CN` — 629 characters, above.
-- `zh-TW` — 637 characters, above.
+- `en` — 1,393 characters, above.
+- `zh-CN` — 637 characters, above.
+- `zh-TW` — 645 characters, above.
+- `ja` — 881 characters, above.
+- `ko` — 967 characters, above.
 
 The manifest short descriptions are already localized and cannot substitute
 for these; they are a different, 132-character field.
@@ -289,7 +352,7 @@ uploaded to every row with the **Duplicate** action on the Details page. See
 | Extension logo | 1:1, 300×300 recommended, 128×128 minimum | No suitable source in the repository; see below |
 | Small promotional tile | 440×280 | `store/promo/promo-small-{en,zh}.png` |
 | Large promotional tile | 1400×560 | `store/promo/promo-marquee-{en,zh}.png` |
-| Screenshots | 640×480 or 1280×800, up to 6 | `store/screenshots/marketing/{en,zh-CN}/0{1..4}-*.png` (1280×800) |
+| Screenshots | 640×480 or 1280×800, up to 6 | `store/screenshots/marketing/{en,zh-CN,ja,ko}/0{1..4}-*.png` (1280×800) |
 | YouTube video | Optional | `https://www.youtube.com/watch?v=MJrU5rUz8Dg` |
 
 The existing store graphics were produced for the Chrome Web Store but their
@@ -352,7 +415,8 @@ None of the following can be automated from this repository:
    The manifest must not contain `update_url` — it does not, and packaging does
    not add one.
 3. Fill Availability, Properties, and the Privacy page with the values above.
-4. Paste the `zh-CN` and `zh-TW` long descriptions into their Store-listing rows.
+4. Paste the `zh-CN`, `zh-TW`, `ja` and `ko` long descriptions into their
+   Store-listing rows.
 5. Render the 300×300 logo, upload it, and use **Duplicate** to copy it to the
    other language rows.
 6. Upload the tiles and screenshots per language.

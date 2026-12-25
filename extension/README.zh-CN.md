@@ -41,7 +41,7 @@
 -   **持久化存储**：使用 Chrome 的 storage API 保存用户偏好
 -   **暗色模式支持**：自动适配系统暗色/亮色模式偏好
 -   **现代化 UI**：简洁、响应式设计，流畅的动画和悬停效果
--   **国际化**：根据浏览器设置自动检测语言（English / 简体中文 / 繁體中文）
+-   **国际化**：根据浏览器设置自动检测语言（English / 简体中文 / 繁體中文 / 日本語 / 한국어）
 -   **后台打开**（可选）：新标签在后台打开，不抢走当前页焦点
 -   **欢迎引导**：首次安装时自动打开欢迎页，介绍白名单模式并引导完成首次设置
 -   **更新提示**：改变使用方式的版本会在弹窗底部显示一行可关闭的说明（`v1.8.0 · …` 加更新日志链接），不占用白名单区域；无感版本不打扰，不会自动打开任何标签页，可在 `设置 → 更新` 中关闭
@@ -97,7 +97,7 @@
 
 ### 更新提示
 
-每个版本在 [`update-notices.js`](./update-notices.js) 里登记一次：`showUpdateNotice: false` 表示无感发布，`showUpdateNotice: true` 表示要在弹窗里说明一句，此时必须补齐三种语言的文案。无论哪种，设置页页脚都常驻更新日志入口。
+每个版本在 [`update-notices.js`](./update-notices.js) 里登记一次：`showUpdateNotice: false` 表示无感发布，`showUpdateNotice: true` 表示要在弹窗里说明一句，此时必须补齐五种语言的文案。无论哪种，设置页页脚都常驻更新日志入口。
 
 `npm run release:check` 负责另一半约束——被打包的版本必须有登记、登记必须完整、且 `CHANGELOG.md` 里有对应条目。它挂在 `npm run pack:extension` 与发布流水线里，所以不会出现"发了版却没人解释"的情况。关闭弹窗内的提示会写入 `dismissedUpdateNotice`（只对该版本生效）；`updateNoticeEnabled: false` 则彻底关闭。
 
@@ -135,7 +135,7 @@
 2. 点击设置面板底部的"更多设置"
 3. 访问完整的配置页面，包括：
     - 主题设置（亮色/暗色/自动）
-    - 语言设置（English / 简体中文 / 繁體中文）
+    - 语言设置（English / 简体中文 / 繁體中文 / 日本語 / 한국어）
     - 完整的白名单管理
     - 导入/导出白名单数据
 
@@ -205,13 +205,15 @@ Chrome 会拒绝在部分页面上运行内容脚本（浏览器内置页、其�
 
 扩展会自动检测您的浏览器语言，并以相应语言显示界面。你也可以在弹窗 / 选项页的语言选择器中手动指定。
 
--   **English**（默认）：当浏览器语言不是中文时使用
+-   **English**（默认）：当浏览器语言不属于已支持的语言时使用
 -   **简体中文（zh-CN）**：当浏览器语言以 `zh` 开头（如 zh-CN）时使用
 -   **繁體中文（zh-TW）**：用于 zh-TW / zh-HK / zh-MO / zh-Hant 等变体
+-   **日本語（ja）**：用于 `ja` 及 `ja-*` 标签（如 ja-JP）
+-   **한국어（ko）**：用于 `ko` 及 `ko-*` 标签（如 ko-KR）
 
-所有用户界面元素均已国际化，包括弹窗、通知和设置。Chrome 应用商店的元数据（`extension/_locales/{en,zh_CN,zh_TW}/messages.json`）也已本地化。
+所有用户界面元素均已国际化，包括弹窗、通知和设置。Chrome 应用商店的元数据（`extension/_locales/{en,zh_CN,zh_TW,ja,ko}/messages.json`）也已本地化。
 
-翻译文案以 `shared/locales/ext/{en,zh-CN,zh-TW}.json` 为唯一来源。修改后运行 `npm run i18n:sync` 重新生成 `extension/i18n-bundle.js`。
+翻译文案以 `shared/locales/ext/{en,zh-CN,zh-TW,ja,ko}.json` 为唯一来源。修改后运行 `npm run i18n:sync` 重新生成 `extension/i18n-bundle.js`。`us` 命名空间仍是 3 种语言，见 `scripts/sync-locales.mjs`。
 
 ## 暗色模式支持
 
