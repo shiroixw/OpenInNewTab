@@ -1,0 +1,14 @@
+{
+    "extName": {
+        "message": "Open In New Tab（新しいタブで開く）",
+        "description": "The name of the extension."
+    },
+    "extDesc": {
+        "message": "ホワイトリストに追加したサイトだけで、リンクを新しいタブで開きます。ワンクリックで現在のドメインを追加でき、ほかのサイトはそのままです。",
+        "description": "The description of the extension."
+    },
+    "actionTitle": {
+        "message": "Open In New Tab - ホワイトリストの管理",
+        "description": "The default title of the extension's action."
+    }
+}

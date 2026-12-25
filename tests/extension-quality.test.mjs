@@ -38,7 +38,7 @@ describe("extension quality contracts", () => {
         // Store shows as the summary in search results. The store rejects a
         // longer one, and the edit happens by hand in three JSON files, so the
         // limit is asserted here instead of being rediscovered at upload time.
-        for (const locale of ["en", "zh_CN", "zh_TW"]) {
+        for (const locale of ["en", "zh_CN", "zh_TW", "ja", "ko"]) {
             const messages = JSON.parse(
                 readFileSync(
                     join(root, "extension/_locales", locale, "messages.json"),
