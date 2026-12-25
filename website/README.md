@@ -10,7 +10,7 @@ Restrained, neutral-first aesthetic inspired by Linear / Resend / shadcn.com. En
 
 - **One accent, many neutrals** — single brand color (teal `#2dd4bf` dark / `#0d9488` light) exposed as `--color-accent*` tokens. No hard-coded hex values anywhere.
 - **No gradients, one glow** — purple/blue gradients fully removed; one low-saturation radial glow at the top of the Hero is the only decorative gradient.
-- **Token, not literal** — colors, spacing, radius, transitions live in `:root` / `[data-theme='light']`. SVG icons use `stroke="currentColor"` driven by parent `color`.
+- **Token, not literal** — colors, spacing, radius, transitions live in `:root` / `[data-theme='light']`. SVG icons use `stroke="currentColor"` driven by parent `color`. The one native control, the language `<select>`, reads the `--color-input-bg` / `--color-input-border` tokens that mirror [`shared/STYLE_TOKENS.md`](../shared/STYLE_TOKENS.md) §1.2.1.
 - **System first** — system font stack, follows `prefers-color-scheme`, SVG icons only (no emoji in UI chrome). Icons come from [Lucide](https://lucide.dev) with a canonical copy in [`shared/icons/`](../shared/icons/README.md) shared with the extension.
 - **Minimal surface** — change one thing at a time; deleting a class must delete its DOM and CSS rule together.
 
@@ -18,8 +18,8 @@ Restrained, neutral-first aesthetic inspired by Linear / Resend / shadcn.com. En
 
 -   **Modern Design**: Clean, responsive layout with smooth animations
 -   **Dark Mode Support**: Auto-detects system theme with manual toggle and persistence
--   **Interactive Elements**: Tab switching, smooth scrolling, copy buttons, theme switcher
--   **Fully Responsive**: Works perfectly on desktop, tablet, and mobile
+-   **Interactive Elements**: Tab switching, smooth scrolling, copy buttons, theme switcher, a native language `<select>` covering all five locales, and a mobile nav drawer
+-   **Fully Responsive**: Works perfectly on desktop, tablet, and mobile — below 768px the nav collapses into a drawer that keeps the links, the language select and the theme toggle reachable
 -   **Performance Optimized**: Lightweight, fast loading, smooth animations
 -   **Crawlable & Shareable**: Canonical URLs, Open Graph / Twitter Card previews, `robots.txt` and `sitemap.xml`
 -   **Real UI Previews**: Three captured screenshots of the extension popup and settings page — no mockups, no placeholder tiles

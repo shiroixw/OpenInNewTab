@@ -3,6 +3,8 @@
     "navFeatures": "功能特性",
     "navVersions": "版本选择",
     "navInstall": "安装指南",
+    "languageLabel": "语言",
+    "navMenuLabel": "菜单",
     "heroTitle": "智能链接管理",
     "heroTitleHighlight": "随心所控",
     "heroSubtitle": "通过智能白名单控制，强制每个链接在新标签页打开。",

@@ -3,6 +3,8 @@
     "navFeatures": "機能",
     "navVersions": "バージョン",
     "navInstall": "インストール",
+    "languageLabel": "言語",
+    "navMenuLabel": "メニュー",
     "heroTitle": "スマートなリンク管理を",
     "heroTitleHighlight": "思いのままに",
     "heroSubtitle": "インテリジェントなホワイトリスト制御で、すべてのリンクを新しいタブで開きます。",

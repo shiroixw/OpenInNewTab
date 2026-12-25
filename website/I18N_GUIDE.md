@@ -4,7 +4,7 @@ The website supports **English**, **简体中文 (zh-CN)**, **繁體中文 (zh-T
 
 1.  **Language Detection**: Automatically detects browser language on first load (ja / ja-* → 日本語; ko / ko-* → 한국어; zh-TW / zh-HK / zh-MO / zh-Hant → 繁體中文; other zh* → 简体中文; everything else → English).
 2.  **Persistent Storage**: Saves the user's language preference in `localStorage` (`user-language` key, BCP-47 value). Legacy stored `"zh"` canonicalizes to `"zh-CN"`.
-3.  **Manual Switch**: The nav-bar language button cycles `en → zh-CN → zh-TW → ja → ko → en` and shows the label of the locale you will switch to.
+3.  **Manual Switch**: The nav-bar language `<select>` lists every locale in `SUPPORTED_LOCALES` order (built by `i18n.fillLanguageSelect()`), shows the rendered locale, and persists the pick on `change`.
 4.  **Complete Coverage**: All user-facing text is translated.
 
 ## Single source of truth
@@ -31,8 +31,8 @@ The generated `website/i18n.js` exposes two globals:
 ### How it works
 
 1.  **Initialization**: on load, `i18n.resolveStoredLocale(localStorage["user-language"])` resolves a concrete locale (falling back to browser detection), then `applyLanguage()` writes every `[data-i18n]` element's `textContent` from `translations[lang][key]`.
-2.  **Language switching**: clicking the toggle advances to the next locale in the cycle, re-applies, and persists the choice.
-3.  **Complex elements**: `updateComplexElements()` also rewrites the Greasy Fork listing link prefix (`i18n.greasyForkLangPrefix(lang)`) and resets copy-button labels.
+2.  **Language switching**: picking a locale in the select re-applies the copy and persists the choice to `user-language`. The select is populated by `i18n.fillLanguageSelect()`, so its option order always follows `SUPPORTED_LOCALES`.
+3.  **Complex elements**: `updateComplexElements()` also rewrites the Greasy Fork listing link prefix (`i18n.greasyForkLangPrefix(lang)`) and resets copy-button labels; `updateControlLabels()` localizes the accessible names of the language select and the mobile menu button.
 
 ## Adding a new language
 
@@ -57,8 +57,9 @@ Both the website and the extension read their locale list from
     `shared/locales/ext/`. Add the directory to the loop in
     `tests/extension-quality.test.mjs` so an over-long `extDesc` fails the build.
 6.  Run `npm run i18n:sync`, then bump the `i18n.js?v=` query string in
-    `website/index.html` and `website/privacy-policy.html`. The bundle is
-    strongly cached and no script maintains that key.
+    `website/index.html` and `website/privacy-policy.html` (and `script.js?v=`
+    if the JS changed). The bundle is strongly cached and no script maintains
+    that key.
 7.  Add the locale to `NOTICE_LOCALES` in `extension/update-notices.js` **and**
     fill the copy for every historical entry in the same commit; the release
     gate validates all of them.

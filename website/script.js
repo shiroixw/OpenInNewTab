@@ -173,41 +173,14 @@
     }
 
     /**
-     * Language Management System (Single Button)
+     * Language Management System (native select)
      */
     function initLanguageSystem() {
         const LANG_STORAGE_KEY = "user-language"
-        const langToggle = document.getElementById("langToggle")
-        const langIcon = langToggle?.querySelector(".lang-icon")
-
-        // Cycle order: en → zh-CN → zh-TW → ja → ko → en, derived from
-        // SUPPORTED_LOCALES so adding a locale needs no change here.
-        const CYCLE = i18n.SUPPORTED_LOCALES
-        const LABELS = i18n.LOCALE_LABELS
+        const langSelect = document.getElementById("langSelect")
 
         function getUserLanguage() {
             return i18n.resolveStoredLocale(localStorage.getItem(LANG_STORAGE_KEY))
-        }
-
-        function nextLocale(lang) {
-            const idx = CYCLE.indexOf(lang)
-            if (idx === -1) {
-                return CYCLE[0]
-            }
-            return CYCLE[(idx + 1) % CYCLE.length]
-        }
-
-        function labelFor(id) {
-            const entry = LABELS.find((item) => item.id === id)
-            return entry ? entry.label : id
-        }
-
-        // The toggle shows the CURRENT locale's label (clicking cycles to the next),
-        // so the button always reflects the language the page is rendered in.
-        function updateIcon(lang) {
-            if (langIcon) {
-                langIcon.textContent = labelFor(lang)
-            }
         }
 
         function applyLanguage(lang) {
@@ -225,8 +198,29 @@
             })
 
             updateComplexElements(lang)
-            updateIcon(lang)
+            updateControlLabels(lang)
             document.documentElement.setAttribute("lang", lang)
+            if (langSelect) {
+                langSelect.value = lang
+            }
+        }
+
+        // The language select and the drawer button carry their own accessible
+        // names; they have no text node for the data-i18n sweep to update.
+        function updateControlLabels(lang) {
+            if (langSelect) {
+                langSelect.setAttribute(
+                    "aria-label",
+                    i18n.getText("languageLabel", lang)
+                )
+            }
+            const menuButton = document.getElementById("mobileMenuBtn")
+            if (menuButton) {
+                menuButton.setAttribute(
+                    "aria-label",
+                    i18n.getText("navMenuLabel", lang)
+                )
+            }
         }
 
         function updateFooterCopyright(lang) {
@@ -279,18 +273,16 @@
             })
         }
 
-        function toggleLanguage() {
-            const currentLang = document.documentElement.getAttribute("lang")
-            const newLang = nextLocale(currentLang)
-            applyLanguage(newLang)
-            localStorage.setItem(LANG_STORAGE_KEY, newLang)
-        }
-
         const initialLang = getUserLanguage()
+        i18n.fillLanguageSelect(langSelect, initialLang)
         applyLanguage(initialLang)
 
-        if (langToggle) {
-            langToggle.addEventListener("click", toggleLanguage)
+        if (langSelect) {
+            langSelect.addEventListener("change", () => {
+                const lang = i18n.normalizeLocale(langSelect.value)
+                applyLanguage(lang)
+                localStorage.setItem(LANG_STORAGE_KEY, lang)
+            })
         }
     }
 
@@ -339,11 +331,82 @@
     }
 
     /**
+     * Mobile Navigation Drawer
+     *
+     * At <=768px `.nav-links` collapses into a panel under the bar, so the
+     * hamburger is the only way to reach the nav links, the language select
+     * and the theme toggle. The drawer is a plain CSS `display` swap driven by
+     * `.nav-links-open` on `<nav>`: nothing is hidden with `visibility` or
+     * `inert`, so no focus trap and no scroll lock are needed while closed.
+     */
+    function initMobileNav() {
+        const nav = document.querySelector(".nav")
+        const menuButton = document.getElementById("mobileMenuBtn")
+        const navLinks = document.getElementById("navLinks")
+
+        if (!nav || !menuButton || !navLinks) {
+            return
+        }
+
+        const OPEN_CLASS = "nav-links-open"
+        const DESKTOP_QUERY = window.matchMedia("(min-width: 769px)")
+
+        function isOpen() {
+            return nav.classList.contains(OPEN_CLASS)
+        }
+
+        function setOpen(open) {
+            // Closing while focus sits inside the panel would drop focus to
+            // <body>; hand it back to the toggle that owns the panel first.
+            if (!open && navLinks.contains(document.activeElement)) {
+                menuButton.focus()
+            }
+            nav.classList.toggle(OPEN_CLASS, open)
+            menuButton.setAttribute("aria-expanded", String(open))
+        }
+
+        menuButton.addEventListener("click", () => {
+            const open = !isOpen()
+            setOpen(open)
+            // The panel follows the toggle in DOM order, so Tab would skip it;
+            // move focus to the first control so keyboard users land inside.
+            if (open) {
+                navLinks.querySelector("a, button, select")?.focus()
+            }
+        })
+
+        // Escape closes the drawer and returns focus to the control that opened
+        // it, which is where a keyboard user expects to land.
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && isOpen()) {
+                setOpen(false)
+            }
+        })
+
+        // Following a nav link means the drawer has served its purpose; close it
+        // so the target section is not covered by the panel.
+        navLinks.addEventListener("click", (event) => {
+            if (event.target.closest("a")) {
+                setOpen(false)
+            }
+        })
+
+        // Resizing to the desktop layout restores the inline nav, so drop the
+        // open state rather than leaving aria-expanded="true" on a hidden button.
+        DESKTOP_QUERY.addEventListener("change", (event) => {
+            if (event.matches) {
+                setOpen(false)
+            }
+        })
+    }
+
+    /**
      * Initialize all functionality when DOM is ready
      */
     function initialize() {
         initLanguageSystem()
         initThemeSystem()
+        initMobileNav()
         initInstallTabs()
         initCopyButtons()
         initSmoothScroll()

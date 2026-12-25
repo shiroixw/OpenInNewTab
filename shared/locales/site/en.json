@@ -3,6 +3,8 @@
     "navFeatures": "Features",
     "navVersions": "Versions",
     "navInstall": "Installation",
+    "languageLabel": "Language",
+    "navMenuLabel": "Menu",
     "heroTitle": "Smart Link Management",
     "heroTitleHighlight": "Your Way",
     "heroSubtitle": "Force all links to open in new tab with intelligent whitelist control.",
