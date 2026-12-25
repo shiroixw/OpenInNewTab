@@ -88,6 +88,26 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ### [Unreleased]
 
+### [1.9.0] — 2026-12-25
+
+#### Added
+- **Japanese and Korean interface.** The popup, options page, welcome page and
+  in-product notices now ship in `ja` and `ko` alongside English, Simplified
+  Chinese and Traditional Chinese, and the browser language routes to them
+  automatically (`ja` / `ja-*`, `ko` / `ko-*`). Both can also be picked by hand
+  in the language selector.
+- The website and the store copy are localized for the same two languages: the
+  landing page detects and switches to `ja` / `ko`, and the package ships
+  Japanese and Korean `extName` / `extDesc` / action-title rows, so the store
+  listings gain both language rows from `extension/_locales/`.
+
+#### Fixed
+- Marketing screenshots render Japanese and Korean with their own font stack
+  scoped through `:lang(ja)` / `:lang(ko)`, so kanji are no longer unified into
+  the Simplified Chinese glyphs. The composed scenes also set `colorScheme`
+  from their own theme instead of inheriting the host's, which had rendered the
+  dark scene light.
+
 ### [1.8.1] — 2026-12-23
 
 #### Changed
