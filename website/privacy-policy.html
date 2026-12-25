@@ -35,7 +35,7 @@
 
         <link rel="icon" href="icon16.png" />
         <link rel="stylesheet" href="styles.css" />
-        <script src="i18n.js?v=20261225"></script>
+        <script src="i18n.js?v=20261225b"></script>
     </head>
     <body>
         <!-- Navigation -->
@@ -50,22 +50,23 @@
                     />
                     <span class="logo-text">Open In New Tab</span>
                 </a>
-                <ul class="nav-links">
+                <ul class="nav-links" id="navLinks">
                     <li>
                         <a data-i18n="navHome" href="index.html">Home</a>
                     </li>
                     <li>
                         <a data-i18n="navFeatures" href="index.html#features">Features</a>
                     </li>
-                    <li>
+                    <li class="nav-divider">
                         <a data-i18n="navInstall" href="index.html#install">Installation</a>
                     </li>
-                    <li>
-                        <button class="lang-toggle" id="langToggle" title="Switch language">
-                            <span class="lang-icon">EN</span>
-                        </button>
-                    </li>
-                    <li>
+                    <li class="nav-control">
+                        <div class="lang-select-wrap">
+                            <select id="langSelect" class="lang-select" aria-label="Language"></select>
+                            <svg class="lang-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+                        </div>
                         <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
                             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <circle cx="12" cy="12" r="4"/>
@@ -92,6 +93,22 @@
                         </a>
                     </li>
                 </ul>
+                <button
+                    class="mobile-menu-btn"
+                    id="mobileMenuBtn"
+                    aria-label="Menu"
+                    aria-expanded="false"
+                    aria-controls="navLinks"
+                >
+                    <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                    <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                </button>
             </div>
         </nav>
 
@@ -251,6 +268,6 @@
             </div>
         </footer>
 
-        <script src="script.js?v=20260907"></script>
+        <script src="script.js?v=20261225b"></script>
     </body>
 </html>

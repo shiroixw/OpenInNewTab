@@ -3,6 +3,8 @@
     "navFeatures": "功能特性",
     "navVersions": "版本選擇",
     "navInstall": "安裝指南",
+    "languageLabel": "語言",
+    "navMenuLabel": "選單",
     "heroTitle": "智慧連結管理",
     "heroTitleHighlight": "隨心所控",
     "heroSubtitle": "透過智慧白名單控制，強制每個連結在新分頁開啟。",

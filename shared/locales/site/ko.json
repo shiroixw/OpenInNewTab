@@ -3,6 +3,8 @@
     "navFeatures": "기능",
     "navVersions": "버전",
     "navInstall": "설치",
+    "languageLabel": "언어",
+    "navMenuLabel": "메뉴",
     "heroTitle": "똑똑한 링크 관리,",
     "heroTitleHighlight": "원하는 방식으로",
     "heroSubtitle": "지능적인 화이트리스트 제어로 모든 링크를 새 탭에서 열어요.",
