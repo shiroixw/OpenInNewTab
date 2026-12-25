@@ -469,12 +469,12 @@
 				"zh-CN": {
 					eyebrow: "设置",
 					title: '明暗主题<br /><span class="accent">与多语言</span>',
-					desc: "跟随系统或手动切换，支持简体中文、繁體中文与 English。",
+					desc: "跟随系统或手动切换，界面提供简体中文、繁體中文、English、日本語与한국어。",
 				},
 				en: {
 					eyebrow: "Settings",
-					title: 'Light, dark<br /><span class="accent">and 3 languages</span>',
-					desc: "Follow the system or pick manually — English, 简体中文 and 繁體中文.",
+					title: 'Light, dark<br /><span class="accent">and 5 languages</span>',
+					desc: "Follow the system or pick manually — English, 简体中文, 繁體中文, 日本語 and 한국어.",
 				},
 			},
 			visuals(lang) {
