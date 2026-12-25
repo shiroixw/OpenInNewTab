@@ -180,7 +180,8 @@
         const langToggle = document.getElementById("langToggle")
         const langIcon = langToggle?.querySelector(".lang-icon")
 
-        // Cycle order: en → zh-CN → zh-TW → en.
+        // Cycle order: en → zh-CN → zh-TW → ja → ko → en, derived from
+        // SUPPORTED_LOCALES so adding a locale needs no change here.
         const CYCLE = i18n.SUPPORTED_LOCALES
         const LABELS = i18n.LOCALE_LABELS
 

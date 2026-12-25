@@ -182,10 +182,10 @@ describe("i18n runtime: language select", () => {
         const select = { innerHTML: "", value: "" }
         i18n.fillLanguageSelect(select, "zh")
         assert.equal(select.value, "zh-CN")
-        for (const label of ["English", "简体中文", "繁體中文"]) {
+        for (const label of ["English", "简体中文", "繁體中文", "日本語", "한국어"]) {
             assert.ok(select.innerHTML.includes(label), `missing ${label}`)
         }
-        assert.equal(select.innerHTML.match(/<option/g).length, 3)
+        assert.equal(select.innerHTML.match(/<option/g).length, 5)
     })
 
     it("is a no-op when the element is absent", () => {
@@ -211,7 +211,10 @@ describe("i18n runtime: exposed contract", () => {
     it("freezes the constants it hands out", () => {
         assert.equal(Object.isFrozen(i18n.SUPPORTED_LOCALES), true)
         assert.equal(Object.isFrozen(i18n.LOCALE_LABELS), true)
-        assert.deepEqual([...i18n.SUPPORTED_LOCALES], ["en", "zh-CN", "zh-TW"])
+        assert.deepEqual(
+            [...i18n.SUPPORTED_LOCALES],
+            ["en", "zh-CN", "zh-TW", "ja", "ko"]
+        )
         assert.equal(i18n.DEFAULT_LOCALE, "en")
     })
 

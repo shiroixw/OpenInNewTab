@@ -4,7 +4,7 @@
  * Shared i18n runtime. `scripts/sync-locales.mjs` concatenates this after
  * `I18nLocales`. Consumers call `createI18n(I18nLocales)`.
  *
- * Locale ids are BCP-47: en, zh-CN, zh-TW.
+ * Locale ids are BCP-47: en, zh-CN, zh-TW, ja, ko.
  * Legacy stored "zh" canonicalizes to zh-CN.
  * zh-HK / zh-MO / zh-Hant* map to zh-TW; other zh* map to zh-CN.
  */
@@ -32,11 +32,19 @@ function createI18n(locales) {
     "use strict"
 
     const DEFAULT_LOCALE = "en"
-    const SUPPORTED_LOCALES = Object.freeze(["en", "zh-CN", "zh-TW"])
+    const SUPPORTED_LOCALES = Object.freeze([
+        "en",
+        "zh-CN",
+        "zh-TW",
+        "ja",
+        "ko",
+    ])
     const LOCALE_LABELS = Object.freeze([
         { id: "en", label: "English" },
         { id: "zh-CN", label: "简体中文" },
         { id: "zh-TW", label: "繁體中文" },
+        { id: "ja", label: "日本語" },
+        { id: "ko", label: "한국어" },
     ])
     /** @type {LocaleCatalog} */
     const catalog = locales && typeof locales === "object" ? locales : {}
