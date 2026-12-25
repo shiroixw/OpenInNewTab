@@ -24,6 +24,8 @@ const notifyNotice = {
     en: { title: "A title" },
     "zh-CN": { title: "标题" },
     "zh-TW": { title: "標題" },
+    ja: { title: "タイトル" },
+    ko: { title: "제목" },
 }
 
 describe("shipped notices", () => {
@@ -86,7 +88,7 @@ describe("resolveNoticeCopy", () => {
 })
 
 describe("validateUpdateNotice", () => {
-    it("accepts a complete trilingual notice", () => {
+    it("accepts a complete notice in every shipped locale", () => {
         assert.deepEqual(validateUpdateNotice(notifyNotice), [])
     })
 
