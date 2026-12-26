@@ -1,7 +1,7 @@
 /**
  * sync-locales.mjs — single source of truth → generated bundles.
  *
- * Sources:  shared/locales/{ext,site}/{en,zh-CN,zh-TW,ja,ko}.json
+ * Sources:  shared/locales/{ext,site}/{en,zh-CN,zh-TW,ja,ko,ru}.json
  *           shared/locales/us/{en,zh-CN,zh-TW}.json
  * Outputs:
  *   - extension/i18n-bundle.js   (ext namespace + createI18n runtime)
@@ -22,7 +22,7 @@ const localesDir = path.join(root, "shared", "locales")
 const runtimePath = path.join(root, "shared", "i18n.js")
 
 const NAMESPACES = ["ext", "us", "site"]
-const LOCALES = ["en", "zh-CN", "zh-TW", "ja", "ko"]
+const LOCALES = ["en", "zh-CN", "zh-TW", "ja", "ko", "ru"]
 /** The userscript is unmaintained; keep its bundle at the locales it ships. */
 const NAMESPACE_LOCALES = {
     ext: LOCALES,

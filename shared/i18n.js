@@ -4,10 +4,10 @@
  * Shared i18n runtime. `scripts/sync-locales.mjs` concatenates this after
  * `I18nLocales`. Consumers call `createI18n(I18nLocales)`.
  *
- * Locale ids are BCP-47: en, zh-CN, zh-TW, ja, ko.
+ * Locale ids are BCP-47: en, zh-CN, zh-TW, ja, ko, ru.
  * Legacy stored "zh" canonicalizes to zh-CN.
  * zh-HK / zh-MO / zh-Hant* map to zh-TW; other zh* map to zh-CN.
- * ja / ja-* map to ja; ko / ko-* map to ko.
+ * ja / ja-* map to ja; ko / ko-* map to ko; ru / ru-* map to ru.
  */
 
 /**
@@ -39,6 +39,7 @@ function createI18n(locales) {
         "zh-TW",
         "ja",
         "ko",
+        "ru",
     ])
     const LOCALE_LABELS = Object.freeze([
         { id: "en", label: "English" },
@@ -46,6 +47,7 @@ function createI18n(locales) {
         { id: "zh-TW", label: "繁體中文" },
         { id: "ja", label: "日本語" },
         { id: "ko", label: "한국어" },
+        { id: "ru", label: "Русский" },
     ])
     /** @type {LocaleCatalog} */
     const catalog = locales && typeof locales === "object" ? locales : {}
@@ -90,6 +92,9 @@ function createI18n(locales) {
         }
         if (lower === "ko" || lower.indexOf("ko-") === 0) {
             return "ko"
+        }
+        if (lower === "ru" || lower.indexOf("ru-") === 0) {
+            return "ru"
         }
         return DEFAULT_LOCALE
     }
