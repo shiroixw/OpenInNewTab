@@ -52,6 +52,14 @@ committed rather than generated at build time so deployment stays dependency-fre
 gallery includes the update-notes footer and the Settings → Updates / Release notes UI
 from extension 1.8.0.
 
+`website/screenshots/whitelist-demo.gif` (960×600, 24fps, ~750 KB) is the README demo:
+it adds `news.ycombinator.com` to the whitelist with one click, then opens a headline in a
+new tab while the list stays. It is a screen capture of the real unpacked extension driven
+through the DevTools protocol, not a mock. It lives here rather than in `store/` because
+`store/` holds listing assets and this one is only referenced by the two READMEs. The
+recording script is kept out of the repo, since it needs an X server, a Chrome for Testing
+build and `xdotool`; regenerate it by hand if the popup UI changes materially.
+
 ## SEO & Social Previews
 
 The site is a two-page static site. Search and sharing metadata is hand-maintained —
