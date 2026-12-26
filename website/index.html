@@ -34,8 +34,28 @@
         <meta name="twitter:image" content="https://open-in-new-tab.vercel.app/og-image.png" />
 
         <link rel="icon" href="icon16.png" />
+        <script>
+            // Theme bootstrap: runs before the stylesheet paints so the first
+            // frame already matches the resolved theme. Must agree with
+            // getUserTheme() in script.js.
+            ;(function () {
+                var theme = null
+                try {
+                    theme = localStorage.getItem("user-theme")
+                } catch (e) {
+                    theme = null
+                }
+                if (theme !== "dark" && theme !== "light") {
+                    theme = window.matchMedia("(prefers-color-scheme: dark)")
+                        .matches
+                        ? "dark"
+                        : "light"
+                }
+                document.documentElement.setAttribute("data-theme", theme)
+            })()
+        </script>
         <link rel="stylesheet" href="styles.css" />
-        <script src="i18n.js?v=20261225b"></script>
+        <script src="i18n.js?v=20261226"></script>
     </head>
     <body>
         <!-- Navigation -->
@@ -61,11 +81,29 @@
                         <a href="#install" data-i18n="navInstall">Installation</a>
                     </li>
                     <li class="nav-control">
-                        <div class="lang-select-wrap">
-                            <select id="langSelect" class="lang-select" aria-label="Language"></select>
-                            <svg class="lang-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="m6 9 6 6 6-6"/>
-                            </svg>
+                        <div class="lang-menu">
+                            <button
+                                class="lang-menu-trigger"
+                                id="langMenuBtn"
+                                type="button"
+                                aria-haspopup="menu"
+                                aria-expanded="false"
+                                aria-controls="langMenu"
+                            >
+                                <svg class="lang-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m5 8 6 6"/>
+                                    <path d="m4 14 6-6 2-3"/>
+                                    <path d="M2 5h12"/>
+                                    <path d="M7 2h1"/>
+                                    <path d="m22 22-5-10-5 10"/>
+                                    <path d="M14 18h6"/>
+                                </svg>
+                                <span class="lang-menu-label" id="langMenuLabel">English</span>
+                                <svg class="lang-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m6 9 6 6 6-6"/>
+                                </svg>
+                            </button>
+                            <div class="lang-menu-list" id="langMenu" role="menu" hidden></div>
                         </div>
                         <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
                             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -721,6 +759,6 @@
             </div>
         </footer>
 
-        <script defer src="script.js?v=20261225b"></script>
+        <script defer src="script.js?v=20261226"></script>
     </body>
 </html>
