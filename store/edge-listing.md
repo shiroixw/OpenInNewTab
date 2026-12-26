@@ -28,12 +28,12 @@ read-only in Partner Center: changing either means editing
 before packaging, because an over-long value is a package validation error and
 cannot be corrected in the listing form.
 
-| Field | Source | Edge limit | `en` | `zh_CN` | `zh_TW` | `ja` | `ko` |
+| Field | Source | Edge limit | `en` | `zh_CN` | `zh_TW` | `ja` | `ko` | `ru` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Extension name | `extName` | 45 characters | 15 | 25 | 23 | 25 | 25 |
-| Short description | `extDesc` | 132 characters | 131 | 55 | 54 | 68 | 72 |
+| Extension name | `extName` | 45 characters | 15 | 25 | 23 | 25 | 25 | 33 |
+| Short description | `extDesc` | 132 characters | 131 | 55 | 54 | 68 | 72 | 122 |
 
-All five locales are under both limits, so no package change is needed. Do not
+All six locales are under both limits. Do not
 pad the Chinese short descriptions towards 132: Edge measures the string it
 gets, and a longer one adds nothing.
 
@@ -46,7 +46,7 @@ in the install dialog, so leave room rather than aiming at the limit.
 
 Partner Center derives the available languages from `default_locale` plus the
 `_locales/` folders, so the listing arrives with `en`, `zh-CN`, `zh-TW`, `ja`,
-and `ko` rows. Each row needs its own long description and logo (see
+`ko`, and `ru` rows. Each row needs its own long description and logo (see
 [Per-language requirements](#per-language-requirements)).
 
 ### Listing name
@@ -58,8 +58,8 @@ Open In New Tab
 This is the shipped `extName` for `en`. The `zh_CN` and `zh_TW` names add the
 localized parenthetical (`Open In New Tab（在新标签页中打开）`,
 `Open In New Tab（在新分頁開啟）`), and `ja` / `ko` do the same
-(`Open In New Tab（新しいタブで開く）`, `Open In New Tab(새 탭에서 열기)`); all five
-are under 45 characters. Keep the
+(`Open In New Tab（新しいタブで開く）`, `Open In New Tab(새 탭에서 열기)`,
+`Open In New Tab (новая вкладка)`); all six are under 45 characters. Keep the
 name identical to the Chrome Web Store listing and to the GitHub repository —
 the name is the only identifier users can search across both stores.
 
@@ -88,7 +88,7 @@ Features
 - Open new tabs in the foreground, or in background tabs.
 - Import and export your domain list from the settings page.
 - Light, dark, or follow the system theme.
-- English, Simplified Chinese, Traditional Chinese, Japanese, and Korean interface.
+- English, Simplified Chinese, Traditional Chinese, Japanese, Korean, and Russian interface.
 
 Privacy
 No analytics, no tracking, and no account. Your domain list and preferences are stored by Microsoft Edge, and Edge may sync them across your signed-in devices. The developer has no access to that data.
@@ -96,7 +96,7 @@ No analytics, no tracking, and no account. Your domain list and preferences are 
 Requirements and limits
 Works in Microsoft Edge on Windows, macOS, and Linux. It also works in other Chromium browsers that support Manifest V3. Browser-internal pages (edge://) and the Microsoft Edge Add-ons gallery are protected by the browser itself, so no extension can run there; the popup says so instead of offering an add that would never take effect.
 
-Source code and issue reports: https://github.com/shiroixw/OpenInNewTab
+Source code and issue reports: https://github.com/shiroixw/OpenInNewTab?utm_source=edge-addons
 ```
 
 The copy is deliberately whitelist-first: "nothing changes by default" is the
@@ -138,7 +138,7 @@ Open In New Tab 只在你指定的网站上，把链接改为在新标签页中�
 - 新标签页可以在前台打开，也可以留在后台不抢焦点。
 - 设置页支持导入和导出白名单。
 - 浅色、深色，或跟随系统主题。
-- 界面提供 English、简体中文、繁體中文、日本語与한국어。
+- 界面提供 English、简体中文、繁體中文、日本語、한국어与 Русский。
 
 隐私
 没有统计分析，没有跟踪，也不需要注册账号。白名单和偏好设置保存在 Microsoft Edge 里，登录后可能由 Edge 在你的设备之间同步，开发者无法访问这些数据。
@@ -146,7 +146,7 @@ Open In New Tab 只在你指定的网站上，把链接改为在新标签页中�
 系统要求与限制
 适用于 Windows、macOS 和 Linux 上的 Microsoft Edge，也适用于其他支持 Manifest V3 的 Chromium 系浏览器。浏览器内置页面（edge://）和 Microsoft Edge 加载项网站由浏览器本身保护，任何扩展都无法在其中运行；遇到这类页面时，弹窗会直接说明原因，而不是给出一个永远不会生效的「添加」。
 
-免费、开源，源码与问题反馈：https://github.com/shiroixw/OpenInNewTab
+免费、开源，源码与问题反馈：https://github.com/shiroixw/OpenInNewTab?utm_source=edge-addons
 ```
 
 ## Long description (Traditional Chinese)
@@ -167,7 +167,7 @@ Open In New Tab 只在你指定的網站上，把連結改為在新分頁中開�
 - 新分頁可以在前景開啟，也可以留在背景不搶焦點。
 - 設定頁支援匯入和匯出白名單。
 - 淺色、深色，或跟隨系統主題。
-- 介面提供 English、簡體中文、繁體中文、日本語與한국어。
+- 介面提供 English、簡體中文、繁體中文、日本語、한국어與 Русский。
 
 隱私
 沒有分析工具，沒有追蹤，也不需要註冊帳號。白名單和偏好設定保存在 Microsoft Edge 裡，登入後可能由 Edge 在你的裝置之間同步，開發者無法存取這些資料。
@@ -175,12 +175,12 @@ Open In New Tab 只在你指定的網站上，把連結改為在新分頁中開�
 系統需求與限制
 適用於 Windows、macOS 和 Linux 上的 Microsoft Edge，也適用於其他支援 Manifest V3 的 Chromium 系瀏覽器。瀏覽器內建頁面（edge://）和 Microsoft Edge 附加元件網站由瀏覽器本身保護，任何擴充功能都無法在其中執行；遇到這類頁面時，彈出介面會直接說明原因，而不是給出一個永遠不會生效的「加入」。
 
-免費、開源，原始碼與問題回報：https://github.com/shiroixw/OpenInNewTab
+免費、開源，原始碼與問題回報：https://github.com/shiroixw/OpenInNewTab?utm_source=edge-addons
 ```
 
 Every factual claim matches the English text one for one: nothing happens until
 a domain is whitelisted, one-click add and remove, foreground or background
-tabs, import and export, three theme options, five languages, no analytics or
+tabs, import and export, three theme options, six languages, no analytics or
 account, storage held by the browser and synced by the browser, protected
 internal pages and store gallery, free and open source.
 
@@ -202,7 +202,7 @@ Open In New Tab は、指定したウェブサイトのリンクを新しいタ�
 - 新しいタブは前面で開くことも、バックグラウンドで開くこともできます。
 - 設定ページからドメイン一覧をインポート・エクスポートできます。
 - ライト、ダーク、またはシステムのテーマに合わせられます。
-- インターフェースは English、简体中文、繁體中文、日本語、한국어 に対応しています。
+- インターフェースは English、简体中文、繁體中文、日本語、한국어、Русский に対応しています。
 
 プライバシー
 アクセス解析もトラッキングもアカウントもありません。ドメイン一覧と設定は Microsoft Edge に保存され、Edge がログイン中の端末間で同期する場合があります。開発者がそのデータにアクセスすることはありません。
@@ -210,7 +210,7 @@ Open In New Tab は、指定したウェブサイトのリンクを新しいタ�
 動作環境と制限
 Windows、macOS、Linux 上の Microsoft Edge で動作します。Manifest V3 に対応したその他の Chromium 系ブラウザでも使用できます。ブラウザの内部ページ（edge://）と Microsoft Edge のアドオンサイトはブラウザ自体が保護しているため、どの拡張機能も動作できません。そのようなページでは、効果のない「追加」を出す代わりに、ポップアップが理由を表示します。
 
-無料・オープンソースです。ソースコードと不具合の報告：https://github.com/shiroixw/OpenInNewTab
+無料・オープンソースです。ソースコードと不具合の報告：https://github.com/shiroixw/OpenInNewTab?utm_source=edge-addons
 ```
 
 ## Long description (Korean)
@@ -230,7 +230,7 @@ Open In New Tab은 지정한 웹사이트에서 링크를 새 탭으로 열어 �
 - 새 탭을 앞에서 열 수도 있고, 백그라운드에서 열 수도 있어요.
 - 설정 페이지에서 도메인 목록을 가져오거나 내보낼 수 있어요.
 - 라이트, 다크, 또는 시스템 테마를 따를 수 있어요.
-- 인터페이스는 English, 简体中文, 繁體中文, 日本語, 한국어를 지원해요.
+- 인터페이스는 English, 简体中文, 繁體中文, 日本語, 한국어, Русский를 지원해요.
 
 개인정보
 분석 도구도, 추적도, 계정도 없어요. 도메인 목록과 설정은 Microsoft Edge에 저장되며, Edge가 로그인한 기기 사이에서 동기화할 수 있어요. 개발자는 그 데이터에 접근할 수 없어요.
@@ -238,10 +238,38 @@ Open In New Tab은 지정한 웹사이트에서 링크를 새 탭으로 열어 �
 요구 사항과 제한
 Windows, macOS, Linux의 Microsoft Edge에서 동작해요. Manifest V3를 지원하는 다른 Chromium 기반 브라우저에서도 사용할 수 있어요. 브라우저 내부 페이지(edge://)와 Microsoft Edge 추가 기능 사이트는 브라우저 자체가 보호하기 때문에 어떤 확장 프로그램도 실행될 수 없어요. 그런 페이지에서는 효과가 없는 '추가'를 보여 주는 대신 팝업이 이유를 설명해요.
 
-무료이자 오픈 소스예요. 소스 코드와 문제 신고: https://github.com/shiroixw/OpenInNewTab
+무료이자 오픈 소스예요. 소스 코드와 문제 신고: https://github.com/shiroixw/OpenInNewTab?utm_source=edge-addons
 ```
 
-All five descriptions use the same compliant phrasing for the other browsers:
+## Long description (Russian)
+
+For the `ru` row. Character count inside the 250–10,000 range. Written for the
+locale with the terms the shipped `ru` strings use (`белый список`, `новая
+вкладка`, `домен`, `всплывающее окно`, `настройки`, `панель инструментов`).
+
+```text
+Open In New Tab открывает ссылки в новых вкладках только на сайтах, которые вы добавили в белый список, — страница, которую вы читаете, остаётся на месте.
+
+По умолчанию ничего не меняется. Откройте сайт, нажмите значок расширения на панели и добавьте текущий домен. Затронут будет только этот сайт; остальной интернет ведёт себя как обычно. Удалить домен можно так же или управлять всем списком на странице настроек.
+
+Возможности
+- Только белый список: пока вы не добавите сайт, расширение ничего не делает.
+- Добавление и удаление текущего домена из всплывающего окна в один клик.
+- Новые вкладки на переднем плане или в фоне.
+- Импорт и экспорт списка доменов на странице настроек.
+- Светлая, тёмная тема или следование системе.
+- Интерфейс: English, 简体中文, 繁體中文, 日本語, 한국어, Русский.
+
+Конфиденциальность
+Нет аналитики, отслеживания и учётных записей. Список доменов и настройки хранятся в Microsoft Edge, и Edge может синхронизировать их между вашими устройствами при входе в аккаунт. Разработчик не имеет доступа к этим данным.
+
+Требования и ограничения
+Работает в Microsoft Edge в Windows, macOS и Linux, а также в других Chromium-браузерах с Manifest V3. Внутренние страницы браузера (edge://) и каталог Microsoft Edge Add-ons защищены самим браузером — никакое расширение там не выполняется; на таких страницах всплывающее окно объясняет причину вместо бесполезной кнопки «Добавить».
+
+Бесплатно, с открытым исходным кодом. Код и сообщения о проблемах: https://github.com/shiroixw/OpenInNewTab?utm_source=edge-addons
+```
+
+All six descriptions use the same compliant phrasing for the other browsers:
 `other Chromium browsers that support Manifest V3`, `其他支持 Manifest V3 的
 Chromium 系浏览器`, `其他支援 Manifest V3 的 Chromium 系瀏覽器`,
 `Manifest V3 に対応したその他の Chromium 系ブラウザ`, and
@@ -258,7 +286,7 @@ browsers".
 | --- | --- |
 | Category | Productivity |
 | Website | `https://open-in-new-tab.vercel.app/` |
-| Support contact detail | `https://github.com/shiroixw/OpenInNewTab/issues` |
+| Support contact detail | `https://github.com/shiroixw/OpenInNewTab/issues?utm_source=edge-addons` |
 | Mature content | No |
 | Visibility | Public |
 | Markets | All markets |
@@ -329,13 +357,14 @@ shortly after submitting; it is a policy-text change, not a behaviour change.
 ## Per-language requirements
 
 Edge requires a long description and a logo **for each language** in the
-package, not just one. All five descriptions now exist in this file:
+package, not just one. All six descriptions now exist in this file:
 
 - `en` — 1,393 characters, above.
 - `zh-CN` — 637 characters, above.
 - `zh-TW` — 645 characters, above.
 - `ja` — 881 characters, above.
 - `ko` — 967 characters, above.
+- `ru` — see Russian section above.
 
 The manifest short descriptions are already localized and cannot substitute
 for these; they are a different, 132-character field.
@@ -405,7 +434,7 @@ None of the following can be automated from this repository:
    The manifest must not contain `update_url` — it does not, and packaging does
    not add one.
 3. Fill Availability, Properties, and the Privacy page with the values above.
-4. Paste the `zh-CN`, `zh-TW`, `ja` and `ko` long descriptions into their
+4. Paste the `zh-CN`, `zh-TW`, `ja`, `ko`, and `ru` long descriptions into their
    Store-listing rows.
 5. Upload `store/logo/logo-300.png` as the Extension logo, then use
    **Duplicate this logo for all languages** to reuse it across the other rows.

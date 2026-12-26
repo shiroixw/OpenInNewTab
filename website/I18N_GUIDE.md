@@ -1,15 +1,15 @@
 # Internationalization (i18n) Guide
 
-The website supports **English**, **简体中文 (zh-CN)**, **繁體中文 (zh-TW)**, **日本語 (ja)**, and **한국어 (ko)** with the following features:
+The website supports **English**, **简体中文 (zh-CN)**, **繁體中文 (zh-TW)**, **日本語 (ja)**, **한국어 (ko)**, and **Русский (ru)** with the following features:
 
-1.  **Language Detection**: Automatically detects browser language on first load (ja / ja-* → 日本語; ko / ko-* → 한국어; zh-TW / zh-HK / zh-MO / zh-Hant → 繁體中文; other zh* → 简体中文; everything else → English).
+1.  **Language Detection**: Automatically detects browser language on first load (ja / ja-* → 日本語; ko / ko-* → 한국어; ru / ru-* → Русский; zh-TW / zh-HK / zh-MO / zh-Hant → 繁體中文; other zh* → 简体中文; everything else → English).
 2.  **Persistent Storage**: Saves the user's language preference in `localStorage` (`user-language` key, BCP-47 value). Legacy stored `"zh"` canonicalizes to `"zh-CN"`.
 3.  **Manual Switch**: The nav-bar language menu lists every locale in `SUPPORTED_LOCALES` order (built from `i18n.LOCALE_LABELS`), shows the active locale's native label on the trigger, and persists the pick to `user-language`.
 4.  **Complete Coverage**: All user-facing text is translated.
 
 ## Single source of truth
 
-Translation strings are authored in [`shared/locales/site/{en,zh-CN,zh-TW,ja,ko}.json`](../shared/locales/site/) and the shared runtime in [`shared/i18n.js`](../shared/i18n.js). `website/i18n.js` is **generated** — do not edit it by hand.
+Translation strings are authored in [`shared/locales/site/{en,zh-CN,zh-TW,ja,ko,ru}.json`](../shared/locales/site/) and the shared runtime in [`shared/i18n.js`](../shared/i18n.js). `website/i18n.js` is **generated** — do not edit it by hand.
 
 ```bash
 npm run i18n:sync   # regenerates website/i18n.js (and the extension bundle)
@@ -17,7 +17,7 @@ npm run i18n:sync   # regenerates website/i18n.js (and the extension bundle)
 
 The generated `website/i18n.js` exposes two globals:
 
--   `window.translations` — the raw `{ en, "zh-CN", "zh-TW", ja, ko }` map, consumed by the `data-i18n` bulk-apply loop.
+-   `window.translations` — the raw `{ en, "zh-CN", "zh-TW", ja, ko, ru }` map, consumed by the `data-i18n` bulk-apply loop.
 -   `window.i18n` — the `createI18n` runtime (detect / normalize / getText / greasyForkLangPrefix).
 
 ## Implementation
@@ -89,5 +89,5 @@ Both the website and the extension read their locale list from
 
 ## Notes
 
--   Locale ids are BCP-47 (`en`, `zh-CN`, `zh-TW`, `ja`, `ko`).
+-   Locale ids are BCP-47 (`en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `ru`).
 -   The `<html lang>` attribute is set to the resolved locale.

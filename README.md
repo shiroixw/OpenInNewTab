@@ -2,6 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
+[![CI](https://github.com/shiroixw/OpenInNewTab/actions/workflows/ci.yml/badge.svg)](https://github.com/shiroixw/OpenInNewTab/actions/workflows/ci.yml)
 [![Extension version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fshiroixw%2FOpenInNewTab%2Fmain%2Fextension%2Fmanifest.json&query=%24.version&label=extension&prefix=v&color=0d9488&style=flat-square)](https://github.com/shiroixw/OpenInNewTab/releases)
 [![Chrome Web Store users](https://img.shields.io/chrome-web-store/users/dncofijfkmdpjpidepjjicpmojdecgoo?label=Chrome%20Web%20Store&color=0d9488&style=flat-square)](https://chromewebstore.google.com/detail/open-in-new-tab/dncofijfkmdpjpidepjjicpmojdecgoo)
 [![Microsoft Edge Add-ons](https://img.shields.io/badge/Edge_Add--ons-install-0d9488?style=flat-square)](https://microsoftedge.microsoft.com/addons/detail/gjknapeebejebkihdfdckdpngejfpoao)
@@ -67,7 +68,7 @@ userscript ships on its own release schedule.
 │   └── README.md
 ├── shared/icons/            # Lucide-sourced SVG icons (website + extension)
 ├── shared/locales/         # i18n single source of truth
-│                           # (ext/site × en/zh-CN/zh-TW/ja/ko; us × en/zh-CN/zh-TW)
+│                           # (ext/site × en/zh-CN/zh-TW/ja/ko/ru; us × en/zh-CN/zh-TW)
 ├── shared/i18n.js          # Shared i18n runtime (createI18n)
 ├── scripts/                 # Repo tooling (version sync, extension zip, i18n sync)
 ├── README.md                # This file
@@ -99,7 +100,7 @@ Choose your preferred version:
 -   **Whitelist management**: a popup for the current domain, an options page for the list, and JSON import / export
 -   **Synced preferences**: the whitelist and settings follow your browser profile
 -   **Dark mode**: follows the system light / dark preference, with a manual override
--   **Internationalization**: English / 简体中文 / 繁體中文 / 日本語 / 한국어, detected from the browser language
+-   **Internationalization**: English / 简体中文 / 繁體中文 / 日本語 / 한국어 / Русский, detected from the browser language
 
 ## Extension vs Userscript
 
@@ -123,7 +124,7 @@ listing compared here, not every store a competitor may have shipped to.
 | Whitelist | Yes — nothing changes until you add a domain | — | No — every site | Yes — allow list, exclude list and CSS selectors | No — every site |
 | Per-domain control | Yes — one click adds the current domain | — | No | Yes — per-site patterns | No |
 | Scope within a whitelisted domain | The whole domain, in-site tabs included | — | — | Yes — wildcard patterns and an exclude list narrow it | — |
-| Interface languages | 5 (English, 简体中文, 繁體中文, 日本語, 한국어) | 1 (English) | 1 (English) | 54 | 1 (English) |
+| Interface languages | 6 (English, 简体中文, 繁體中文, 日本語, 한국어, Русский) | 1 (English) | 1 (English) | 54 | 1 (English) |
 | Open source | Yes, MIT | — | — | — | Yes, per its listing |
 | Available on | Chrome Web Store, Edge Add-ons | Chrome Web Store | Chrome Web Store | Chrome Web Store | Chrome Web Store |
 
@@ -135,7 +136,7 @@ three change link behaviour, which is what the rows above compare.
 ## Roadmap
 
 - [ ] Firefox extension (the userscript already covers Firefox today)
-- [ ] Russian interface
+- [x] Russian interface
 - [ ] A colour choice for the userscript's visited links ([#19](https://github.com/shiroixw/OpenInNewTab/issues/19))
 - [ ] Finer control than a whole domain, such as pausing the current site
 - [ ] Changelog and documentation pages on the website
@@ -144,41 +145,11 @@ three change link behaviour, which is what the rows above compare.
 
 ## Contributing
 
-Bug reports and feature requests go through the
-[issue templates](https://github.com/shiroixw/OpenInNewTab/issues/new/choose).
-The bug form asks for the product, its version, the domain, and whether that
-domain was already whitelisted, because those are the answers most reports are
-missing. The [FAQ](https://open-in-new-tab.vercel.app/#faq) covers the two that
-come up most: a site that is not whitelisted is supposed to behave normally, and
-no extension can run on `chrome://`, `edge://` or the Web Store.
-
-Before opening a pull request, run the gates:
-
-```bash
-npm test
-npm run lint
-npm run lint:tsc
-```
-
-`npm run lint:fix` applies the lint fixes it can. Loading the extension unpacked
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for issue templates, local checks,
+locale layout, and the extension release process. Loading the extension unpacked
 for local work is described in
 [`extension/README.md`](./extension/README.md#installation). Thanks to everyone
 who reported a bug, filed an issue, or translated a string.
-
-### Releasing the extension
-
-1. Bump `extension/manifest.json` and write the `CHANGELOG.md` entry in a normal
-   PR, then merge to `main`.
-2. From an up-to-date `main`, run `npm run release:tag` (add `--dry-run` to see
-   every check without creating anything). It refuses a dirty tree, a branch
-   other than `main`, a tag that already exists, or local `main` behind origin.
-3. [`.github/workflows/release-extension.yml`](./.github/workflows/release-extension.yml)
-   runs the gates, packs `release/OpenInNewTab-extension-<version>.zip`, and
-   publishes a GitHub Release from that version's changelog section.
-
-The Chrome Web Store and Microsoft Edge Add-ons uploads stay manual: attach the
-packed zip in each dashboard and keep `store/` in sync. Edge listing text and
-permission answers live in [`store/edge-listing.md`](./store/edge-listing.md).
 
 ## Documentation
 

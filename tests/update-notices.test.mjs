@@ -26,6 +26,7 @@ const notifyNotice = {
     "zh-TW": { title: "標題" },
     ja: { title: "タイトル" },
     ko: { title: "제목" },
+    ru: { title: "Заголовок" },
 }
 
 describe("shipped notices", () => {

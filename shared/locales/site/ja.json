@@ -26,7 +26,7 @@
     "featureDarkModeTitle": "ダークモード",
     "featureDarkModeDesc": "システムのダーク／ライト設定に自動で合わせ、なめらかに切り替わります。",
     "featureI18nTitle": "多言語対応",
-    "featureI18nDesc": "ブラウザの設定に合わせて言語を自動判定します（English / 简体中文 / 繁體中文 / 日本語 / 한국어）。",
+    "featureI18nDesc": "ブラウザの設定に合わせて言語を自動判定します（English / 简体中文 / 繁體中文 / 日本語 / 한국어 / Русский）。",
     "featureStorageTitle": "設定の保存",
     "featureStorageDesc": "ホワイトリストの設定は保存され、端末間で自動的に同期されます。",
     "versionsTitle": "バージョンを選ぶ",

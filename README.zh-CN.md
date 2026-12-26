@@ -2,6 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
+[![CI](https://github.com/shiroixw/OpenInNewTab/actions/workflows/ci.yml/badge.svg)](https://github.com/shiroixw/OpenInNewTab/actions/workflows/ci.yml)
 [![扩展版本](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fshiroixw%2FOpenInNewTab%2Fmain%2Fextension%2Fmanifest.json&query=%24.version&label=extension&prefix=v&color=0d9488&style=flat-square)](https://github.com/shiroixw/OpenInNewTab/releases)
 [![Chrome Web Store 用户数](https://img.shields.io/chrome-web-store/users/dncofijfkmdpjpidepjjicpmojdecgoo?label=Chrome%20Web%20Store&color=0d9488&style=flat-square)](https://chromewebstore.google.com/detail/open-in-new-tab/dncofijfkmdpjpidepjjicpmojdecgoo)
 [![Microsoft Edge 加载项](https://img.shields.io/badge/Edge_Add--ons-install-0d9488?style=flat-square)](https://microsoftedge.microsoft.com/addons/detail/gjknapeebejebkihdfdckdpngejfpoao)
@@ -93,7 +94,7 @@
 -   **白名单管理**：弹窗处理当前域名，选项页管理列表，并支持 JSON 导入 / 导出
 -   **偏好同步**：白名单与设置跟随浏览器配置文件
 -   **暗色模式**：跟随系统亮 / 暗偏好，也可手动指定
--   **国际化**：English / 简体中文 / 繁體中文 / 日本語 / 한국어，按浏览器语言自动检测
+-   **国际化**：English / 简体中文 / 繁體中文 / 日本語 / 한국어 / Русский，按浏览器语言自动检测
 
 ## 油猴脚本与扩展
 
@@ -115,7 +116,7 @@
 | 白名单 | 有——不加域名就完全不生效 | — | 无——所有网站生效 | 有——允许列表、排除列表与 CSS 选择器 | 无——所有网站生效 |
 | 按域名控制 | 有——一键添加当前域名 | — | 无 | 有——按站点配置匹配规则 | 无 |
 | 白名单域名内的范围 | 整个域名生效，站内标签页切换也算 | — | — | 有——通配规则与排除列表可以缩小范围 | — |
-| 界面语言 | 5 种（English、简体中文、繁體中文、日本語、한국어） | 1 种（English） | 1 种（English） | 54 种 | 1 种（English） |
+| 界面语言 | 6 种（English、简体中文、繁體中文、日本語、한국어、Русский） | 1 种（English） | 1 种（English） | 54 种 | 1 种（English） |
 | 开源 | 是，MIT | — | — | — | 是，其商店页面如此说明 |
 | 上架渠道 | Chrome Web Store、Edge 加载项 | Chrome Web Store | Chrome Web Store | Chrome Web Store | Chrome Web Store |
 
@@ -124,7 +125,7 @@ New Adjacent Tab 也出现在同一批搜索结果里，但它解决的是另一
 ## 路线图
 
 - [ ] Firefox 扩展（目前 Firefox 由油猴脚本覆盖）
-- [ ] 俄语界面
+- [x] 俄语界面
 - [ ] 油猴脚本的已访问链接颜色可选（[#19](https://github.com/shiroixw/OpenInNewTab/issues/19)）
 - [ ] 比整个域名更细的控制，例如临时暂停当前站点
 - [ ] 官网的更新日志页与文档页
@@ -133,26 +134,8 @@ New Adjacent Tab 也出现在同一批搜索结果里，但它解决的是另一
 
 ## 贡献
 
-Bug 与功能建议请通过 [issue 模板](https://github.com/shiroixw/OpenInNewTab/issues/new/choose) 提交。Bug 模板会询问产品、版本、出问题的域名，以及该域名是否已在白名单中——这四项正是大多数报告缺少的信息。[FAQ](https://open-in-new-tab.vercel.app/#faq) 回答了最常见的两点：未加入白名单的网站本来就该保持原样；任何扩展都无法在 `chrome://`、`edge://` 或应用商店页面上运行。
-
-提交 Pull Request 前请先跑完这三项检查：
-
-```bash
-npm test
-npm run lint
-npm run lint:tsc
-```
-
-`npm run lint:fix` 会自动修复它能修复的问题。本地加载扩展的方法见
+详见 [CONTRIBUTING.md](./CONTRIBUTING.md)（issue 模板、本地检查、文案目录与扩展发布流程）。本地加载扩展的方法见
 [`extension/README.zh-CN.md`](extension/README.zh-CN.md#安装)。感谢每一位反馈问题、提交 issue 或参与翻译的人。
-
-### 发布扩展
-
-1. 在普通 PR 中升 `extension/manifest.json` 的版本号并补 `CHANGELOG.md`，然后合并到 `main`。
-2. 在最新的 `main` 上运行 `npm run release:tag`（加 `--dry-run` 只做检查、不创建任何东西）。工作区不干净、当前分支不是 `main`、tag 已存在、或本地 `main` 落后于 origin 时，它会拒绝执行。
-3. [`.github/workflows/release-extension.yml`](./.github/workflows/release-extension.yml) 会跑完上述检查、打包 `release/OpenInNewTab-extension-<version>.zip`，并以该版本的 CHANGELOG 段落作为正文发布 GitHub Release。
-
-Chrome Web Store 与 Microsoft Edge 加载项的上传仍是手工操作：在各自的开发者后台附上打包好的 zip，并同步更新 `store/`。Edge 的商店文案与权限说明见 [`store/edge-listing.md`](./store/edge-listing.md)。
 
 ## 文档
 

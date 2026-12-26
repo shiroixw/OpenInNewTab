@@ -37,7 +37,7 @@ const hardcodedErrorNotification =
  * underscore form. This is the declaration the directory listing is checked
  * against — add a locale here when adding one to the package.
  */
-const STORE_LOCALES = ["en", "zh_CN", "zh_TW", "ja", "ko"]
+const STORE_LOCALES = ["en", "zh_CN", "zh_TW", "ja", "ko", "ru"]
 
 describe("extension quality contracts", () => {
     it("store summary stays within the 132-character listing limit", () => {
@@ -45,6 +45,7 @@ describe("extension quality contracts", () => {
         // Store shows as the summary in search results. The store rejects a
         // longer one, and the edit happens by hand in five JSON files, so the
         // limit is asserted here instead of being rediscovered at upload time.
+        // One messages.json per `STORE_LOCALES` entry.
         for (const locale of STORE_LOCALES) {
             const messages = JSON.parse(
                 readFileSync(

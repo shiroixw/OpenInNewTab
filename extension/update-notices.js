@@ -13,7 +13,7 @@
  *   - every release has an entry for its exact `manifest.version`;
  *   - `showUpdateNotice: false` = silent release, no copy needed;
  *   - `showUpdateNotice: true` = one line in the popup, so `title` is required
- *     in all five shipped locales and must stay short enough to fit one line,
+ *     in all shipped locales and must stay short enough to fit one line,
  *     and the user can turn notices off in Settings.
  *
  * Add an entry per release; do not delete old ones — the table doubles as the
@@ -43,6 +43,9 @@ const UPDATE_NOTICES = {
         ko: {
             title: "일본어와 한국어를 지원해요",
         },
+        ru: {
+            title: "Добавлены японский и корейский",
+        },
     },
     "1.8.1": {
         showUpdateNotice: true,
@@ -60,6 +63,9 @@ const UPDATE_NOTICES = {
         },
         ko: {
             title: "스토어 페이지에서 새로 고침을 요구하지 않아요",
+        },
+        ru: {
+            title: "На страницах магазина без обновления",
         },
     },
     "1.8.0": {
@@ -79,11 +85,14 @@ const UPDATE_NOTICES = {
         ko: {
             title: "업데이트 안내가 추가됐어요",
         },
+        ru: {
+            title: "Появились уведомления об обновлениях",
+        },
     },
 }
 
 /** Locales a notice must cover — mirrors `shared/i18n.js` `SUPPORTED_LOCALES`. */
-const NOTICE_LOCALES = ["en", "zh-CN", "zh-TW", "ja", "ko"]
+const NOTICE_LOCALES = ["en", "zh-CN", "zh-TW", "ja", "ko", "ru"]
 
 /** Copy fields every localized notice needs. */
 const NOTICE_FIELDS = ["title"]

@@ -88,6 +88,11 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ### [Unreleased]
 
+#### Added
+- **Russian interface.** The popup, options page, welcome page, website, and
+  `extension/_locales/ru/` store rows ship in `ru` alongside the existing five
+  locales; Russian is not added to the Tampermonkey userscript bundle.
+
 ### [1.9.0] — 2026-12-25
 
 #### Added
