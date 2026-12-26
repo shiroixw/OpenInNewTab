@@ -20,9 +20,7 @@ of the web keeps behaving normally.
   <img src="website/screenshots/popup-light.png" width="430" alt="The extension popup: the current domain with an Add button, and the whitelist below it">
 </picture>
 
-<!-- TODO(demo): no screencast exists yet. Growth plan 3.4 asks for a ~10s GIF
-     (open a list page, add the domain, click a link, original page survives)
-     under 2 MB at 960px wide. The stills above are the interim visual. -->
+<img src="website/screenshots/whitelist-demo.gif" width="760" alt="Adding news.ycombinator.com to the whitelist with one click, then a Hacker News headline opening in a new tab while the list page stays">
 
 **[Official Website](https://open-in-new-tab.vercel.app/)** | **[Chrome Web Store](https://chromewebstore.google.com/detail/open-in-new-tab/dncofijfkmdpjpidepjjicpmojdecgoo)** | **[Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/gjknapeebejebkihdfdckdpngejfpoao)** | **[Greasy Fork Script](https://greasyfork.org/en/scripts/551033-open-in-new-tab)** | **[Star on GitHub](https://github.com/shiroixw/OpenInNewTab)**
 

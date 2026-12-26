@@ -17,8 +17,7 @@
   <img src="website/screenshots/popup-light.png" width="430" alt="扩展弹窗：当前域名与添加按钮，下方是白名单列表">
 </picture>
 
-<!-- TODO(demo): 尚无录屏。增长方案 3.4 要求一段约 10 秒的 GIF（打开列表页、加入当前域名、点链接、原页面仍在），
-     960px 宽、2 MB 以内。上面的静态图是过渡方案。 -->
+<img src="website/screenshots/whitelist-demo.gif" width="760" alt="一键把 news.ycombinator.com 加入白名单，随后 Hacker News 上的链接在新标签页打开，列表页仍在">
 
 **[官方网站](https://open-in-new-tab.vercel.app/)** | **[Chrome Web Store](https://chromewebstore.google.com/detail/open-in-new-tab/dncofijfkmdpjpidepjjicpmojdecgoo)** | **[Microsoft Edge 加载项](https://microsoftedge.microsoft.com/addons/detail/gjknapeebejebkihdfdckdpngejfpoao)** | **[Greasy Fork 脚本](https://greasyfork.org/zh-CN/scripts/551033-open-in-new-tab)** | **[在 GitHub 上 Star](https://github.com/shiroixw/OpenInNewTab)**
 
