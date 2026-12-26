@@ -15,8 +15,8 @@ project. Both ends MIRROR this file:
   an external stylesheet, so it inlines styles using this object.
 - **Website** — declared as CSS variables in `website/styles.css`
   (`:root` and `[data-theme='light']`). It consumes the accent tokens
-  verbatim and mirrors the input-surface tokens under the site's own
-  `--color-input-*` names (see §1.2.1).
+  verbatim; its language menu is built from the neutral surface and border
+  tokens rather than a form-input scale.
 
 Keeping both ends synchronized to this single document is the zero-build,
 zero-runtime way to guarantee that the popup, options page, welcome page,
@@ -57,20 +57,21 @@ and the userscript settings modal feel like one product.
 | `--input-border` | `#dddddd` | `#555555` | Form-input border |
 | `--input-text` | `#333333` | `#ffffff` | Form-input text |
 
-### 1.2.1 Website input surface (`--color-input-*`)
+### 1.2.1 Website language menu
 
-The website keeps its own `--color-*` neutral scale (`website/styles.css`),
-so it mirrors the *intent* of `--input-bg` / `--input-border` rather than the
-extension's literal values — the site's surfaces are darker and flatter:
+The website has no native form controls, so it declares no `--color-input-*`
+scale. The language menu reuses the shared neutrals instead:
 
-| Token | Light | Dark | Use |
-| --- | --- | --- | --- |
-| `--color-input-bg` | `#ffffff` | `rgba(255, 255, 255, 0.04)` | Language `<select>` fill (the only native input on the site) |
-| `--color-input-border` | `rgba(0, 0, 0, 0.12)` | `rgba(255, 255, 255, 0.12)` | Same control's border, one step above `--color-border` |
+| Surface | Light | Dark |
+| --- | --- | --- |
+| Menu popover fill | `--color-bg-elevated` (`#ffffff`) | `--color-bg-elevated` (`#111111`) |
+| Menu border | `--color-border` (`rgba(0,0,0,0.08)`) | `--color-border` (`rgba(255,255,255,0.08)`) |
+| Item hover | `--color-surface-hover` | `--color-surface-hover` |
+| Checked indicator | `--color-accent` | `--color-accent` |
 
-Both are declared in `:root` (dark) and `[data-theme='light']`. The control
-itself never hardcodes a colour; it reads the two tokens plus
-`--color-text` / `--color-text-secondary`.
+The popover fill must stay **opaque**. An earlier native `<select>` used a
+translucent fill, and the OS-drawn option list painted it over a white base,
+which made every unselected label invisible.
 
 ### 1.3 Danger (toast.error only — no other use yet)
 
@@ -101,9 +102,9 @@ above:
 > blocks in `popup.css`.
 
 The website declares `color-scheme` on its two theme blocks (`:root` and
-`[data-theme='light']`) so the native language `<select>` dropdown renders in
-the matching palette — the popup inside the list is drawn by the browser and
-ignores the surrounding CSS colours.
+`[data-theme='light']`) so scrollbars and any remaining native widget follow
+the active theme. The language menu itself is ordinary DOM, so it no longer
+depends on `color-scheme` to be readable.
 
 ---
 

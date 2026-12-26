@@ -173,14 +173,29 @@
     }
 
     /**
-     * Language Management System (native select)
+     * Language Menu
+     *
+     * The trigger is a plain button, not a native `<select>`: the OS-drawn
+     * select popup could not be themed (its option rows painted on an opaque
+     * white base, which hid four of the five labels). This popover is ordinary
+     * DOM, so it inherits the theme like every other surface.
      */
     function initLanguageSystem() {
         const LANG_STORAGE_KEY = "user-language"
-        const langSelect = document.getElementById("langSelect")
+        const menu = document.getElementById("langMenu")
+        const trigger = document.getElementById("langMenuBtn")
+        const label = document.getElementById("langMenuLabel")
+
+        const CHECK_ICON =
+            '<svg class="lang-menu-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
 
         function getUserLanguage() {
             return i18n.resolveStoredLocale(localStorage.getItem(LANG_STORAGE_KEY))
+        }
+
+        function labelFor(id) {
+            const entry = i18n.LOCALE_LABELS.find((item) => item.id === id)
+            return entry ? entry.label : id
         }
 
         function applyLanguage(lang) {
@@ -200,16 +215,24 @@
             updateComplexElements(lang)
             updateControlLabels(lang)
             document.documentElement.setAttribute("lang", lang)
-            if (langSelect) {
-                langSelect.value = lang
+            if (label) {
+                label.textContent = labelFor(lang)
+            }
+            if (menu) {
+                menu.querySelectorAll('[role="menuitemradio"]').forEach((item) => {
+                    item.setAttribute(
+                        "aria-checked",
+                        String(item.getAttribute("data-locale") === lang)
+                    )
+                })
             }
         }
 
-        // The language select and the drawer button carry their own accessible
+        // The language trigger and the drawer button carry their own accessible
         // names; they have no text node for the data-i18n sweep to update.
         function updateControlLabels(lang) {
-            if (langSelect) {
-                langSelect.setAttribute(
+            if (trigger) {
+                trigger.setAttribute(
                     "aria-label",
                     i18n.getText("languageLabel", lang)
                 )
@@ -273,17 +296,144 @@
             })
         }
 
-        const initialLang = getUserLanguage()
-        i18n.fillLanguageSelect(langSelect, initialLang)
-        applyLanguage(initialLang)
-
-        if (langSelect) {
-            langSelect.addEventListener("change", () => {
-                const lang = i18n.normalizeLocale(langSelect.value)
-                applyLanguage(lang)
-                localStorage.setItem(LANG_STORAGE_KEY, lang)
-            })
+        function items() {
+            return menu
+                ? Array.from(menu.querySelectorAll('[role="menuitemradio"]'))
+                : []
         }
+
+        function isOpen() {
+            return Boolean(menu) && !menu.hasAttribute("hidden")
+        }
+
+        function openMenu(fromEnd) {
+            if (!menu || !trigger) {
+                return
+            }
+            menu.removeAttribute("hidden")
+            trigger.setAttribute("aria-expanded", "true")
+            const all = items()
+            const checked = all.findIndex(
+                (item) => item.getAttribute("aria-checked") === "true"
+            )
+            // ArrowUp opens on the last locale, matching how a native menu
+            // wraps; the checked item is the default for every other entry.
+            const index = fromEnd
+                ? all.length - 1
+                : checked === -1
+                  ? 0
+                  : checked
+            all[index]?.focus()
+        }
+
+        // Focus goes back to the trigger rather than to <body>, so a keyboard
+        // user never loses their place in the nav.
+        function closeMenu(returnFocus) {
+            if (!menu || !trigger || !isOpen()) {
+                return
+            }
+            menu.setAttribute("hidden", "")
+            trigger.setAttribute("aria-expanded", "false")
+            if (returnFocus) {
+                trigger.focus()
+            }
+        }
+
+        function select(locale) {
+            applyLanguage(locale)
+            localStorage.setItem(LANG_STORAGE_KEY, locale)
+        }
+
+        if (menu) {
+            menu.innerHTML = i18n.LOCALE_LABELS.map((item) => {
+                return (
+                    `<button class="lang-menu-item" type="button" role="menuitemradio" aria-checked="false" data-locale="${item.id}" lang="${item.id}" tabindex="-1">` +
+                    CHECK_ICON +
+                    `<span>${item.label}</span>` +
+                    `</button>`
+                )
+            }).join("")
+        }
+
+        if (trigger && menu) {
+            trigger.addEventListener("click", () => {
+                if (isOpen()) {
+                    closeMenu(false)
+                } else {
+                    openMenu()
+                }
+            })
+
+            trigger.addEventListener("keydown", (event) => {
+                if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                    event.preventDefault()
+                    openMenu(event.key === "ArrowUp")
+                }
+            })
+
+            menu.addEventListener("click", (event) => {
+                const item = event.target.closest('[role="menuitemradio"]')
+                if (!item) {
+                    return
+                }
+                select(item.getAttribute("data-locale"))
+                closeMenu(true)
+            })
+
+            menu.addEventListener("keydown", (event) => {
+                const all = items()
+                const index = all.indexOf(document.activeElement)
+
+                switch (event.key) {
+                    case "ArrowDown":
+                        event.preventDefault()
+                        all[(index + 1) % all.length]?.focus()
+                        break
+                    case "ArrowUp":
+                        event.preventDefault()
+                        all[(index - 1 + all.length) % all.length]?.focus()
+                        break
+                    case "Home":
+                        event.preventDefault()
+                        all[0]?.focus()
+                        break
+                    case "End":
+                        event.preventDefault()
+                        all[all.length - 1]?.focus()
+                        break
+                    case "Escape":
+                        event.preventDefault()
+                        // Stop the drawer's own Escape handler from also
+                        // closing the panel underneath this menu.
+                        event.stopPropagation()
+                        closeMenu(true)
+                        break
+                    case "Tab":
+                        closeMenu(false)
+                        break
+                }
+            })
+
+            // A press outside the popover dismisses it. Capture phase so the
+            // drawer's link-click handler cannot close things in a different
+            // order than the user perceives.
+            document.addEventListener(
+                "click",
+                (event) => {
+                    if (
+                        isOpen() &&
+                        !menu.contains(event.target) &&
+                        !trigger.contains(event.target)
+                    ) {
+                        closeMenu(false)
+                    }
+                },
+                true
+            )
+        }
+
+        const initialLang = getUserLanguage()
+        applyLanguage(initialLang)
     }
 
     /**
@@ -298,7 +448,11 @@
             if (savedTheme && (savedTheme === "dark" || savedTheme === "light")) {
                 return savedTheme
             }
-            return "dark" // Default to dark
+            // No explicit choice: follow the OS. Keep this in sync with the
+            // inline bootstrap in the HTML head, which runs before first paint.
+            return window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light"
         }
 
         // Icon swap is handled purely via [data-theme] CSS selectors.
@@ -363,6 +517,14 @@
             }
             nav.classList.toggle(OPEN_CLASS, open)
             menuButton.setAttribute("aria-expanded", String(open))
+            if (!open) {
+                // The language popover lives inside the panel; leaving it open
+                // would keep a detached menu on screen after the drawer goes.
+                document.getElementById("langMenu")?.setAttribute("hidden", "")
+                document
+                    .getElementById("langMenuBtn")
+                    ?.setAttribute("aria-expanded", "false")
+            }
         }
 
         menuButton.addEventListener("click", () => {
@@ -371,7 +533,7 @@
             // The panel follows the toggle in DOM order, so Tab would skip it;
             // move focus to the first control so keyboard users land inside.
             if (open) {
-                navLinks.querySelector("a, button, select")?.focus()
+                navLinks.querySelector("a, button, [role='menuitemradio']")?.focus()
             }
         })
 

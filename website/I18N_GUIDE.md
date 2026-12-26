@@ -4,7 +4,7 @@ The website supports **English**, **简体中文 (zh-CN)**, **繁體中文 (zh-T
 
 1.  **Language Detection**: Automatically detects browser language on first load (ja / ja-* → 日本語; ko / ko-* → 한국어; zh-TW / zh-HK / zh-MO / zh-Hant → 繁體中文; other zh* → 简体中文; everything else → English).
 2.  **Persistent Storage**: Saves the user's language preference in `localStorage` (`user-language` key, BCP-47 value). Legacy stored `"zh"` canonicalizes to `"zh-CN"`.
-3.  **Manual Switch**: The nav-bar language `<select>` lists every locale in `SUPPORTED_LOCALES` order (built by `i18n.fillLanguageSelect()`), shows the rendered locale, and persists the pick on `change`.
+3.  **Manual Switch**: The nav-bar language menu lists every locale in `SUPPORTED_LOCALES` order (built from `i18n.LOCALE_LABELS`), shows the active locale's native label on the trigger, and persists the pick to `user-language`.
 4.  **Complete Coverage**: All user-facing text is translated.
 
 ## Single source of truth
@@ -31,8 +31,28 @@ The generated `website/i18n.js` exposes two globals:
 ### How it works
 
 1.  **Initialization**: on load, `i18n.resolveStoredLocale(localStorage["user-language"])` resolves a concrete locale (falling back to browser detection), then `applyLanguage()` writes every `[data-i18n]` element's `textContent` from `translations[lang][key]`.
-2.  **Language switching**: picking a locale in the select re-applies the copy and persists the choice to `user-language`. The select is populated by `i18n.fillLanguageSelect()`, so its option order always follows `SUPPORTED_LOCALES`.
-3.  **Complex elements**: `updateComplexElements()` also rewrites the Greasy Fork listing link prefix (`i18n.greasyForkLangPrefix(lang)`) and resets copy-button labels; `updateControlLabels()` localizes the accessible names of the language select and the mobile menu button.
+2.  **Language switching**: picking a locale in the menu re-applies the copy and persists the choice to `user-language`. The menu items are built from `i18n.LOCALE_LABELS`, so their order always follows `SUPPORTED_LOCALES`.
+3.  **Complex elements**: `updateComplexElements()` also rewrites the Greasy Fork listing link prefix (`i18n.greasyForkLangPrefix(lang)`) and resets copy-button labels; `updateControlLabels()` localizes the accessible names of the language menu trigger and the mobile menu button.
+
+### Language menu accessibility
+
+The trigger is a `button` with `aria-haspopup="menu"` and `aria-expanded`; the
+popover is `role="menu"` holding one `role="menuitemradio"` per locale with
+`aria-checked`, and each item carries `lang="<id>"` so screen readers pronounce
+the native label correctly.
+
+| Key | Behaviour |
+| --- | --- |
+| `ArrowDown` / `ArrowUp` on the trigger | Open the menu on the checked item |
+| `ArrowDown` / `ArrowUp` in the menu | Move focus, wrapping at both ends |
+| `Home` / `End` | Jump to the first / last locale |
+| `Enter` / `Space` on an item | Apply the locale, close, return focus to the trigger |
+| `Escape` | Close and return focus to the trigger (does not close the drawer) |
+| `Tab` | Close and let focus continue past the trigger |
+| Click outside | Close without stealing focus |
+
+There is no focus trap: focus simply moves back to the trigger on close, so it
+can never be stranded on a hidden element.
 
 ## Adding a new language
 
@@ -45,9 +65,9 @@ Both the website and the extension read their locale list from
     feeds the `ext` and `site` namespaces; `NAMESPACE_LOCALES` pins `us` to the
     locales it ships, and it is deliberately frozen there — do not add the new
     locale to it.
-3.  Add the id to `SUPPORTED_LOCALES` and `LOCALE_LABELS` in `shared/i18n.js`,
-    and mirror the `<option>` list in `extension/popup.html` and
-    `extension/options.html` so the first paint matches the runtime.
+3.  Add the id to `SUPPORTED_LOCALES` and `LOCALE_LABELS` in `shared/i18n.js`;
+    the website menu and the extension `<select>` both read that list, so their
+    order stays in sync automatically.
 4.  Route the browser language in `normalizeLocale` (`shared/i18n.js`). Match an
     exact id or a `-` suffix (`lower === "ja" || lower.indexOf("ja-") === 0`); a
     bare prefix would swallow unrelated tags such as Kokani (`kok`).

@@ -23,7 +23,8 @@ parent `color` and adapts to theme automatically.
 | `external-link.svg`       | `external-link`       | Welcome: open in new tab / site  |
 | `check.svg`               | `check`               | Welcome: success / done marker   |
 | `chevron-right.svg`       | `chevron-right`       | Popup: drill into full settings  |
-| `chevron-down.svg`        | `chevron-down`        | Website: language `<select>`     |
+| `chevron-down.svg`        | `chevron-down`        | Website: language menu chevron   |
+| `languages.svg`           | `languages`           | Website: language menu trigger   |
 | `circle-help.svg`         | `circle-help`         | Popup: hover hint for a setting  |
 
 ## Conventions

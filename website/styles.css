@@ -23,10 +23,6 @@
 	--color-surface: rgba(255, 255, 255, 0.03);
 	--color-surface-hover: rgba(255, 255, 255, 0.06);
 
-	/* Form surfaces (MIRROR: shared/STYLE_TOKENS.md §1.2.1) */
-	--color-input-bg: rgba(255, 255, 255, 0.04);
-	--color-input-border: rgba(255, 255, 255, 0.12);
-
 	/* Brand · single accent (teal) */
 	--color-accent: #2dd4bf;
 	--color-accent-hover: #5eead4;
@@ -81,8 +77,6 @@
 	--color-border-hover: rgba(0, 0, 0, 0.15);
 	--color-surface: rgba(0, 0, 0, 0.02);
 	--color-surface-hover: rgba(0, 0, 0, 0.04);
-	--color-input-bg: #ffffff;
-	--color-input-border: rgba(0, 0, 0, 0.12);
 	--color-accent: #0d9488;
 	--color-accent-hover: #0f766e;
 	--color-accent-fg: #ffffff;
@@ -305,50 +299,123 @@ a:hover {
 }
 
 /* ============================================
-   Language Select
+   Language Menu
    ============================================ */
-.lang-select-wrap {
+.lang-menu {
 	position: relative;
 	display: inline-flex;
-	align-items: center;
 }
 
-.lang-select {
-	appearance: none;
-	inline-size: 6.5rem;
+.lang-menu-trigger {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
 	height: 28px;
-	padding-block: 0;
-	padding-inline: 0.5rem 1.5rem;
-	background: var(--color-input-bg);
-	border: 1px solid var(--color-input-border);
+	padding-inline: 0.75rem;
+	background: transparent;
+	border: 1px solid var(--color-border);
 	border-radius: var(--radius-sm);
 	color: var(--color-text-secondary);
 	font-family: inherit;
-	font-size: 0.75rem;
-	font-weight: 400;
+	font-size: 0.875rem;
+	font-weight: 450;
 	line-height: 1;
+	white-space: nowrap;
 	cursor: pointer;
 	transition: color var(--transition-fast), border-color var(--transition-fast);
 }
 
-.lang-select:hover {
+.lang-menu-trigger:hover {
 	color: var(--color-text);
 	border-color: var(--color-border-hover);
 }
 
-.lang-select:focus-visible {
+.lang-menu-trigger:focus-visible {
 	color: var(--color-text);
 	outline: 2px solid var(--color-accent);
 	outline-offset: 1px;
 }
 
-.lang-select-chevron {
-	position: absolute;
-	inset-inline-end: 0.4rem;
+/* Decorative glyphs inherit the trigger's color, so neither is dimmer than
+   the label it sits beside. */
+.lang-menu-icon {
+	width: 14px;
+	height: 14px;
+	flex: none;
+}
+
+.lang-menu-chevron {
 	width: 12px;
 	height: 12px;
-	color: var(--color-text-tertiary);
-	pointer-events: none;
+	flex: none;
+	margin-inline-start: auto;
+	transition: transform var(--transition-fast);
+}
+
+.lang-menu-trigger[aria-expanded='true'] .lang-menu-chevron {
+	transform: rotate(180deg);
+}
+
+/* Opaque surface on purpose: a translucent fill let the nav behind it show
+   through and washed the labels out, which is what the native popup did. */
+.lang-menu-list {
+	position: absolute;
+	inset-block-start: calc(100% + 0.375rem);
+	inset-inline-end: 0;
+	z-index: 10;
+	min-inline-size: 100%;
+	padding: 0.25rem;
+	background: var(--color-bg-elevated);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-md);
+}
+
+.lang-menu-item {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	inline-size: 100%;
+	padding: 0.375rem 0.5rem;
+	background: transparent;
+	border: 0;
+	border-radius: var(--radius-sm);
+	color: var(--color-text-secondary);
+	font-family: inherit;
+	font-size: 0.875rem;
+	font-weight: 450;
+	line-height: 1.2;
+	text-align: start;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.lang-menu-item:hover,
+.lang-menu-item[aria-checked='true'] {
+	color: var(--color-text);
+}
+
+.lang-menu-item:hover {
+	background: var(--color-surface-hover);
+}
+
+.lang-menu-item:focus-visible {
+	color: var(--color-text);
+	outline: 2px solid var(--color-accent);
+	outline-offset: -2px;
+}
+
+/* Accent is spent only on the checked indicator. */
+.lang-menu-check {
+	width: 14px;
+	height: 14px;
+	flex: none;
+	color: var(--color-accent);
+	visibility: hidden;
+}
+
+.lang-menu-item[aria-checked='true'] .lang-menu-check {
+	visibility: visible;
 }
 
 /* ============================================
@@ -1478,5 +1545,31 @@ a:hover {
 		gap: 0.75rem;
 		padding-top: 0.5rem;
 		border-top: 1px solid var(--color-border);
+	}
+
+	/* The popover is anchored to the trigger, so in the drawer it opens from
+	   the panel's inline-start edge instead of hanging off the right side. */
+	.nav-control {
+		align-items: flex-start;
+	}
+
+	.lang-menu {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		flex: 1;
+	}
+
+	.lang-menu-trigger {
+		flex: none;
+	}
+
+	/* The panel is the scroll container here, so the menu joins the flow
+	   rather than floating: an absolutely positioned popover would be clipped
+	   by the panel's overflow and unreachable by mouse. */
+	.lang-menu-list {
+		position: static;
+		inset-inline: auto;
+		margin-block-start: 0.375rem;
 	}
 }
