@@ -12,78 +12,6 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ---
 
-## Userscript
-
-### [Unreleased]
-
-#### Fixed
-- Clicks inside a shadow root are intercepted: the anchor is resolved through
-  `event.composedPath()` instead of `event.target.closest()`, which is
-  retargeted to the shadow host on component-based sites.
-- Link URLs come from the `href` attribute, not `.href`, so SVG anchors open at
-  the real URL instead of `…/[object SVGAnimatedString]/`. Only `http(s)`
-  targets are opened, and hash anchors are no longer patched with
-  `target="_blank"`.
-- The click listener is bound once at document-start on `window` capture, and no
-  longer re-bound when the whitelist changes — a page that stops propagation in
-  its own window handler cannot preempt it.
-
-### [1.8.0] — 2026-10-11
-
-#### Added
-- **Mark visited links** preference (Settings → Preferences), on by default.
-  Links opened through the script's new-tab interception are remembered (up to 2000
-  URLs, stored via `GM_setValue`) and recolored with the browser's own
-  `VisitedText` colour, which follows light / dark mode. Marks update live
-  across tabs, apply to dynamically added links, and are removed when the
-  option is turned off or the domain leaves the whitelist. Fixes #3.
-
-#### Fixed
-- Adding the current domain to the whitelist no longer requires a reload
-  before the page's existing links are patched to open in a new tab.
-
-### [1.7.1] — 2026-05-30
-
-#### Changed
-- Settings modal re-skinned to match the extension's `STYLE_GUIDE.md`.
-  Removed the Material green / red / orange fills, gradient buttons, and
-  colour-tinted shadows. Primary buttons are now flat teal accent;
-  secondary buttons and the per-domain Remove button use a neutral ghost
-  style. Toast colours map to `success → accent`, `info → neutral`,
-  `error → danger`. The userscript settings modal and the extension popup
-  now share the same palette and component language across light and dark
-  themes.
-- `getThemeColors()` keys mirror `shared/STYLE_TOKENS.md`, the new
-  project-wide colour-contract single source of truth.
-- The userscript version is now decoupled from the extension version. The
-  two ship on independent SemVer tracks; use `npm run version:bump:us` or
-  `npm run version:bump:ext` to bump each track in isolation.
-
-#### Fixed
-- Toast info messages no longer use a saturated orange tint; they fall back
-  to the neutral secondary text colour, matching the extension's
-  notification semantics.
-
-### [1.7.0] — 2025
-- Added a full settings modal (Whitelist / Preferences / About) with theme
-  and language overrides, JSON import / export, opt-in background-tab
-  opening via `GM_openInTab`, non-blocking toast notifications, and a
-  first-run welcome page. The userscript reached feature parity with the
-  extension's link-interception behaviour.
-
-### [1.6.0] — 2025
-- Hardened the core: real click capture with `preventDefault` + `window.open`
-  inside the user-gesture stack, skip rules for downloads / modifier keys /
-  `javascript:` / `mailto:` / `tel:` / `#anchor`, rollbackable target
-  patching, throttled `MutationObserver`, live whitelist updates without a
-  page reload, dynamic menu labels, and corrected `@updateURL` /
-  `@downloadURL` so auto-update works.
-
-### Earlier
-- Iterative releases prior to 1.6.0; detailed history not preserved.
-
----
-
 ## Extension
 
 ### [Unreleased]
@@ -279,6 +207,78 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ### Earlier
 - Iterative releases; detailed history not preserved.
+
+---
+
+## Userscript
+
+### [Unreleased]
+
+#### Fixed
+- Clicks inside a shadow root are intercepted: the anchor is resolved through
+  `event.composedPath()` instead of `event.target.closest()`, which is
+  retargeted to the shadow host on component-based sites.
+- Link URLs come from the `href` attribute, not `.href`, so SVG anchors open at
+  the real URL instead of `…/[object SVGAnimatedString]/`. Only `http(s)`
+  targets are opened, and hash anchors are no longer patched with
+  `target="_blank"`.
+- The click listener is bound once at document-start on `window` capture, and no
+  longer re-bound when the whitelist changes — a page that stops propagation in
+  its own window handler cannot preempt it.
+
+### [1.8.0] — 2026-10-11
+
+#### Added
+- **Mark visited links** preference (Settings → Preferences), on by default.
+  Links opened through the script's new-tab interception are remembered (up to 2000
+  URLs, stored via `GM_setValue`) and recolored with the browser's own
+  `VisitedText` colour, which follows light / dark mode. Marks update live
+  across tabs, apply to dynamically added links, and are removed when the
+  option is turned off or the domain leaves the whitelist. Fixes #3.
+
+#### Fixed
+- Adding the current domain to the whitelist no longer requires a reload
+  before the page's existing links are patched to open in a new tab.
+
+### [1.7.1] — 2026-05-30
+
+#### Changed
+- Settings modal re-skinned to match the extension's `STYLE_GUIDE.md`.
+  Removed the Material green / red / orange fills, gradient buttons, and
+  colour-tinted shadows. Primary buttons are now flat teal accent;
+  secondary buttons and the per-domain Remove button use a neutral ghost
+  style. Toast colours map to `success → accent`, `info → neutral`,
+  `error → danger`. The userscript settings modal and the extension popup
+  now share the same palette and component language across light and dark
+  themes.
+- `getThemeColors()` keys mirror `shared/STYLE_TOKENS.md`, the new
+  project-wide colour-contract single source of truth.
+- The userscript version is now decoupled from the extension version. The
+  two ship on independent SemVer tracks; use `npm run version:bump:us` or
+  `npm run version:bump:ext` to bump each track in isolation.
+
+#### Fixed
+- Toast info messages no longer use a saturated orange tint; they fall back
+  to the neutral secondary text colour, matching the extension's
+  notification semantics.
+
+### [1.7.0] — 2025
+- Added a full settings modal (Whitelist / Preferences / About) with theme
+  and language overrides, JSON import / export, opt-in background-tab
+  opening via `GM_openInTab`, non-blocking toast notifications, and a
+  first-run welcome page. The userscript reached feature parity with the
+  extension's link-interception behaviour.
+
+### [1.6.0] — 2025
+- Hardened the core: real click capture with `preventDefault` + `window.open`
+  inside the user-gesture stack, skip rules for downloads / modifier keys /
+  `javascript:` / `mailto:` / `tel:` / `#anchor`, rollbackable target
+  patching, throttled `MutationObserver`, live whitelist updates without a
+  page reload, dynamic menu labels, and corrected `@updateURL` /
+  `@downloadURL` so auto-update works.
+
+### Earlier
+- Iterative releases prior to 1.6.0; detailed history not preserved.
 
 [1.7.2]: https://github.com/shiroixw/OpenInNewTab/releases
 [1.7.1]: https://github.com/shiroixw/OpenInNewTab/releases
