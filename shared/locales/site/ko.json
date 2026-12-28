@@ -155,6 +155,7 @@
     "privacySyncStorageItem4": "userLanguage — 언어 설정",
     "privacySyncStorageItem5": "userDisabledSites — 모든 사이트 모드에서 끈 사이트",
     "privacySyncStorageItem6": "allSitesEnabled — 사용 중지 목록을 제외한 모든 사이트에서 링크를 새 탭에서 열지 여부",
+    "privacySyncStorageItem7": "featureHints — 이미 확인한 새 기능 표시",
     "privacySyncStorageDesc2": "이 데이터는 브라우저 저장소에 남아 있어요. 브라우저에 로그인한 경우 로그인한 브라우저 사이에서 동기화될 수 있어요. 저희는 이 데이터에 접근할 수 없어요.",
     "privacyPermissionsTitle": "권한",
     "privacyPermStorage": "위의 항목을 chrome.storage.sync로 저장하는 데 사용해요",

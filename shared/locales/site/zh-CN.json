@@ -155,6 +155,7 @@
     "privacySyncStorageItem4": "userLanguage — 您的语言偏好",
     "privacySyncStorageItem5": "userDisabledSites — 全站模式下您关闭的网站",
     "privacySyncStorageItem6": "allSitesEnabled — 是否在除已禁用列表外的所有网站于新标签页打开链接",
+    "privacySyncStorageItem7": "featureHints — 您已经看过的新功能提示",
     "privacySyncStorageDesc2": "这些数据保存在浏览器的存储中。登录浏览器后，浏览器可能会在您登录的浏览器之间同步这些数据。我们无法访问这些数据。",
     "privacyPermissionsTitle": "权限说明",
     "privacyPermStorage": "用于通过 chrome.storage.sync 保存上述字段",

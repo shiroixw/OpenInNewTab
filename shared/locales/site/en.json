@@ -155,6 +155,7 @@
     "privacySyncStorageItem4": "userLanguage — your language preference",
     "privacySyncStorageItem5": "userDisabledSites — sites you turned off while all-sites mode is on",
     "privacySyncStorageItem6": "allSitesEnabled — whether links open in a new tab on every site except the disabled list",
+    "privacySyncStorageItem7": "featureHints — which new-feature indicators you have already seen",
     "privacySyncStorageDesc2": "This data stays in your browser's storage. When you're signed in to your browser, it may synchronize this data across your signed-in browsers. We do not have access to this data.",
     "privacyPermissionsTitle": "Permissions",
     "privacyPermStorage": "Used to save the fields listed above via chrome.storage.sync",

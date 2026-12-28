@@ -18,6 +18,14 @@
     /** @type {typeof import("./link-policy.js") | null} */
     let policy = null
 
+    const featureHintsReady = import(chrome.runtime.getURL("feature-hints.js"))
+    /** @type {typeof import("./feature-hints.js") | null} */
+    let featureHintsApi = null
+    /** @type {import("./feature-hints.js").FeatureHints} */
+    let featureHintsState = {}
+    /** @type {string[]} */
+    let exposedFeatureHintIds = []
+
     /**
      * @returns {Promise<typeof import("./link-policy.js")>}
      */
@@ -135,6 +143,94 @@
             console.error("Error saving allSitesEnabled:", error)
             throw error
         }
+    }
+
+    /**
+     * @returns {Promise<typeof import("./feature-hints.js")>}
+     */
+    async function getFeatureHintsApi() {
+        if (!featureHintsApi) {
+            featureHintsApi = await featureHintsReady
+        }
+        return featureHintsApi
+    }
+
+    function sleep(ms) {
+        return new Promise((resolve) => {
+            setTimeout(resolve, ms)
+        })
+    }
+
+    async function readFeatureHintStorage() {
+        return chrome.storage.sync.get([
+            "featureHints",
+            "userWhitelist",
+            "allSitesEnabled",
+        ])
+    }
+
+    async function saveFeatureHints(next) {
+        const api = await getFeatureHintsApi()
+        featureHintsState = next
+        await chrome.storage.sync.set({ [api.FEATURE_HINTS_KEY]: next })
+    }
+
+    async function loadFeatureHints() {
+        const api = await getFeatureHintsApi()
+        let stored = await readFeatureHintStorage()
+        if (!stored.featureHints) {
+            await sleep(80)
+            stored = await readFeatureHintStorage()
+        }
+        if (!stored.featureHints) {
+            const next = api.reconcileFeatureHints(
+                undefined,
+                api.inferMissingFeatureHintReason(stored)
+            )
+            await saveFeatureHints(next)
+            return
+        }
+        const next = api.reconcileFeatureHints(stored.featureHints, "update")
+        if (!api.featureHintsEqual(stored.featureHints, next)) {
+            await saveFeatureHints(next)
+        } else {
+            featureHintsState = next
+        }
+    }
+
+    async function renderFeatureHints() {
+        const api = await getFeatureHintsApi()
+        const prefs = { allSitesEnabled: await getAllSitesEnabled() }
+        for (const dot of document.querySelectorAll("[data-feature-hint]")) {
+            const id = dot.getAttribute("data-feature-hint")
+            dot.hidden = !(
+                id && api.shouldShowOptionHint(featureHintsState, id, prefs)
+            )
+        }
+    }
+
+    async function openFeatureHintVisit() {
+        const api = await getFeatureHintsApi()
+        await loadFeatureHints()
+        const prefs = { allSitesEnabled: await getAllSitesEnabled() }
+        exposedFeatureHintIds = api.pendingOptionHintIds(
+            featureHintsState,
+            prefs
+        )
+        await saveFeatureHints(api.markSettingsOpened(featureHintsState))
+        await renderFeatureHints()
+    }
+
+    async function closeFeatureHintVisit() {
+        if (exposedFeatureHintIds.length === 0) {
+            return
+        }
+        const api = await getFeatureHintsApi()
+        await saveFeatureHints(
+            api.markFeatureHintsSeen(featureHintsState, exposedFeatureHintIds)
+        )
+        exposedFeatureHintIds = []
+        await renderFeatureHints()
     }
 
     async function getUserDisabledSites() {
@@ -811,6 +907,7 @@
                 try {
                     await setAllSitesEnabled(allSitesToggle.checked)
                     await loadSiteList()
+                    await renderFeatureHints()
                 } catch (error) {
                     allSitesToggle.checked = await getAllSitesEnabled()
                 }
@@ -886,11 +983,41 @@
                     }
                     loadSiteList()
                 }
+                if (changes.featureHints || changes.allSitesEnabled) {
+                    if (changes.featureHints?.newValue) {
+                        getFeatureHintsApi()
+                            .then((api) => {
+                                featureHintsState = api.normalizeFeatureHints(
+                                    changes.featureHints.newValue
+                                )
+                                return renderFeatureHints()
+                            })
+                            .catch((error) => {
+                                console.error(
+                                    "Error refreshing feature hints:",
+                                    error
+                                )
+                            })
+                    } else {
+                        renderFeatureHints().catch((error) => {
+                            console.error(
+                                "Error refreshing feature hints:",
+                                error
+                            )
+                        })
+                    }
+                }
             })
 
             await sanitizeStoredWhitelist()
             await sanitizeStoredDisabledSites()
             await loadSiteList()
+            await openFeatureHintVisit()
+            window.addEventListener("pagehide", () => {
+                closeFeatureHintVisit().catch((error) => {
+                    console.error("Error closing feature hints:", error)
+                })
+            })
         } catch (error) {
             console.error("Error initializing options:", error)
         }

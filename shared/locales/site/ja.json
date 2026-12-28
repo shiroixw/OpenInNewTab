@@ -155,6 +155,7 @@
     "privacySyncStorageItem4": "userLanguage — 言語の設定",
     "privacySyncStorageItem5": "userDisabledSites — 全サイトモードでオフにしたサイト",
     "privacySyncStorageItem6": "allSitesEnabled — 無効リスト以外のすべてのサイトでリンクを新しいタブで開くかどうか",
+    "privacySyncStorageItem7": "featureHints — 確認済みの新機能インジケーター",
     "privacySyncStorageDesc2": "これらのデータはブラウザのストレージに保存されます。ブラウザにログインしている場合は、ログイン中のブラウザ間で同期されることがあります。私たちがこのデータにアクセスすることはありません。",
     "privacyPermissionsTitle": "権限",
     "privacyPermStorage": "上記の項目を chrome.storage.sync で保存するために使用します",

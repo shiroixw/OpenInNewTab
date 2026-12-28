@@ -155,6 +155,7 @@
     "privacySyncStorageItem4": "userLanguage — язык интерфейса",
     "privacySyncStorageItem5": "userDisabledSites — сайты, которые вы выключили в режиме всех сайтов",
     "privacySyncStorageItem6": "allSitesEnabled — открывать ссылки в новой вкладке на всех сайтах, кроме отключённого списка",
+    "privacySyncStorageItem7": "featureHints — какие индикаторы новых функций вы уже видели",
     "privacySyncStorageDesc2": "Данные остаются в браузере. При входе в аккаунт браузер может синхронизировать их между устройствами. У нас нет к ним доступа.",
     "privacyPermissionsTitle": "Разрешения",
     "privacyPermStorage": "Сохранение перечисленных полей через chrome.storage.sync",

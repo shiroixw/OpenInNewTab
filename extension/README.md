@@ -20,6 +20,8 @@ By default this extension uses a **whitelist**:
 
 Existing whitelist entries keep the same sites enabled after an upgrade.
 
+After an upgrade, a small dot on the settings gear points to new settings until you open them. Fresh installs do not show that dot.
+
 ### Step-by-Step Usage Example
 
 Let's say you want all links on `github.com` to open in new tabs:

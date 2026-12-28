@@ -36,7 +36,7 @@ The default is still the whitelist:
 5. **Easy to manage** - Flip the current-site switch in the popup, or edit the list on the options page
 6. **Some pages stay out of reach** - Chrome blocks extensions on the Web Store and browser-internal pages; the extension stays silent there and the popup explains why
 
-**Example**: If you turn on `github.com`, all links on GitHub will open in new tabs. Other websites like Google, Twitter, etc., will remain unchanged unless you also enable them. Existing whitelist entries keep working after an upgrade.
+**Example**: If you turn on `github.com`, all links on GitHub will open in new tabs. Other websites like Google, Twitter, etc., will remain unchanged unless you also enable them. Existing whitelist entries keep working after an upgrade. After an upgrade, a small dot on the extension settings gear points to new settings until you open them.
 
 A monorepo with two whitelist-based implementations that force links to open
 in a new tab. **The Chrome extension is the primary product**; the Tampermonkey

@@ -155,6 +155,7 @@
     "privacySyncStorageItem4": "userLanguage — 您的語言偏好",
     "privacySyncStorageItem5": "userDisabledSites — 全站模式下您關閉的網站",
     "privacySyncStorageItem6": "allSitesEnabled — 是否在除已停用清單外的所有網站於新分頁開啟連結",
+    "privacySyncStorageItem7": "featureHints — 您已經看過的新功能提示",
     "privacySyncStorageDesc2": "這些資料會保存在瀏覽器的儲存中。登入瀏覽器後，瀏覽器可能會在您登入的瀏覽器之間同步這些資料。我們無法存取這些資料。",
     "privacyPermissionsTitle": "權限說明",
     "privacyPermStorage": "用於透過 chrome.storage.sync 儲存上述欄位",

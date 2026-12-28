@@ -12,6 +12,7 @@ The extension stores these fields in your browser's sync storage (`chrome.storag
 - `userWhitelist` — your whitelist of domain names
 - `userDisabledSites` — sites you turned off while all-sites mode is on
 - `allSitesEnabled` — whether links open in a new tab on every site except the disabled list
+- `featureHints` — which new-feature indicators you have already seen
 - `openInBackground` — whether new tabs open in the background
 - `userTheme` — your theme preference (light, dark, or auto)
 - `userLanguage` — your language preference
