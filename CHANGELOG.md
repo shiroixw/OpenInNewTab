@@ -16,6 +16,15 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ### [Unreleased]
 
+#### Added
+- **All-sites mode.** Settings can turn on “Enable on all sites”. The current
+  site control is a switch: on means links open in a new tab. Existing
+  whitelist data is unchanged, and a missing mode key keeps the previous
+  chosen-sites behavior.
+- **Feature hint dots.** After an upgrade, a small dot on the settings gear
+  points to unseen settings such as all-sites mode. Fresh installs do not
+  show the dots.
+
 ### [1.10.0] — 2026-12-28
 
 #### Added

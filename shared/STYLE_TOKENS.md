@@ -80,6 +80,14 @@ which made every unselected label invisible.
 | `--color-danger` | `#dc2626` | `#ef4444` | Error-toast accent stripe |
 | `--color-danger-fg` | `#ffffff` | `#ffffff` | Foreground on danger fill (reserved for future destructive actions) |
 
+### 1.3.1 Feature hint outline (extension only)
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--feature-hint-ring` | `#1a1a1a` | `#0a0a0a` | Thin dark outline around the discovery dot so it stays separate from the settings gear in both themes |
+
+The dot fill itself is `--color-accent`. The userscript has no discovery dots, so `getThemeColors()` does not mirror this token.
+
 > Danger is introduced because the userscript shows error toasts for failed
 > imports / missing capabilities — a high-priority destructive semantic that
 > no neutral color can convey. The extension does not currently use these

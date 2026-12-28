@@ -8,14 +8,19 @@ A Chrome extension that forces all links to open in new tab using a whitelist-ba
 
 ## 🎯 Quick Start Guide
 
-### How Whitelist Mode Works
+### How site matching works
 
-This extension uses a **whitelist-based approach**:
+By default this extension uses a **whitelist**:
 
 1. **Install the extension** - By default, NO websites are affected
-2. **Add domains to whitelist** - Click the extension icon and add websites you want to modify
-3. **Links open in new tabs** - Only on whitelisted websites, all links will automatically open in new tabs
-4. **Other websites remain unchanged** - Non-whitelisted websites work normally
+2. **Turn a site on** - Click the extension icon and switch the current domain on
+3. **Links open in new tabs** - Only on enabled websites, all links will automatically open in new tabs
+4. **Other websites remain unchanged** - Sites you have not enabled work normally
+5. **Optional all-sites mode** - In Settings, turn on **Enable on all sites**, then switch off the sites that should stay unchanged
+
+Existing whitelist entries keep the same sites enabled after an upgrade.
+
+After an upgrade, a small dot on the settings gear points to new settings until you open them. Fresh installs do not show that dot.
 
 ### Step-by-Step Usage Example
 
@@ -24,15 +29,16 @@ Let's say you want all links on `github.com` to open in new tabs:
 1. **Navigate to github.com** in your browser
 2. **Click the extension icon** in your browser toolbar
 3. **See the current domain** displayed at the top (e.g., "Current Domain: github.com")
-4. **Click the "Add" button** next to the current domain
+4. **Turn the switch on** next to the current domain
 5. **Done!** All links on github.com now open in new tabs
-6. **To remove**: Click the extension icon again and click the "Remove" button
+6. **To turn it off**: Click the extension icon again and turn the switch off
 
-You can also manually add domains by typing them in the input field (e.g., `stackoverflow.com`, `reddit.com`) and clicking "Add".
+You can also add domains on the options page by typing them in the input field (e.g., `stackoverflow.com`, `reddit.com`) and clicking "Add".
 
 ## Features
 
--   **Whitelist Mode**: Only applies to specified domains for better control and performance
+-   **Whitelist Mode**: Default. Only applies to specified domains for better control and performance
+-   **All-sites Mode**: Optional. Applies everywhere except sites you turn off
 -   **Dynamic Content Support**: Handles both existing and dynamically added links
 -   **Security**: Adds `rel="noopener noreferrer"` for security
 -   **Lightweight**: Minimal performance impact with efficient DOM monitoring
@@ -114,11 +120,11 @@ Releases are classified once, in [`update-notices.js`](./update-notices.js): an 
 
 Click the extension icon in the browser toolbar to open the popup interface.
 
-#### Adding Current Domain (Quick Add)
+#### Current site switch
 
 -   The popup automatically detects the current website domain
--   Click the green "Add" button next to the current domain
--   The domain is instantly added to your whitelist
+-   Turn the switch on to open links on that site in a new tab
+-   Turn the switch off to leave that site unchanged
 
 #### Managing Your Whitelist
 
@@ -156,7 +162,7 @@ store galleries (`chromewebstore.google.com`, `chrome.google.com`, and
 `microsoftedge.microsoft.com/addons`) are a fast path, because the browser
 blocks injection there permanently; everything else is decided by a short ping
 to the content script. When the script is not there, quick-add is disabled and
-the reason is shown inline instead of storing an entry that would never apply.
+the reason is shown inline instead of storing a change that would never apply.
 Existing whitelist rows are left alone.
 
 A missing content script on an ordinary page is different — typically a tab

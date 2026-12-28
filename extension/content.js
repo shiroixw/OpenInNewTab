@@ -45,7 +45,7 @@
         true
     )
 
-    const { isHostAllowed, resolveHref, shouldSkipClick } = await import(
+    const { isSiteEnabled, resolveHref, shouldSkipClick } = await import(
         chrome.runtime.getURL("link-policy.js")
     )
 
@@ -54,6 +54,8 @@
 
     const state = {
         whitelist: [],
+        disabledSites: [],
+        allSitesEnabled: false,
         openInBackground: false,
         intercepting: false,
         observer: null,
@@ -301,7 +303,11 @@
     function applyToPage() {
         // The click listener is bound once, on `window`, before the policy
         // module loads (see the top of this file); `intercepting` gates it.
-        state.intercepting = isHostAllowed(location.hostname, state.whitelist)
+        state.intercepting = isSiteEnabled(location.hostname, {
+            allSitesEnabled: state.allSitesEnabled,
+            whitelist: state.whitelist,
+            disabledSites: state.disabledSites,
+        })
         syncPatching()
     }
 
@@ -309,12 +315,22 @@
         state.whitelist = Array.isArray(result.userWhitelist)
             ? result.userWhitelist
             : []
+        state.disabledSites = Array.isArray(result.userDisabledSites)
+            ? result.userDisabledSites
+            : []
+        // Missing key keeps whitelist mode, matching installs from before this setting.
+        state.allSitesEnabled = result.allSitesEnabled === true
         state.openInBackground = !!result.openInBackground
         applyToPage()
     }
 
     chrome.storage.sync
-        .get(["userWhitelist", "openInBackground"])
+        .get([
+            "userWhitelist",
+            "userDisabledSites",
+            "allSitesEnabled",
+            "openInBackground",
+        ])
         .then(applyStorage)
         .catch((error) => {
             console.error("Error loading intercept state:", error)
@@ -328,10 +344,22 @@
             const next = changes.userWhitelist.newValue
             state.whitelist = Array.isArray(next) ? next : []
         }
+        if (changes.userDisabledSites) {
+            const next = changes.userDisabledSites.newValue
+            state.disabledSites = Array.isArray(next) ? next : []
+        }
+        if (changes.allSitesEnabled) {
+            state.allSitesEnabled = changes.allSitesEnabled.newValue === true
+        }
         if (changes.openInBackground) {
             state.openInBackground = !!changes.openInBackground.newValue
         }
-        if (changes.userWhitelist || changes.openInBackground) {
+        if (
+            changes.userWhitelist ||
+            changes.userDisabledSites ||
+            changes.allSitesEnabled ||
+            changes.openInBackground
+        ) {
             applyToPage()
         }
     })

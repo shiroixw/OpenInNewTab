@@ -3,13 +3,13 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Open In New Tab - Whitelist Manager</title>
+        <title>Open In New Tab</title>
         <link rel="stylesheet" href="popup.css" />
     </head>
     <body>
         <div class="container">
             <header class="header">
-                <h1 id="modalTitle">Whitelist Management</h1>
+                <h1 id="modalTitle">Open In New Tab</h1>
                 <div class="header-buttons">
                     <button
                         id="settingsButton"
@@ -20,6 +20,12 @@
                             <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
                             <circle cx="12" cy="12" r="3" />
                         </svg>
+                        <span
+                            class="feature-hint-dot"
+                            id="settingsFeatureHint"
+                            hidden
+                            aria-hidden="true"
+                        ></span>
                     </button>
                 </div>
             </header>
@@ -36,20 +42,25 @@
                                 >Loading...</span
                             >
                         </div>
-                        <button
-                            id="quickAddBtn"
-                            class="quick-add-btn"
-                            title="Add current domain to whitelist"
+                        <label
+                            class="toggle-switch"
+                            id="currentSiteToggleWrap"
+                            title="Open links on this site in a new tab"
                         >
-                            <span id="quickAddBtnText">Add</span>
-                        </button>
+                            <input
+                                type="checkbox"
+                                id="currentSiteToggle"
+                                aria-label="Open links on this site in a new tab"
+                            />
+                            <span class="toggle-slider" aria-hidden="true"></span>
+                        </label>
                     </div>
                     <p class="domain-hint" id="restrictedHint" hidden></p>
                 </div>
 
                 <div class="domains-section">
-                    <div class="section-title" id="whitelistTitle">
-                        Whitelist
+                    <div class="section-title" id="siteListTitle">
+                        Enabled sites
                     </div>
                     <div id="domainsList" class="domains-list">
                         <!-- Domains will be added here -->
@@ -160,6 +171,48 @@
                             <option value="ko">한국어</option>
                             <option value="ru">Русский</option>
                         </select>
+                    </div>
+
+                    <!-- All-sites mode -->
+                    <div class="setting-item setting-item-row">
+                        <div class="setting-copy">
+                            <span
+                                class="setting-label setting-label-inline"
+                                id="allSitesLabel"
+                                >Enable on all sites</span
+                            >
+                            <span class="setting-hint">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                                    <path d="M12 17h.01" />
+                                </svg>
+                                <span
+                                    class="setting-hint-tooltip"
+                                    role="tooltip"
+                                    id="allSitesDesc"
+                                    >When off, only enabled sites are affected.
+                                    When on, every site is affected, and
+                                    individual sites can be turned off.</span
+                                >
+                            </span>
+                            <span
+                                class="feature-hint-dot"
+                                id="allSitesFeatureHint"
+                                data-feature-hint="allSitesMode"
+                                hidden
+                                aria-hidden="true"
+                            ></span>
+                        </div>
+                        <label class="toggle-switch" title="Enable on all sites">
+                            <input
+                                type="checkbox"
+                                id="allSitesToggle"
+                                aria-label="Enable on all sites"
+                                aria-describedby="allSitesDesc"
+                            />
+                            <span class="toggle-slider" aria-hidden="true"></span>
+                        </label>
                     </div>
 
                     <!-- Open in background -->

@@ -180,10 +180,13 @@
                     <div class="policy-section">
                         <h2 data-i18n="privacySyncStorageTitle">Sync Storage</h2>
                         <p data-i18n="privacySyncStorageDesc1">
-                            The extension stores these four fields in your browser's sync storage (chrome.storage.sync):
+                            The extension stores these fields in your browser's sync storage (chrome.storage.sync):
                         </p>
                         <ul>
                             <li data-i18n="privacySyncStorageItem1">userWhitelist — your whitelist of domain names</li>
+                            <li data-i18n="privacySyncStorageItem5">userDisabledSites — sites you turned off while all-sites mode is on</li>
+                            <li data-i18n="privacySyncStorageItem6">allSitesEnabled — whether links open in a new tab on every site except the disabled list</li>
+                            <li data-i18n="privacySyncStorageItem7">featureHints — which new-feature indicators you have already seen</li>
                             <li data-i18n="privacySyncStorageItem2">openInBackground — whether new tabs open in the background</li>
                             <li data-i18n="privacySyncStorageItem3">userTheme — your theme preference (light, dark, or auto)</li>
                             <li data-i18n="privacySyncStorageItem4">userLanguage — your language preference</li>
@@ -198,15 +201,15 @@
                         <ul>
                             <li>
                                 <strong>storage</strong>:
-                                <span data-i18n="privacyPermStorage">Used to save the four fields listed above via chrome.storage.sync</span>
+                                <span data-i18n="privacyPermStorage">Used to save the fields listed above via chrome.storage.sync</span>
                             </li>
                             <li>
                                 <strong>activeTab</strong>:
-                                <span data-i18n="privacyPermActiveTab">Used to detect current tab's domain for quick-add feature</span>
+                                <span data-i18n="privacyPermActiveTab">Used to detect current tab's domain for the current-site switch</span>
                             </li>
                             <li>
                                 <strong>host_permissions</strong>:
-                                <span data-i18n="privacyPermHost">Matches *://*/* for static content scripts. They load on matching pages, but modify links and intercept clicks only on whitelisted domains.</span>
+                                <span data-i18n="privacyPermHost">Matches *://*/* for static content scripts. They load on matching pages, but modify links and intercept clicks only on enabled sites.</span>
                             </li>
                         </ul>
                     </div>

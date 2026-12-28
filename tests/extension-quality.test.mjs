@@ -125,6 +125,33 @@ describe("extension quality contracts", () => {
         assert.doesNotMatch(websiteI18n, /privacyPermScripting/)
     })
 
+    it("feature hint dots stay decorative and token-colored", () => {
+        assert.match(popupHtml, /id="settingsFeatureHint"/)
+        assert.match(popupHtml, /data-feature-hint="allSitesMode"/)
+        assert.match(optionsHtml, /data-feature-hint="allSitesMode"/)
+        const dotRule = popupCss.match(/\.feature-hint-dot \{[\s\S]*?\}/)
+        assert.ok(dotRule, "popup.css must define .feature-hint-dot")
+        assert.match(dotRule[0], /background:\s*var\(--color-accent\)/)
+        assert.match(dotRule[0], /var\(--feature-hint-ring\)/)
+        assert.doesNotMatch(dotRule[0], /#[0-9a-fA-F]{3,8}/)
+        assert.match(popupCss, /--feature-hint-ring:/)
+        assert.match(popupScript, /feature-hints\.js/)
+        assert.match(optionsScript, /feature-hints\.js/)
+        assert.match(backgroundScript, /from "\.\/feature-hints\.js"/)
+        assert.match(
+            readFileSync(join(root, "extension/manifest.json"), "utf8"),
+            /"type": "module"/
+        )
+        assert.match(privacyPolicy, /featureHints/)
+        assert.match(websitePrivacyPolicy, /featureHints/)
+    })
+
+    it("popup current-site and all-sites toggles have accessible names", () => {
+        assert.match(popupHtml, /id="currentSiteToggle"[^>]*aria-label=/s)
+        assert.match(popupHtml, /id="allSitesToggle"[^>]*aria-label=/s)
+        assert.match(optionsHtml, /id="allSitesToggle"[^>]*aria-label=/s)
+    })
+
     it("popup background toggle has a programmatic accessible name", () => {
         const hasAriaLabel = /id="openInBackgroundToggle"[^>]*aria-label=/.test(
             popupHtml
@@ -187,8 +214,13 @@ describe("extension quality contracts", () => {
         }
         assert.match(
             popupScript,
-            /isHostAllowed/,
-            "popup.js must use the shared host policy for the quick-add state"
+            /isSiteEnabled/,
+            "popup.js must use the shared host policy for the current-site switch"
+        )
+        assert.match(
+            contentScript,
+            /isSiteEnabled/,
+            "content.js must use the shared host policy for intercepting"
         )
     })
 
@@ -253,12 +285,18 @@ describe("extension quality contracts", () => {
     })
 
     it("update notes are passive, opt-out and per-version", () => {
-        // The service worker must never act on an update: no tab, no welcome
-        // page. The note is passive and lives entirely in the popup, which is
-        // the opposite of how this feature was first designed (PR #7) and why
-        // that version never shipped. A future migration handler will have to
-        // delete this assertion deliberately.
-        assert.doesNotMatch(backgroundScript, /OnInstalledReason\.UPDATE/)
+        // The service worker must never greet an update with a tab or the
+        // welcome page. The note is passive and lives entirely in the popup,
+        // which is the opposite of how this feature was first designed (PR #7)
+        // and why that version never shipped. UPDATE may seed feature-hint
+        // state, but it still must not open UI.
+        const updateStart = backgroundScript.indexOf("OnInstalledReason.UPDATE")
+        const updateHandler = backgroundScript.slice(
+            updateStart,
+            backgroundScript.indexOf("chrome.runtime.onMessage")
+        )
+        assert.notEqual(updateStart, -1)
+        assert.doesNotMatch(updateHandler, /tabs\.create|welcome\.html/)
         assert.doesNotMatch(backgroundScript, /update-notices\.js/)
         assert.match(popupScript, /shouldShowUpdateNotice/)
         assert.match(popupScript, /updateNoticeEnabled === false/)

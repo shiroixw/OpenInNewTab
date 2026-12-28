@@ -15,7 +15,12 @@ export default [
     },
     {
         files: ["extension/**/*.js"],
-        ignores: ["extension/content.js", "extension/link-policy.js"],
+        ignores: [
+            "extension/background.js",
+            "extension/content.js",
+            "extension/link-policy.js",
+            "extension/feature-hints.js",
+        ],
         languageOptions: {
             ecmaVersion: "latest",
             sourceType: "script",
@@ -34,7 +39,11 @@ export default [
         },
     },
     {
-        files: ["extension/link-policy.js"],
+        files: [
+            "extension/background.js",
+            "extension/link-policy.js",
+            "extension/feature-hints.js",
+        ],
         languageOptions: {
             ecmaVersion: "latest",
             sourceType: "module",

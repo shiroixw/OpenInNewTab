@@ -28,6 +28,7 @@
     /* Danger · reserved; only consumed today by userscript toast.error */
     --color-danger: #dc2626;
     --color-danger-fg: #ffffff;
+    --feature-hint-ring: #1a1a1a;
     /* Native form widgets (radio / checkbox / scrollbar) follow the theme
        and tint their checked state with our accent without per-element JS. */
     color-scheme: light;
@@ -52,6 +53,7 @@
         --color-accent-fg: #0a0a0a;
         --color-danger: #ef4444;
         --color-danger-fg: #ffffff;
+        --feature-hint-ring: #0a0a0a;
         color-scheme: dark;
     }
 }
@@ -75,6 +77,7 @@ body[data-color-scheme="dark"] {
     --color-accent-fg: #0a0a0a;
     --color-danger: #ef4444;
     --color-danger-fg: #ffffff;
+    --feature-hint-ring: #0a0a0a;
     color-scheme: dark;
 }
 
@@ -95,6 +98,7 @@ body[data-color-scheme="light"] {
     --color-accent-fg: #ffffff;
     --color-danger: #dc2626;
     --color-danger-fg: #ffffff;
+    --feature-hint-ring: #1a1a1a;
     color-scheme: light;
 }
 
@@ -153,6 +157,7 @@ body {
 }
 
 .settings-btn {
+    position: relative;
     background: none;
     border: none;
     color: var(--text-secondary);
@@ -165,6 +170,31 @@ body {
     border-radius: 50%;
     transition: background-color 0.2s ease, color 0.2s ease,
         border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-hint-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 1px var(--feature-hint-ring);
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.feature-hint-dot[hidden] {
+    display: none;
+}
+
+.settings-btn .feature-hint-dot {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+}
+
+.setting-copy .feature-hint-dot {
+    align-self: flex-start;
+    margin-top: 2px;
 }
 
 .settings-btn:hover {
@@ -304,50 +334,10 @@ body {
     white-space: nowrap;
 }
 
-.quick-add-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 10px 20px;
-    background: var(--color-accent);
-    color: var(--color-accent-fg);
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-    transition: background-color 0.2s ease, color 0.2s ease,
-        border-color 0.2s ease, box-shadow 0.2s ease;
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.quick-add-btn:hover {
-    background: var(--color-accent-hover);
-}
-
-.quick-add-btn.remove-state {
-    background: transparent;
-    color: var(--text-secondary);
-    border: 1px solid var(--border-color);
-}
-
-.quick-add-btn.remove-state:hover {
-    background: color-mix(in srgb, var(--text-primary) 8%, transparent);
-}
-
-/* Protected page: the action cannot ever take effect, so the button reads as
-   unavailable instead of inviting a click that does nothing. Declared after
-   :hover so the static look wins in the disabled state. */
-.quick-add-btn:disabled {
-    background: transparent;
-    color: var(--text-secondary);
-    border: 1px solid var(--border-color);
+/* Protected page: the switch cannot take effect, so it reads as unavailable. */
+.toggle-switch:has(input:disabled) {
     cursor: not-allowed;
-}
-
-.quick-add-btn #quickAddBtnText {
-    font-size: 13px;
+    opacity: 0.5;
 }
 
 /* Why quick-add is unavailable — a disabled button cannot show a tooltip. */
