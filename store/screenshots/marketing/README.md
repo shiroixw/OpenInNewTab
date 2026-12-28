@@ -39,6 +39,7 @@ re-rendering — never editing the PNG.
 
 ```
 store/_mock/
+├── language-options.js # native language names, shared with the promo tiles
 ├── shot.css            # stage only: canvas, caption, panel frames, browser mock
 ├── shot-parts.js       # scene definitions + the injected extension markup
 ├── shot-01-hero.html   # one file per scene; the locale comes from the URL hash
@@ -72,14 +73,17 @@ HTML file — there is no list to keep in sync. The locales live in
 `scripts/generate-store-shots.mjs` and mirror `shot-parts.js`; add a locale
 there only after `shot-parts.js` has its `EXT` entry and captions, because a
 missing entry throws inside the page and the renderer still writes a valid,
-completely blank PNG.
+completely blank PNG. The script reads `extension/manifest.json` and opens each
+scene as `?version=<manifest version>#<locale>`, so the options-page footer
+cannot drift from the shipped version. Scene 04 fills `{count}` and
+`{languages}` from `language-options.js`.
 
 To render a single scene, or to get the overflow probe, use the
 `html-shot-renderer` helper instead:
 
 ```bash
 python ~/.codebuddy/skills/html-shot-renderer/scripts/render_shot.py \
-  "store/_mock/shot-01-hero.html#zh-CN" \
+  "store/_mock/shot-01-hero.html?version=<version>#zh-CN" \
   --out store/screenshots/marketing/zh-CN/01-hero.png \
   --width 1280 --height 800 --root . --wait-ms 2000 --check-overflow
 ```
@@ -101,7 +105,7 @@ A raw one-liner also works if you would rather skip the helper:
 msedge --headless=new --disable-gpu --hide-scrollbars --no-first-run \
   --window-size=1280,800 --virtual-time-budget=2000 \
   --screenshot="$PWD/store/screenshots/marketing/zh-CN/01-hero.png" \
-  "file://$PWD/store/_mock/shot-01-hero.html#zh-CN"
+  "file://$PWD/store/_mock/shot-01-hero.html?version=<version>#zh-CN"
 ```
 
 Both paths produce byte-identical PNGs.

@@ -11,6 +11,8 @@
  * Scenes are discovered from the `shot-*.html` files, so adding one is enough;
  * the output name drops the `shot-` prefix (`shot-01-hero.html` → `01-hero.png`).
  * Locales must stay in sync with `store/_mock/shot-parts.js`.
+ * The extension version is read from `extension/manifest.json` and passed as
+ * `?version=` so `file://` pages can fill the `{version}` footer placeholder.
  */
 
 import { spawn } from "node:child_process"
@@ -26,6 +28,9 @@ const outDir = path.join(root, "store", "screenshots", "marketing")
 
 const WIDTH = 1280
 const HEIGHT = 800
+const VERSION = JSON.parse(
+    readFileSync(path.join(root, "extension", "manifest.json"), "utf8")
+).version
 /** Let the page's virtual clock advance so shot-parts.js finishes building the DOM. */
 const VIRTUAL_TIME_BUDGET_MS = 2000
 /** MIRROR: the locales `store/_mock/shot-parts.js` can render. */
@@ -123,7 +128,11 @@ async function main() {
             const source = path.join(mockDir, scene.file)
             const destination = path.join(outDir, locale, `${scene.name}.png`)
 
-            await render(chrome, `${pathToFileURL(source).href}#${locale}`, destination)
+            await render(
+                chrome,
+                `${pathToFileURL(source).href}?version=${encodeURIComponent(VERSION)}#${locale}`,
+                destination
+            )
 
             const { width, height, colorType } = readPngHeader(destination)
             if (width !== WIDTH || height !== HEIGHT) {

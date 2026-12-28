@@ -24,7 +24,7 @@ and localization strings. No marketing-only mock UI is used.
 
 > **Promo tiles** (small 440×280 and marquee 1400×560) are separate marketing
 > art, not captures. See [`promo/README.md`](./promo/README.md) for the files,
-> the committed templates in `_mock/`, and the render command.
+> the committed templates in `_mock/`, and `npm run store:promo`.
 >
 > **Composed screenshots** (1280×800, one set per store language slot — `en`,
 > `zh-CN`, `ja`, `ko` and `ru`) are brand stages built around the same real

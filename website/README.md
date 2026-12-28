@@ -71,6 +71,7 @@ there is no generator, so changes are small and explicit.
     absolute URL — relative paths are not resolved by Slack, X, or Reddit.
     `og-image.png` is derived from `store/promo/promo-marquee-en.png` (scaled to 1200×480
     and centred on a 1200×630 canvas padded with the source's `#0A0A0A` edge colour).
+    Regenerate it with `npm run store:promo` after the English marquee changes.
 -   **`SoftwareApplication` JSON-LD** on the landing page describes the free Chrome and
     Edge extension (`softwareVersion` tracks `app-version`). Do not add `hreflang`
     tags: locale is switched client-side on a single URL.
