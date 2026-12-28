@@ -8,7 +8,7 @@ with a headline that names the feature it shows.
 The extension panels are not redrawn by hand. Every scene loads the real
 `extension/popup.css` / `extension/options.css` and injects the real markup
 from `extension/popup.html` / `extension/options.html`, with strings taken from
-`shared/locales/ext/{en,zh-CN,ja,ko}.json`. Only the surrounding stage (canvas,
+`shared/locales/ext/{en,zh-CN,ja,ko,ru}.json`. Only the surrounding stage (canvas,
 caption, browser frame, shadows) is marketing-only.
 
 ## Files
@@ -27,8 +27,9 @@ The store has two screenshot slots, each accepting up to five images:
 | `en/04-settings.png` | 全球通用的屏幕截图 | |
 | `ja/01..04-*.png` | Japanese listing rows | Same four scenes, Japanese UI |
 | `ko/01..04-*.png` | Korean listing rows | Same four scenes, Korean UI |
+| `ru/01..04-*.png` | Russian listing rows | Same four scenes, Russian UI |
 
-All sixteen are 8-bit RGB PNGs (color type 2, **no alpha**) at exactly 1280×800.
+All twenty are 8-bit RGB PNGs (color type 2, **no alpha**) at exactly 1280×800.
 The store also accepts JPEG; PNG keeps the UI text crisp.
 
 ## Templates
@@ -50,7 +51,8 @@ store/_mock/
 page shell (the extension CSS sizes `body` for a browser tab) and adds the
 stage. It carries scoped `:lang()` font overrides for ja, ko, and ru: the scenes set
 `<html lang>` from the URL hash, and with PingFang SC / Microsoft YaHei first in
-the stack Japanese kanji render in the Simplified Chinese glyph shapes. `shot-parts.js` carries a `MIRROR: shared/locales/ext/…` note: when a
+the stack Japanese kanji render in the Simplified Chinese glyph shapes and
+Cyrillic can pick up a CJK face. `shot-parts.js` carries a `MIRROR: shared/locales/ext/…` note: when a
 string changes in the locale files, change it there too.
 
 Scene 03 sizes its panel at runtime to the whitelist section and scrolls to it,
@@ -116,8 +118,9 @@ python -c "b=open('store/screenshots/marketing/zh-CN/01-hero.png','rb').read(); 
 In the [Developer Dashboard](https://chrome.google.com/webstore/devconsole):
 
 1. Open the item → **Store listing** → **Graphics**.
-2. **以当地语言显示的屏幕截图** ← the four `zh-CN/` images. The Japanese and
-   Korean rows have their own localized-screenshot slot in the same place, so
-   upload the four `ja/` images there and the four `ko/` images on the Korean row.
+2. **以当地语言显示的屏幕截图** ← the four `zh-CN/` images. The Japanese,
+   Korean and Russian rows have their own localized-screenshot slot in the same
+   place, so upload the four `ja/` images there, the four `ko/` images on the
+   Korean row and the four `ru/` images on the Russian row.
 3. **全球通用的屏幕截图** ← the four `en/` images.
 4. Submit the listing for review.

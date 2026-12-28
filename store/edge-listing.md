@@ -380,7 +380,7 @@ same `store/logo/logo-300.png` can be uploaded to every row with the
 | Extension logo | 1:1, 300×300 recommended, 128×128 minimum | `store/logo/logo-300.png` (300×300) |
 | Small promotional tile | 440×280 | `store/promo/promo-small-{en,zh}.png` |
 | Large promotional tile | 1400×560 | `store/promo/promo-marquee-{en,zh}.png` |
-| Screenshots | 640×480 or 1280×800, up to 6 | `store/screenshots/marketing/{en,zh-CN,ja,ko}/0{1..4}-*.png` (1280×800) |
+| Screenshots | 640×480 or 1280×800, up to 6 | `store/screenshots/marketing/{en,zh-CN,ja,ko,ru}/0{1..4}-*.png` (1280×800) |
 | YouTube video | Optional | `https://www.youtube.com/watch?v=MJrU5rUz8Dg` |
 
 The existing store graphics were produced for the Chrome Web Store but their

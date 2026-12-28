@@ -44,7 +44,7 @@
 	}
 
 	/* ------------------------------------------------------------ extension strings
-	   MIRROR: shared/locales/ext/{en,zh-CN,ja,ko}.json */
+	   MIRROR: shared/locales/ext/{en,zh-CN,ja,ko,ru}.json */
 
 	/** The popup / options language select, in the order the runtime fills it. */
 	const LANGUAGE_OPTIONS = [
@@ -53,6 +53,7 @@
 		"繁體中文",
 		"日本語",
 		"한국어",
+		"Русский",
 	];
 
 	const EXT = {
@@ -160,6 +161,41 @@
 			domainsCount: (n) => `${n} 件のドメイン`,
 			languageOption: "日本語",
 			newTabBadge: "新しいタブ",
+		},
+		ru: {
+			modalTitle: "Управление белым списком",
+			currentDomainLabel: "Текущий домен:",
+			quickAddBtnText: "Добавить",
+			whitelistTitle: "Белый список",
+			removeButton: "Удалить",
+			settingsTitle: "Настройки",
+			themeLabel: "Тема",
+			themeLightText: "Светлая",
+			themeDarkText: "Тёмная",
+			themeAutoText: "Авто",
+			languageLabel: "Язык",
+			openInBackgroundLabel: "Открывать в фоне",
+			openInBackgroundDesc: "Не переключать вкладку при открытии ссылок",
+			moreSettings: "Другие настройки",
+			optionsTitle: "Настройки расширения",
+			optionsSubtitle: "Настройте параметры и управляйте белым списком",
+			appearanceHeading: "Оформление и язык",
+			themeDesc: "Выберите предпочитаемую тему",
+			languageDesc: "Выберите язык интерфейса",
+			linkBehaviorHeading: "Поведение ссылок",
+			whitelistHeading: "Управление белым списком",
+			importExportLabel: "Импорт / экспорт",
+			importExportDesc: "Резервная копия белого списка или его восстановление",
+			exportBtnText: "Экспорт",
+			importBtnText: "Импорт",
+			addDomainLabel: "Добавить домен",
+			addDomainDesc: "Добавьте новый домен в белый список",
+			addBtnText: "Добавить",
+			inputPlaceholder: "example.com",
+			footerText: "Расширение Open In New Tab v1.7.0",
+			domainsCount: (n) => `Доменов: ${n}`,
+			languageOption: "Русский",
+			newTabBadge: "Новая вкладка",
 		},
 		en: {
 			modalTitle: "Whitelist Management",
@@ -474,6 +510,11 @@
 					title: '모든 링크를<br /><span class="accent">새 탭에서</span>',
 					desc: "화이트리스트 방식 — 기본 상태에서는 아무것도 바꾸지 않고, 추가한 도메인에만 적용해요.",
 				},
+				ru: {
+					eyebrow: "Расширение Chrome",
+					title: 'Каждая ссылка<br /><span class="accent">в новой вкладке</span>',
+					desc: "Белый список — по умолчанию ничего не меняется, работает только на добавленных доменах.",
+				},
 			},
 			visuals(lang) {
 				return (
@@ -524,6 +565,15 @@
 						{ t: "‘추가’ 누르기", d: "그 사이트의 링크가 새 탭에서 열려요" },
 					],
 				},
+				ru: {
+					eyebrow: "Один клик",
+					title: 'Добавьте текущий сайт<br /><span class="accent">в белый список</span>',
+					desc: "Не нужно вводить домен вручную — откройте сайт и нажмите один раз.",
+					steps: [
+						{ t: "Нажмите значок на панели", d: "Окно расширения определит текущий домен" },
+						{ t: "Нажмите «Добавить»", d: "Ссылки на этом сайте начнут открываться в новых вкладках" },
+					],
+				},
 			},
 			visuals(lang) {
 				return (
@@ -557,6 +607,11 @@
 					eyebrow: "전체 설정 페이지",
 					title: '화이트리스트를<br /><span class="accent">한곳에서 관리</span>',
 					desc: "추가, 삭제, 가져오기와 내보내기, 테마와 언어 설정까지 한 페이지에서 해요.",
+				},
+				ru: {
+					eyebrow: "Страница настроек",
+					title: 'Белый список<br /><span class="accent">в одном месте</span>',
+					desc: "Добавление, удаление, импорт и экспорт, а также тема и язык — всё на одной странице.",
 				},
 			},
 			// The options page is ~1015px tall at 800px wide, so the panel is sized
@@ -599,6 +654,11 @@
 					eyebrow: "설정",
 					title: '라이트도 다크도<br /><span class="accent">5개 언어도</span>',
 					desc: "시스템 설정을 따르거나 직접 고를 수 있어요 — English, 简体中文, 繁體中文, 日本語, 한국어.",
+				},
+				ru: {
+					eyebrow: "Настройки",
+					title: 'Светлая, тёмная<br /><span class="accent">и 6 языков</span>',
+					desc: "Следуйте системе или выбирайте вручную — English, 简体中文, 繁體中文, 日本語, 한국어 и Русский.",
 				},
 			},
 			visuals(lang) {
