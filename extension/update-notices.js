@@ -26,6 +26,27 @@
  */
 
 const UPDATE_NOTICES = {
+    "1.10.0": {
+        showUpdateNotice: true,
+        en: {
+            title: "Russian is here",
+        },
+        "zh-CN": {
+            title: "新增俄语界面",
+        },
+        "zh-TW": {
+            title: "新增俄語介面",
+        },
+        ja: {
+            title: "ロシア語に対応しました",
+        },
+        ko: {
+            title: "러시아어를 지원해요",
+        },
+        ru: {
+            title: "Добавлен русский язык",
+        },
+    },
     "1.9.0": {
         showUpdateNotice: true,
         en: {

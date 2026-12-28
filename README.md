@@ -136,7 +136,7 @@ three change link behaviour, which is what the rows above compare.
 ## Roadmap
 
 - [ ] Firefox extension (the userscript already covers Firefox today)
-- [x] Russian interface
+- [x] Russian interface (1.10.0)
 - [ ] A colour choice for the userscript's visited links ([#19](https://github.com/shiroixw/OpenInNewTab/issues/19))
 - [ ] Finer control than a whole domain, such as pausing the current site
 - [ ] Changelog and documentation pages on the website

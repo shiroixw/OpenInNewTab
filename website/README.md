@@ -18,7 +18,7 @@ Restrained, neutral-first aesthetic inspired by Linear / Resend / shadcn.com. En
 
 -   **Modern Design**: Clean, responsive layout with smooth animations
 -   **Dark Mode Support**: Auto-detects system theme with manual toggle and persistence
--   **Interactive Elements**: Tab switching, smooth scrolling, copy buttons, theme switcher, a keyboard-accessible language menu covering all five locales, and a mobile nav drawer
+-   **Interactive Elements**: Tab switching, smooth scrolling, copy buttons, theme switcher, a keyboard-accessible language menu covering all six locales, and a mobile nav drawer
 -   **Fully Responsive**: Works perfectly on desktop, tablet, and mobile — below 768px the nav collapses into a drawer that keeps the links, the language menu and the theme toggle reachable
 -   **Performance Optimized**: Lightweight, fast loading, smooth animations
 -   **Crawlable & Shareable**: Canonical URLs, Open Graph / Twitter Card previews, `robots.txt` and `sitemap.xml`

@@ -16,6 +16,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ### [Unreleased]
 
+### [1.10.0] — 2026-12-28
+
 #### Added
 - **Russian interface.** The popup, options page, welcome page, website, and
   `extension/_locales/ru/` store rows ship in `ru` alongside the existing five
