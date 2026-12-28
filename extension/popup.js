@@ -286,12 +286,12 @@
         )
         document.getElementById("themeLabel").textContent =
             getText("themeLabel")
-        document.getElementById("themeLightText").textContent =
-            getText("themeLightText")
-        document.getElementById("themeDarkText").textContent =
-            getText("themeDarkText")
-        document.getElementById("themeAutoText").textContent =
-            getText("themeAutoText")
+        for (const theme of ["Light", "Dark", "Auto"]) {
+            const btn = document.getElementById(`theme${theme}Btn`)
+            const label = getText(`theme${theme}Text`)
+            btn.title = label
+            btn.setAttribute("aria-label", label)
+        }
         document.getElementById("languageLabel").textContent =
             getText("languageLabel")
         document.getElementById("openInBackgroundLabel").textContent =

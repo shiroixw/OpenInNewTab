@@ -16,6 +16,10 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ### [Unreleased]
 
+#### Changed
+- Popup theme buttons are icon-only, matching the options page. Light, Dark,
+  and Auto stay available as localized `title` tooltips and `aria-label`s.
+
 ### [1.10.0] — 2026-12-28
 
 #### Added

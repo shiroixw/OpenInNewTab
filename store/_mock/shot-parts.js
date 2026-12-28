@@ -301,9 +301,8 @@
 			themes
 				.map(
 					([value, text, icon]) =>
-						`<button class="theme-option${value === "dark" ? " active" : ""}" data-theme="${value}">` +
+						`<button class="theme-option${value === "dark" ? " active" : ""}" data-theme="${value}" title="${text}" aria-label="${text}">` +
 						svg(icon, "icon theme-icon") +
-						`<span class="theme-text">${text}</span>` +
 						"</button>"
 				)
 				.join("") +
@@ -362,9 +361,8 @@
 			themes
 				.map(
 					([value, text, icon]) =>
-						`<button class="theme-option${value === "light" ? " active" : ""}" data-theme="${value}">` +
+						`<button class="theme-option${value === "light" ? " active" : ""}" data-theme="${value}" title="${text}" aria-label="${text}">` +
 						svg(icon, "icon theme-icon") +
-						`<span class="theme-text">${text}</span>` +
 						"</button>"
 				)
 				.join("") +
