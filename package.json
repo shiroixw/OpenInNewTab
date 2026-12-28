@@ -14,8 +14,8 @@
         "release:tag": "node scripts/release-tag.mjs",
         "pack:extension": "npm run release:check && node scripts/pack-extension.mjs",
         "i18n:sync": "node scripts/sync-locales.mjs",
-        "store:screenshots": "node scripts/generate-store-screenshots.mjs",
-        "store:shots": "node scripts/generate-store-shots.mjs",
+        "store:screenshots": "node scripts/capture-store-screenshots.mjs",
+        "store:shots": "node scripts/render-store-marketing-shots.mjs",
         "store:promo": "node scripts/generate-store-promo.mjs"
     },
     "devDependencies": {

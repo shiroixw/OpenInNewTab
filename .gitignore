@@ -10,3 +10,6 @@ gcm-diagnose.log
 .codebuddy
 .cursor
 .vercel
+
+# macOS
+.DS_Store

@@ -83,7 +83,7 @@ Both the website and the extension read their locale list from
 7.  Add the locale to `NOTICE_LOCALES` in `extension/update-notices.js` **and**
     fill the copy for every historical entry in the same commit; the release
     gate validates all of them.
-8.  Add the locale to `LOCALES` in `scripts/generate-store-shots.mjs` only after
+8.  Add the locale to `LOCALES` in `scripts/render-store-marketing-shots.mjs` only after
     `store/_mock/shot-parts.js` has the matching `EXT` entry and captions —
     otherwise the renderer silently writes a blank PNG.
 

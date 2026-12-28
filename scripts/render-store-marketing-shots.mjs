@@ -156,6 +156,6 @@ async function main() {
 }
 
 main().catch((error) => {
-    console.error(`generate-store-shots: ${error.message}`)
+    console.error(`render-store-marketing-shots: ${error.message}`)
     process.exitCode = 1
 })

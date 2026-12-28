@@ -2,9 +2,9 @@
  * Locate a Chromium-based browser to drive headless.
  *
  * Shared by the store-graphics generators:
- *   - `generate-store-screenshots.mjs` — raw captures of the real extension pages
- *   - `generate-store-shots.mjs`       — composed screenshots (brand stage + real UI)
- *   - `generate-store-promo.mjs`       — promo tiles and the website Open Graph image
+ *   - `capture-store-screenshots.mjs`      — raw captures of the real extension pages
+ *   - `render-store-marketing-shots.mjs`   — composed screenshots (brand stage + real UI)
+ *   - `generate-store-promo.mjs`           — promo tiles and the website Open Graph image
  *
  * Lookup order: CHROME_PATH → PATH → well-known install locations. Nothing is
  * hardcoded to a drive letter or a specific vendor, so Edge is a valid answer

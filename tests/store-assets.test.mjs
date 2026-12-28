@@ -74,9 +74,9 @@ describe("store mock templates", () => {
         }
     })
 
-    it("keeps generate-store-shots locales in sync with shot-parts.js", () => {
+    it("keeps render-store-marketing-shots locales in sync with shot-parts.js", () => {
         const scriptLocales = parseStringArray(
-            read("scripts/generate-store-shots.mjs"),
+            read("scripts/render-store-marketing-shots.mjs"),
             "LOCALES"
         )
         const shotParts = read("store/_mock/shot-parts.js")
@@ -93,12 +93,12 @@ describe("store mock templates", () => {
         assert.deepEqual(
             [...scriptLocales].sort(),
             [...extLocales].sort(),
-            "LOCALES in generate-store-shots.mjs must match EXT keys in shot-parts.js"
+            "LOCALES in render-store-marketing-shots.mjs must match EXT keys in shot-parts.js"
         )
         assert.deepEqual(
             [...scriptLocales].sort(),
             [...captionLocales].sort(),
-            "LOCALES in generate-store-shots.mjs must match caption locales in shot-parts.js"
+            "LOCALES in render-store-marketing-shots.mjs must match caption locales in shot-parts.js"
         )
     })
 
@@ -121,7 +121,7 @@ describe("store mock templates", () => {
         assert.match(shotParts, /\{count\}/)
         assert.match(shotParts, /\{languages\}/)
         assert.match(
-            read("scripts/generate-store-shots.mjs"),
+            read("scripts/render-store-marketing-shots.mjs"),
             /[?&]version=/
         )
     })
