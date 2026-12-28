@@ -23,6 +23,7 @@
     "themeAutoText": "자동",
     "languageLabel": "언어",
     "allSitesLabel": "모든 사이트에서 사용",
+    "allSitesDesc": "끄면 사용 중인 사이트에서만 동작하고, 켜면 모든 사이트에서 동작해요. 개별 사이트는 따로 끌 수 있어요.",
     "openInBackgroundLabel": "백그라운드에서 열기",
     "openInBackgroundDesc": "링크를 열 때 현재 탭에 계속 머물러요",
     "openInBackgroundTitle": "백그라운드에서 열기",

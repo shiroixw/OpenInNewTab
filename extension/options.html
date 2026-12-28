@@ -98,17 +98,36 @@
                     <div class="settings-card">
                         <div class="setting-row">
                             <div class="setting-info">
-                                <label
-                                    class="setting-title"
-                                    id="allSitesLabel"
-                                    >Enable on all sites</label
-                                >
+                                <div class="setting-copy">
+                                    <label
+                                        class="setting-title"
+                                        id="allSitesLabel"
+                                        >Enable on all sites</label
+                                    >
+                                    <span class="setting-hint">
+                                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                                            <path d="M12 17h.01" />
+                                        </svg>
+                                        <span
+                                            class="setting-hint-tooltip"
+                                            role="tooltip"
+                                            id="allSitesDesc"
+                                            >When off, only enabled sites are
+                                            affected. When on, every site is
+                                            affected, and individual sites can
+                                            be turned off.</span
+                                        >
+                                    </span>
+                                </div>
                             </div>
                             <label class="toggle-switch" title="Enable on all sites">
                                 <input
                                     type="checkbox"
                                     id="allSitesToggle"
                                     aria-label="Enable on all sites"
+                                    aria-describedby="allSitesDesc"
                                 />
                                 <span
                                     class="toggle-slider"

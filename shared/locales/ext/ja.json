@@ -23,6 +23,7 @@
     "themeAutoText": "自動",
     "languageLabel": "言語",
     "allSitesLabel": "すべてのサイトで有効にする",
+    "allSitesDesc": "オフのときは有効にしたサイトだけで動作し、オンにするとすべてのサイトで動作します。個別のサイトはオフにできます。",
     "openInBackgroundLabel": "バックグラウンドで開く",
     "openInBackgroundDesc": "リンクを開くときも現在のタブからフォーカスを移しません",
     "openInBackgroundTitle": "バックグラウンドで開く",

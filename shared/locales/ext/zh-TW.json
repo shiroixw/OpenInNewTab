@@ -23,6 +23,7 @@
     "themeAutoText": "自動",
     "languageLabel": "語言",
     "allSitesLabel": "在所有網站生效",
+    "allSitesDesc": "關閉時僅在已啟用的網站生效；開啟後在所有網站生效，可單獨關閉個別網站。",
     "openInBackgroundLabel": "在背景開啟新分頁",
     "openInBackgroundDesc": "開啟連結時不切換焦點，留在目前分頁",
     "openInBackgroundTitle": "在背景開啟",

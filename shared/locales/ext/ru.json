@@ -23,6 +23,7 @@
     "themeAutoText": "Авто",
     "languageLabel": "Язык",
     "allSitesLabel": "Включить на всех сайтах",
+    "allSitesDesc": "Если выключено, работает только на включённых сайтах. Если включено — на всех сайтах, отдельные сайты можно отключить.",
     "openInBackgroundLabel": "Открывать в фоне",
     "openInBackgroundDesc": "Не переключать вкладку при открытии ссылок",
     "openInBackgroundTitle": "Открывать в фоне",

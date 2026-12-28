@@ -23,6 +23,7 @@
     "themeAutoText": "自动",
     "languageLabel": "语言",
     "allSitesLabel": "在所有网站生效",
+    "allSitesDesc": "关闭时仅在已启用的网站生效；开启后在所有网站生效，可单独关闭个别网站。",
     "openInBackgroundLabel": "在后台打开新标签",
     "openInBackgroundDesc": "打开链接时不切换焦点，留在当前页",
     "openInBackgroundTitle": "在后台打开",

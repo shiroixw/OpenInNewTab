@@ -23,6 +23,7 @@
     "themeAutoText": "Auto",
     "languageLabel": "Language",
     "allSitesLabel": "Enable on all sites",
+    "allSitesDesc": "When off, only enabled sites are affected. When on, every site is affected, and individual sites can be turned off.",
     "openInBackgroundLabel": "Open in background",
     "openInBackgroundDesc": "Keep focus on the current tab when opening links",
     "openInBackgroundTitle": "Open in background",

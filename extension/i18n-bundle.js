@@ -240,6 +240,7 @@ var I18nLocales = {
     "en": {
         "addBtnText": "Add",
         "addDomainLabel": "Add Domain",
+        "allSitesDesc": "When off, only enabled sites are affected. When on, every site is affected, and individual sites can be turned off.",
         "allSitesLabel": "Enable on all sites",
         "appearanceHeading": "Appearance & Language",
         "cannotDetectCurrentDomain": "Cannot detect current domain",
@@ -309,6 +310,7 @@ var I18nLocales = {
     "zh-CN": {
         "addBtnText": "添加",
         "addDomainLabel": "添加域名",
+        "allSitesDesc": "关闭时仅在已启用的网站生效；开启后在所有网站生效，可单独关闭个别网站。",
         "allSitesLabel": "在所有网站生效",
         "appearanceHeading": "外观和语言",
         "cannotDetectCurrentDomain": "无法识别当前域名",
@@ -378,6 +380,7 @@ var I18nLocales = {
     "zh-TW": {
         "addBtnText": "加入",
         "addDomainLabel": "加入網域",
+        "allSitesDesc": "關閉時僅在已啟用的網站生效；開啟後在所有網站生效，可單獨關閉個別網站。",
         "allSitesLabel": "在所有網站生效",
         "appearanceHeading": "外觀與語言",
         "cannotDetectCurrentDomain": "無法辨識目前網域",
@@ -447,6 +450,7 @@ var I18nLocales = {
     "ja": {
         "addBtnText": "追加",
         "addDomainLabel": "ドメインを追加",
+        "allSitesDesc": "オフのときは有効にしたサイトだけで動作し、オンにするとすべてのサイトで動作します。個別のサイトはオフにできます。",
         "allSitesLabel": "すべてのサイトで有効にする",
         "appearanceHeading": "外観と言語",
         "cannotDetectCurrentDomain": "現在のドメインを取得できません",
@@ -516,6 +520,7 @@ var I18nLocales = {
     "ko": {
         "addBtnText": "추가",
         "addDomainLabel": "도메인 추가",
+        "allSitesDesc": "끄면 사용 중인 사이트에서만 동작하고, 켜면 모든 사이트에서 동작해요. 개별 사이트는 따로 끌 수 있어요.",
         "allSitesLabel": "모든 사이트에서 사용",
         "appearanceHeading": "모양 및 언어",
         "cannotDetectCurrentDomain": "현재 도메인을 확인할 수 없어요",
@@ -585,6 +590,7 @@ var I18nLocales = {
     "ru": {
         "addBtnText": "Добавить",
         "addDomainLabel": "Добавить домен",
+        "allSitesDesc": "Если выключено, работает только на включённых сайтах. Если включено — на всех сайтах, отдельные сайты можно отключить.",
         "allSitesLabel": "Включить на всех сайтах",
         "appearanceHeading": "Оформление и язык",
         "cannotDetectCurrentDomain": "Не удалось определить текущий домен",

@@ -360,6 +360,8 @@
             getText("languageLabel")
         document.getElementById("allSitesLabel").textContent =
             getText("allSitesLabel")
+        document.getElementById("allSitesDesc").textContent =
+            getText("allSitesDesc")
         const allSitesToggle = document.getElementById("allSitesToggle")
         allSitesToggle.setAttribute("aria-label", getText("allSitesLabel"))
         allSitesToggle.closest(".toggle-switch").title = getText("allSitesLabel")
