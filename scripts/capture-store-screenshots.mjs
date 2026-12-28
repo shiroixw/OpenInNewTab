@@ -558,6 +558,6 @@ async function main() {
 }
 
 main().catch((error) => {
-    console.error(`generate-store-screenshots: ${error.stack || error.message}`)
+    console.error(`capture-store-screenshots: ${error.stack || error.message}`)
     process.exitCode = 1
 })

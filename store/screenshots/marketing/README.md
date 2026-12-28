@@ -70,7 +70,7 @@ That renders every `store/_mock/shot-*.html` at every locale into
 `<locale>/<scene>.png`, then verifies each file is exactly 1280×800 and 24-bit
 RGB (the store rejects alpha) before keeping it. Adding a scene means adding one
 HTML file — there is no list to keep in sync. The locales live in
-`scripts/generate-store-shots.mjs` and mirror `shot-parts.js`; add a locale
+`scripts/render-store-marketing-shots.mjs` and mirror `shot-parts.js`; add a locale
 there only after `shot-parts.js` has its `EXT` entry and captions, because a
 missing entry throws inside the page and the renderer still writes a valid,
 completely blank PNG. The script reads `extension/manifest.json` and opens each
