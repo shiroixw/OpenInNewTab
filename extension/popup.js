@@ -715,13 +715,17 @@
             existingNotification.remove()
         }
 
-        // Create notification element
+        // Create notification element. Keep it below the header so the
+        // message cannot cover the popup title.
         const notification = document.createElement("div")
         notification.className = "notification"
         notification.textContent = message
+        const headerBottom =
+            document.querySelector(".header")?.getBoundingClientRect().bottom ??
+            64
         notification.style.cssText = `
             position: fixed;
-            top: 20px;
+            top: ${Math.round(headerBottom + 8)}px;
             right: 20px;
             background: var(--color-accent);
             color: var(--color-accent-fg);
