@@ -48,7 +48,7 @@ store/_mock/
 
 `shot.css` deliberately contains **no** product styles — it only normalizes the
 page shell (the extension CSS sizes `body` for a browser tab) and adds the
-stage. It does carry two `:lang()` font overrides for ja and ko: the scenes set
+stage. It carries scoped `:lang()` font overrides for ja, ko, and ru: the scenes set
 `<html lang>` from the URL hash, and with PingFang SC / Microsoft YaHei first in
 the stack Japanese kanji render in the Simplified Chinese glyph shapes. `shot-parts.js` carries a `MIRROR: shared/locales/ext/…` note: when a
 string changes in the locale files, change it there too.

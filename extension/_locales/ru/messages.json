@@ -1,0 +1,14 @@
+{
+    "extName": {
+        "message": "Open In New Tab (новая вкладка)",
+        "description": "The name of the extension."
+    },
+    "extDesc": {
+        "message": "Открывает ссылки в новой вкладке только на сайтах из белого списка. Один клик — и домен добавлен; остальное без изменений.",
+        "description": "The description of the extension."
+    },
+    "actionTitle": {
+        "message": "Open In New Tab — белый список",
+        "description": "The default title of the extension's action."
+    }
+}

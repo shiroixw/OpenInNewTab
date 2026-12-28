@@ -224,7 +224,7 @@ The extension automatically detects your browser's language and displays the int
 -   **日本語 (ja)**: used for `ja` and any `ja-*` tag (e.g. ja-JP)
 -   **한국어 (ko)**: used for `ko` and any `ko-*` tag (e.g. ko-KR)
 
-All user interface elements are internationalized including the popup, notifications, and settings. Chrome Web Store listing metadata (`extension/_locales/{en,zh_CN,zh_TW,ja,ko}/messages.json`) is localized too.
+All user interface elements are internationalized including the popup, notifications, and settings. Chrome Web Store listing metadata (`extension/_locales/{en,zh_CN,zh_TW,ja,ko,ru}/messages.json`) is localized too.
 
 Translation strings live in `shared/locales/ext/{en,zh-CN,zh-TW,ja,ko}.json` as the single source of truth. Run `npm run i18n:sync` to regenerate `extension/i18n-bundle.js` after editing them. The `us` namespace stays at its three locales — see `scripts/sync-locales.mjs`.
 

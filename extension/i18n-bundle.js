@@ -8,10 +8,10 @@
  * Shared i18n runtime. `scripts/sync-locales.mjs` concatenates this after
  * `I18nLocales`. Consumers call `createI18n(I18nLocales)`.
  *
- * Locale ids are BCP-47: en, zh-CN, zh-TW, ja, ko.
+ * Locale ids are BCP-47: en, zh-CN, zh-TW, ja, ko, ru.
  * Legacy stored "zh" canonicalizes to zh-CN.
  * zh-HK / zh-MO / zh-Hant* map to zh-TW; other zh* map to zh-CN.
- * ja / ja-* map to ja; ko / ko-* map to ko.
+ * ja / ja-* map to ja; ko / ko-* map to ko; ru / ru-* map to ru.
  */
 
 /**
@@ -43,6 +43,7 @@ function createI18n(locales) {
         "zh-TW",
         "ja",
         "ko",
+        "ru",
     ])
     const LOCALE_LABELS = Object.freeze([
         { id: "en", label: "English" },
@@ -50,6 +51,7 @@ function createI18n(locales) {
         { id: "zh-TW", label: "繁體中文" },
         { id: "ja", label: "日本語" },
         { id: "ko", label: "한국어" },
+        { id: "ru", label: "Русский" },
     ])
     /** @type {LocaleCatalog} */
     const catalog = locales && typeof locales === "object" ? locales : {}
@@ -94,6 +96,9 @@ function createI18n(locales) {
         }
         if (lower === "ko" || lower.indexOf("ko-") === 0) {
             return "ko"
+        }
+        if (lower === "ru" || lower.indexOf("ru-") === 0) {
+            return "ru"
         }
         return DEFAULT_LOCALE
     }
@@ -596,6 +601,79 @@ var I18nLocales = {
         "welcomeTitle": "Open In New Tab에 오신 것을 환영해요",
         "whitelistHeading": "화이트리스트 관리",
         "whitelistTitle": "화이트리스트"
+    },
+    "ru": {
+        "addBtnText": "Добавить",
+        "addDomainLabel": "Добавить домен",
+        "addedToWhitelist": "Добавлено в белый список",
+        "alreadyInWhitelist": "Уже в белом списке",
+        "alreadyNotInWhitelist": "Текущего домена нет в белом списке",
+        "appearanceHeading": "Оформление и язык",
+        "cannotDetectCurrentDomain": "Не удалось определить текущий домен",
+        "closeSettingsButtonLabel": "Закрыть настройки",
+        "currentDomainLabel": "Текущий домен:",
+        "domainAlreadyCovered": "{domain} уже покрыт доменом {parent}",
+        "domainsCount": "Доменов: {count}",
+        "errorAddingDomain": "Не удалось добавить домен",
+        "errorExportingWhitelist": "Не удалось экспортировать белый список",
+        "errorRemovingDomain": "Не удалось удалить домен",
+        "exportBtnText": "Экспорт",
+        "exportSuccess": "Белый список экспортирован",
+        "footerText": "Расширение Open In New Tab v{version}",
+        "getStartedHeading": "Три шага для старта",
+        "heroBadge": "Установлено",
+        "howItWorksDesc": "Расширение работает по белому списку. По умолчанию ничего не меняется — ссылки ведут себя как обычно. Добавьте домен в список, и все ссылки на этом сайте будут открываться в новой вкладке.",
+        "howItWorksHeading": "Как это работает",
+        "importBtnText": "Импорт",
+        "importError": "Не удалось импортировать белый список",
+        "importExportLabel": "Импорт / экспорт",
+        "importNothingAdded": "Ничего не импортировано ({duplicate} уже есть, {invalid} неверных)",
+        "importSuccess": "Белый список импортирован",
+        "importSummary": "Импортировано доменов: {added}, пропущено: {skipped}",
+        "inputPlaceholder": "example.com",
+        "invalidDomain": "Некорректный домен: {domain}",
+        "languageLabel": "Язык",
+        "linkBehaviorHeading": "Поведение ссылок",
+        "modalTitle": "Управление белым списком",
+        "moreSettings": "Другие настройки",
+        "noDomains": "В белом списке нет доменов",
+        "openInBackgroundDesc": "Не переключать вкладку при открытии ссылок",
+        "openInBackgroundLabel": "Открывать в фоне",
+        "openInBackgroundTitle": "Открывать в фоне",
+        "openOptionsBtnText": "Открыть настройки",
+        "optionsTitle": "Настройки расширения",
+        "pendingReloadHint": "Расширение ещё не загружено на этой вкладке. После добавления обновите страницу, чтобы оно заработало.",
+        "quickAddBtnAddTitle": "Добавить текущий домен в белый список",
+        "quickAddBtnRemove": "Удалить",
+        "quickAddBtnRemoveTitle": "Удалить текущий домен из белого списка",
+        "quickAddBtnText": "Добавить",
+        "quickAddUnavailable": "Недоступно",
+        "releaseNotesLink": "Заметки о выпуске",
+        "removeButton": "Удалить",
+        "removedFromWhitelist": "Удалено из белого списка",
+        "restrictedPageHint": "Расширение не может работать на этой странице, поэтому добавление в белый список не даст эффекта.",
+        "settingsButtonTitle": "Настройки",
+        "settingsTitle": "Настройки",
+        "step1Desc": "Нажмите значок пазла на панели и закрепите Open In New Tab для быстрого доступа.",
+        "step1Title": "Закрепите расширение",
+        "step2Desc": "Откройте любой сайт, нажмите значок расширения и «Добавить», чтобы внести текущий домен в белый список.",
+        "step2Title": "Добавьте сайт",
+        "step3Desc": "Ссылки на сайтах из белого списка открываются в новой вкладке. Управлять списком можно в настройках.",
+        "step3Title": "Пользуйтесь новыми вкладками",
+        "themeAutoText": "Авто",
+        "themeDarkText": "Тёмная",
+        "themeLabel": "Тема",
+        "themeLightText": "Светлая",
+        "updateNoteDismiss": "Закрыть",
+        "updateNoteLink": "Что нового",
+        "updateNoticesDesc": "Если выключить, уведомления об обновлениях больше не показываются",
+        "updateNoticesLabel": "Уведомления об обновлениях",
+        "updatesHeading": "Обновления",
+        "visitSiteBtnText": "Перейти на сайт",
+        "welcomeSubtitle": "Открывайте ссылки в новых вкладках — только на выбранных сайтах.",
+        "welcomeTitle": "Добро пожаловать в Open In New Tab",
+        "whitelistHeading": "Управление белым списком",
+        "whitelistTitle": "Белый список"
     }
 };
 
