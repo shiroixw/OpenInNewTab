@@ -604,12 +604,17 @@ select,
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 8px;
+    padding: 12px 8px;
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: 8px;
     cursor: pointer;
     color: var(--text-secondary);
+}
+
+/* Keep popup theme buttons near the original labeled height. */
+.modal-body .theme-option {
+    min-height: 72px;
 }
 
 .theme-option:hover {
