@@ -44,17 +44,13 @@
 	}
 
 	/* ------------------------------------------------------------ extension strings
-	   MIRROR: shared/locales/ext/{en,zh-CN,ja,ko,ru}.json */
+	   MIRROR: shared/locales/ext/{en,zh-CN,ja,ko,ru}.json
+	   LANGUAGE_OPTIONS comes from language-options.js. */
 
-	/** The popup / options language select, in the order the runtime fills it. */
-	const LANGUAGE_OPTIONS = [
-		"English",
-		"简体中文",
-		"繁體中文",
-		"日本語",
-		"한국어",
-		"Русский",
-	];
+	const LANGUAGE_OPTIONS = window.LANGUAGE_OPTIONS;
+	if (!Array.isArray(LANGUAGE_OPTIONS) || LANGUAGE_OPTIONS.length === 0) {
+		throw new Error("shot-parts: language-options.js must load first");
+	}
 
 	const EXT = {
 		"zh-CN": {
@@ -87,7 +83,7 @@
 			addDomainDesc: "添加一个新域名到白名单",
 			addBtnText: "添加",
 			inputPlaceholder: "example.com",
-			footerText: "Open In New Tab 扩展 v1.7.0",
+			footerText: "Open In New Tab 扩展 v{version}",
 			domainsCount: (n) => `${n} 个域名`,
 			languageOption: "简体中文",
 			newTabBadge: "新标签页",
@@ -122,7 +118,7 @@
 			addDomainDesc: "화이트리스트에 새 도메인을 추가해요",
 			addBtnText: "추가",
 			inputPlaceholder: "example.com",
-			footerText: "Open In New Tab 확장 프로그램 v1.7.0",
+			footerText: "Open In New Tab 확장 프로그램 v{version}",
 			domainsCount: (n) => `도메인 ${n}개`,
 			languageOption: "한국어",
 			newTabBadge: "새 탭",
@@ -157,7 +153,7 @@
 			addDomainDesc: "ホワイトリストに新しいドメインを追加します",
 			addBtnText: "追加",
 			inputPlaceholder: "example.com",
-			footerText: "Open In New Tab 拡張機能 v1.7.0",
+			footerText: "Open In New Tab 拡張機能 v{version}",
 			domainsCount: (n) => `${n} 件のドメイン`,
 			languageOption: "日本語",
 			newTabBadge: "新しいタブ",
@@ -192,7 +188,7 @@
 			addDomainDesc: "Добавьте новый домен в белый список",
 			addBtnText: "Добавить",
 			inputPlaceholder: "example.com",
-			footerText: "Расширение Open In New Tab v1.7.0",
+			footerText: "Расширение Open In New Tab v{version}",
 			domainsCount: (n) => `Доменов: ${n}`,
 			languageOption: "Русский",
 			newTabBadge: "Новая вкладка",
@@ -227,7 +223,7 @@
 			addDomainDesc: "Add a new domain to whitelist",
 			addBtnText: "Add",
 			inputPlaceholder: "example.com",
-			footerText: "Open In New Tab Extension v1.7.0",
+			footerText: "Open In New Tab Extension v{version}",
 			domainsCount: (n) => `${n} domains`,
 			languageOption: "English",
 			newTabBadge: "New tab",
@@ -439,7 +435,7 @@
 			"</div>" +
 			"</section>" +
 			"</main>" +
-			`<footer class="options-footer"><div class="footer-content">${s.footerText}</div></footer>` +
+			`<footer class="options-footer"><div class="footer-content">${s.footerText.replace("{version}", version)}</div></footer>` +
 			"</div>"
 		);
 	}
@@ -637,28 +633,28 @@
 			caption: {
 				"zh-CN": {
 					eyebrow: "设置",
-					title: '明暗主题<br /><span class="accent">与多语言</span>',
-					desc: "跟随系统或手动切换，界面提供简体中文、繁體中文、English、日本語与한국어。",
+					title: '明暗主题<br /><span class="accent">与 {count} 种语言</span>',
+					desc: "跟随系统或手动切换，界面提供{languages}。",
 				},
 				en: {
 					eyebrow: "Settings",
-					title: 'Light, dark<br /><span class="accent">and 5 languages</span>',
-					desc: "Follow the system or pick manually — English, 简体中文, 繁體中文, 日本語 and 한국어.",
+					title: 'Light, dark<br /><span class="accent">and {count} languages</span>',
+					desc: "Follow the system or pick manually — {languages}.",
 				},
 				ja: {
 					eyebrow: "設定",
-					title: 'ライトもダークも<br /><span class="accent">5 つの言語も</span>',
-					desc: "システムに合わせることも、手動で選ぶこともできます —— English、简体中文、繁體中文、日本語、한국어。",
+					title: 'ライトもダークも<br /><span class="accent">{count} つの言語も</span>',
+					desc: "システムに合わせることも、手動で選ぶこともできます —— {languages}。",
 				},
 				ko: {
 					eyebrow: "설정",
-					title: '라이트도 다크도<br /><span class="accent">5개 언어도</span>',
-					desc: "시스템 설정을 따르거나 직접 고를 수 있어요 — English, 简体中文, 繁體中文, 日本語, 한국어.",
+					title: '라이트도 다크도<br /><span class="accent">{count}개 언어도</span>',
+					desc: "시스템 설정을 따르거나 직접 고를 수 있어요 — {languages}.",
 				},
 				ru: {
 					eyebrow: "Настройки",
-					title: 'Светлая, тёмная<br /><span class="accent">и 6 языков</span>',
-					desc: "Следуйте системе или выбирайте вручную — English, 简体中文, 繁體中文, 日本語, 한국어 и Русский.",
+					title: 'Светлая, тёмная<br /><span class="accent">и {count} языков</span>',
+					desc: "Следуйте системе или выбирайте вручную — {languages}.",
 				},
 			},
 			visuals(lang) {
@@ -684,7 +680,49 @@
 		throw new Error(`shot-parts: unknown locale "${lang}"`);
 	}
 
-	const cap = scene.caption[lang];
+	const version = new URLSearchParams(window.location.search).get("version");
+	if (!version || !/^\d+\.\d+\.\d+$/.test(version)) {
+		throw new Error("shot-parts: missing or invalid ?version= query parameter");
+	}
+
+	function formatLanguageList(locale) {
+		const names = LANGUAGE_OPTIONS;
+		const last = names[names.length - 1];
+		const head = names.slice(0, -1);
+		if (locale === "en") {
+			return `${head.join(", ")} and ${last}`;
+		}
+		if (locale === "zh-CN") {
+			return `${head.join("、")}与${last}`;
+		}
+		if (locale === "ja") {
+			return names.join("、");
+		}
+		if (locale === "ru") {
+			return `${head.join(", ")} и ${last}`;
+		}
+		return names.join(", ");
+	}
+
+	function fillCopy(text) {
+		return text
+			.replaceAll("{count}", String(LANGUAGE_OPTIONS.length))
+			.replaceAll("{languages}", formatLanguageList(lang))
+			.replaceAll("{version}", version);
+	}
+
+	const rawCap = scene.caption[lang];
+	const cap = {
+		eyebrow: fillCopy(rawCap.eyebrow),
+		title: fillCopy(rawCap.title),
+		desc: fillCopy(rawCap.desc),
+		steps: rawCap.steps
+			? rawCap.steps.map((step) => ({
+					t: fillCopy(step.t),
+					d: fillCopy(step.d),
+				}))
+			: undefined,
+	};
 	document.body.style.colorScheme = scene.theme;
 	// The scene's theme is data, not whatever the render machine's OS prefers:
 	// without the attribute, popup.css's prefers-color-scheme block decides and

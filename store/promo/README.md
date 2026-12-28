@@ -49,6 +49,9 @@ store/_mock/
 ├── promo-small-en.html
 ├── promo-marquee-zh.html
 ├── promo-marquee-en.html
+├── language-options.js    # native language names used by the marquee line
+├── promo-parts.js         # fills the marquee language line at render time
+├── og-image.html          # 1200×630 canvas for website/og-image.png
 └── icon128.png            # copy of extension/icons/icon128.png (relative-path asset)
 ```
 
@@ -57,8 +60,21 @@ store screenshots — see [`../screenshots/marketing/README.md`](../screenshots/
 
 ## Regenerate
 
-The helper from the `html-shot-renderer` skill drives headless Chrome and
-reports whether the layout overflows its canvas:
+```bash
+npm run store:promo
+```
+
+That renders the four promo tiles from `store/_mock/promo-*.html`, then writes
+`website/og-image.png` (1200×630) by scaling `promo-marquee-en.png` to 1200×480
+and centring it on a canvas padded with the marquee’s `#0A0A0A` edge colour.
+Each store tile is checked for exact size and 24-bit RGB with no alpha.
+
+The marquee language line is filled at render time from
+`store/_mock/language-options.js`, so it stays aligned with the shipped locale
+list.
+
+To render a single tile, or to get the overflow probe, use the
+`html-shot-renderer` helper instead:
 
 ```bash
 python ~/.codebuddy/skills/html-shot-renderer/scripts/render_shot.py \
