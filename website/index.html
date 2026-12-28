@@ -6,32 +6,57 @@
         <meta name="app-version" content="1.10.0" />
         <meta
             name="description"
-            content="Open In New Tab - Force all links to open in new tab with whitelist control. Available as Tampermonkey userscript and Chrome extension."
+            content="Open In New Tab opens links in a new tab only on the sites you add to your whitelist. One click adds the current domain; every other site stays unchanged. Free for Chrome and Edge."
         />
-        <title>Open In New Tab - Smart Link Management</title>
+        <title>Open In New Tab — Open links in a new tab, only on sites you whitelist</title>
         <link rel="canonical" href="https://open-in-new-tab.vercel.app/" />
 
         <!-- Open Graph / Twitter Card — previews on GitHub, X, Reddit, chat apps -->
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Open In New Tab" />
         <meta property="og:url" content="https://open-in-new-tab.vercel.app/" />
-        <meta property="og:title" content="Open In New Tab - Smart Link Management" />
+        <meta property="og:title" content="Open In New Tab — Open links in a new tab, only on sites you whitelist" />
         <meta
             property="og:description"
-            content="Open In New Tab - Force all links to open in new tab with whitelist control. Available as Tampermonkey userscript and Chrome extension."
+            content="Open In New Tab opens links in a new tab only on the sites you add to your whitelist. One click adds the current domain; every other site stays unchanged. Free for Chrome and Edge."
         />
         <meta property="og:image" content="https://open-in-new-tab.vercel.app/og-image.png" />
         <meta property="og:image:type" content="image/png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Open In New Tab — every link opens in a new tab" />
+        <meta property="og:image:alt" content="Open In New Tab — links open in a new tab only on sites you whitelist" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Open In New Tab - Smart Link Management" />
+        <meta name="twitter:title" content="Open In New Tab — Open links in a new tab, only on sites you whitelist" />
         <meta
             name="twitter:description"
-            content="Open In New Tab - Force all links to open in new tab with whitelist control. Available as Tampermonkey userscript and Chrome extension."
+            content="Open In New Tab opens links in a new tab only on the sites you add to your whitelist. One click adds the current domain; every other site stays unchanged. Free for Chrome and Edge."
         />
         <meta name="twitter:image" content="https://open-in-new-tab.vercel.app/og-image.png" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                "name": "Open In New Tab",
+                "description": "Open In New Tab opens links in a new tab only on the sites you add to your whitelist. One click adds the current domain; every other site stays unchanged. Free for Chrome and Edge.",
+                "url": "https://open-in-new-tab.vercel.app/",
+                "applicationCategory": "BrowserApplication",
+                "operatingSystem": "Chrome, Microsoft Edge",
+                "browserRequirements": "Requires Google Chrome or Microsoft Edge",
+                "softwareVersion": "1.10.0",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                },
+                "downloadUrl": "https://chromewebstore.google.com/detail/dncofijfkmdpjpidepjjicpmojdecgoo",
+                "installUrl": [
+                    "https://chromewebstore.google.com/detail/dncofijfkmdpjpidepjjicpmojdecgoo",
+                    "https://microsoftedge.microsoft.com/addons/detail/gjknapeebejebkihdfdckdpngejfpoao"
+                ],
+                "codeRepository": "https://github.com/shiroixw/OpenInNewTab",
+                "availableLanguage": ["en", "zh-CN", "zh-TW", "ja", "ko", "ru"]
+            }
+        </script>
 
         <link rel="icon" href="icon16.png" />
         <script>
@@ -55,7 +80,7 @@
             })()
         </script>
         <link rel="stylesheet" href="styles.css" />
-        <script src="i18n.js?v=20261226-ru"></script>
+        <script src="i18n.js?v=20261228"></script>
     </head>
     <body>
         <!-- Navigation -->
@@ -154,28 +179,31 @@
         <header class="hero">
             <div class="hero-content">
                 <h1 class="hero-title">
-                    <span data-i18n="heroTitle">Smart Link Management</span>
+                    <span data-i18n="heroTitle">Links open in a new tab</span>
                     <br />
-                    <span class="gradient-text" data-i18n="heroTitleHighlight">Your Way</span>
+                    <span class="gradient-text" data-i18n="heroTitleHighlight">only on sites you choose</span>
                 </h1>
                 <p class="hero-subtitle">
-                    <span data-i18n="heroSubtitle">Force all links to open in new tab with intelligent whitelist control.</span>
+                    <span data-i18n="heroSubtitle">Whitelist mode — nothing changes until you add a site. One click adds the current domain.</span>
                     <br />
-                    <span data-i18n="heroSubtitle2">Available as Chrome extension and Tampermonkey userscript for opening each link in new tab.</span>
+                    <span data-i18n="heroSubtitle2">Free and open source, for Chrome, Edge and other Chromium browsers.</span>
                 </p>
                 <div class="hero-buttons">
-                    <a href="#install" class="btn btn-primary">
-                        <span data-i18n="btnGetStarted">Get Started</span>
-                        <span class="btn-arrow">→</span>
-                    </a>
                     <a
-                        href="https://github.com/shiroixw/OpenInNewTab"
+                        href="https://chromewebstore.google.com/detail/dncofijfkmdpjpidepjjicpmojdecgoo"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="btn btn-secondary"
+                        class="btn btn-primary"
                     >
-                        <span data-i18n="btnViewGithub">View on GitHub</span>
-                        <span class="btn-arrow">↗</span>
+                        <span data-i18n="btnAddToChrome">Add to Chrome</span>
+                    </a>
+                    <a
+                        href="https://microsoftedge.microsoft.com/addons/detail/gjknapeebejebkihdfdckdpngejfpoao"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-outline"
+                    >
+                        <span data-i18n="btnGetForEdge">Get for Edge</span>
                     </a>
                 </div>
                 <div class="hero-badges">
@@ -328,6 +356,15 @@
                         >
                             Install Extension →
                         </a>
+                        <a
+                            href="https://microsoftedge.microsoft.com/addons/detail/gjknapeebejebkihdfdckdpngejfpoao"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="version-store-alt"
+                            data-i18n="linkAlsoOnEdge"
+                        >
+                            Also on Microsoft Edge Add-ons →
+                        </a>
                     </div>
 
                     <div class="version-card">
@@ -475,15 +512,23 @@
                                 <div class="step-number">1</div>
                                 <div class="step-content">
                                     <h3 data-i18n="installExtensionStep1Title">Visit Web Store</h3>
-                                    <p data-i18n="installExtensionStep1Desc">Go to the official Chrome Web Store page.</p>
-                                    <div style="margin-top: 12px;">
+                                    <p data-i18n="installExtensionStep1Desc">Choose Chrome Web Store or Microsoft Edge Add-ons.</p>
+                                    <div class="install-store-actions">
                                         <a
-                                            href="https://chromewebstore.google.com/detail/open-in-new-tab/dncofijfkmdpjpidepjjicpmojdecgoo"
+                                            href="https://chromewebstore.google.com/detail/dncofijfkmdpjpidepjjicpmojdecgoo"
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             class="btn btn-primary"
                                         >
-                                            <span data-i18n="btnInstallExtension">Install Extension →</span>
+                                            <span data-i18n="btnAddToChrome">Add to Chrome</span>
+                                        </a>
+                                        <a
+                                            href="https://microsoftedge.microsoft.com/addons/detail/gjknapeebejebkihdfdckdpngejfpoao"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="btn btn-outline"
+                                        >
+                                            <span data-i18n="btnGetForEdge">Get for Edge</span>
                                         </a>
                                     </div>
                                 </div>
@@ -508,7 +553,7 @@
 
                         <div class="install-note">
                             <strong data-i18n="installExtensionNote">Tip:</strong>
-                            <span data-i18n="installExtensionNoteText">The extension is now available for one-click installation from the Chrome Web Store.</span>
+                            <span data-i18n="installExtensionNoteText">One-click install is available from the Chrome Web Store and Microsoft Edge Add-ons.</span>
                         </div>
                     </div>
 
@@ -714,6 +759,22 @@
                         <h4 data-i18n="footerQuickLinks">Quick Links</h4>
                         <ul>
                             <li>
+                                <a
+                                    href="https://chromewebstore.google.com/detail/dncofijfkmdpjpidepjjicpmojdecgoo"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    data-i18n="footerChromeWebStore"
+                                >Chrome Web Store</a>
+                            </li>
+                            <li>
+                                <a
+                                    href="https://microsoftedge.microsoft.com/addons/detail/gjknapeebejebkihdfdckdpngejfpoao"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    data-i18n="footerEdgeAddons"
+                                >Edge Add-ons</a>
+                            </li>
+                            <li>
                                 <a href="https://github.com/shiroixw/OpenInNewTab" data-i18n="footerGithubRepo">GitHub Repository</a>
                             </li>
                             <li>
@@ -745,7 +806,7 @@
                 </div>
 
                 <div class="footer-bottom">
-                    <p data-i18n="footerCopyright">&copy; 2025 Open In New Tab. Released under MIT License.</p>
+                    <p data-i18n="footerCopyright">&copy; 2026 Open In New Tab. Released under MIT License.</p>
                     <p id="footerReleaseVersion" class="footer-release"></p>
                     <p>
                         <span data-i18n="footerMadeWith">Made with ❤️ by</span>

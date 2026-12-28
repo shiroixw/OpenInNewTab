@@ -1,8 +1,8 @@
 # Open In New Tab - Official Website
 
-This is the official landing page for the Open In New Tab project, showcasing both the Tampermonkey userscript and Chrome extension versions.
+This is the official landing page for the Open In New Tab project, showcasing both the Tampermonkey userscript and the browser extension for Chrome and Microsoft Edge.
 
-🌐 **[Live Website](https://open-in-new-tab.vercel.app/)** | 🎯 **[Greasy Fork Script](https://greasyfork.org/en/scripts/551033-open-in-new-tab)** | 🌟 **[GitHub Repository](https://github.com/shiroixw/OpenInNewTab)**
+🌐 **[Live Website](https://open-in-new-tab.vercel.app/)** | **[Chrome Web Store](https://chromewebstore.google.com/detail/dncofijfkmdpjpidepjjicpmojdecgoo)** | **[Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/gjknapeebejebkihdfdckdpngejfpoao)** | 🎯 **[Greasy Fork Script](https://greasyfork.org/en/scripts/551033-open-in-new-tab)** | 🌟 **[GitHub Repository](https://github.com/shiroixw/OpenInNewTab)**
 
 ## Design Principles
 
@@ -21,7 +21,7 @@ Restrained, neutral-first aesthetic inspired by Linear / Resend / shadcn.com. En
 -   **Interactive Elements**: Tab switching, smooth scrolling, copy buttons, theme switcher, a keyboard-accessible language menu covering all six locales, and a mobile nav drawer
 -   **Fully Responsive**: Works perfectly on desktop, tablet, and mobile — below 768px the nav collapses into a drawer that keeps the links, the language menu and the theme toggle reachable
 -   **Performance Optimized**: Lightweight, fast loading, smooth animations
--   **Crawlable & Shareable**: Canonical URLs, Open Graph / Twitter Card previews, `robots.txt` and `sitemap.xml`
+-   **Crawlable & Shareable**: Canonical URLs, Open Graph / Twitter Card previews, `SoftwareApplication` JSON-LD, `robots.txt` and `sitemap.xml`
 -   **Real UI Previews**: Three captured screenshots of the extension popup and settings page — no mockups, no placeholder tiles
 -   **FAQ Section**: Six plain-text answers. Intentionally *not* marked up with `FAQPage` — Google restricted FAQ rich results to government and health sites in 2023
 
@@ -71,6 +71,9 @@ there is no generator, so changes are small and explicit.
     absolute URL — relative paths are not resolved by Slack, X, or Reddit.
     `og-image.png` is derived from `store/promo/promo-marquee-en.png` (scaled to 1200×480
     and centred on a 1200×630 canvas padded with the source's `#0A0A0A` edge colour).
+-   **`SoftwareApplication` JSON-LD** on the landing page describes the free Chrome and
+    Edge extension (`softwareVersion` tracks `app-version`). Do not add `hreflang`
+    tags: locale is switched client-side on a single URL.
 -   **`sitemap.xml`** deliberately omits `lastmod` / `changefreq` / `priority`: the first
     goes stale the moment it is written, and the other two are ignored by Google and Bing.
 
@@ -81,7 +84,7 @@ Locale is switched client-side on a single URL, so crawlers only ever see the En
 markup. That is a deliberate trade-off — reach for this tool comes from the Chrome Web
 Store and Greasy Fork, not from localized organic search.
 
-Release version shown in the footer is read from `app-version`; bump via `npm run version:bump:ext` (which also syncs the website meta tags). See main [README.md](../README.md#versioning).
+Release version shown in the footer is read from `app-version`; bump via `npm run version:bump:ext` (which also syncs the website meta tags). Keep the JSON-LD `softwareVersion` in step with that same value. See main [README.md](../README.md#versioning).
 
 ## Local Development
 
