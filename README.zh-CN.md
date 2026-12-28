@@ -125,7 +125,7 @@ New Adjacent Tab 也出现在同一批搜索结果里，但它解决的是另一
 ## 路线图
 
 - [ ] Firefox 扩展（目前 Firefox 由油猴脚本覆盖）
-- [x] 俄语界面
+- [x] 俄语界面（1.10.0）
 - [ ] 油猴脚本的已访问链接颜色可选（[#19](https://github.com/shiroixw/OpenInNewTab/issues/19)）
 - [ ] 比整个域名更细的控制，例如临时暂停当前站点
 - [ ] 官网的更新日志页与文档页

@@ -26,8 +26,9 @@ and localization strings. No marketing-only mock UI is used.
 > art, not captures. See [`promo/README.md`](./promo/README.md) for the files,
 > the committed templates in `_mock/`, and the render command.
 >
-> **Composed screenshots** (1280×800, one set per store language slot) are
-> brand stages built around the same real extension UI. See
+> **Composed screenshots** (1280×800, one set per store language slot — `en`,
+> `zh-CN`, `ja`, `ko` and `ru`) are brand stages built around the same real
+> extension UI. See
 > [`screenshots/marketing/README.md`](./screenshots/marketing/README.md);
 > regenerate them with `npm run store:shots`.
 
