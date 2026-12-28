@@ -7,7 +7,7 @@
 // @description       Force links to open in a new tab on whitelisted sites only. One-click add or remove the current domain from the Tampermonkey menu, with subdomain matching, dynamic-content support, dark mode, and English / 简体中文 / 繁體中文 UI. Other sites stay untouched.
 // @description:zh-CN 基于白名单的链接拦截脚本：仅在你勾选的网站把链接强制改为新标签页打开，其它网站完全不受影响。油猴菜单一键加入/移出当前域名，支持子域名匹配、深色模式与中英文界面。
 // @description:zh-TW 基於白名單的連結攔截腳本：僅在你勾選的網站把連結強制改為新分頁開啟，其它網站完全不受影響。油猴選單一鍵加入/移出目前網域，支援子網域匹配、深色模式與中英文介面。
-// @author            Xiaowu
+// @author            Shiroixw
 // @match             *://*/*
 // @noframes
 // @homepageURL       https://github.com/shiroixw/OpenInNewTab
