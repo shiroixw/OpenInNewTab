@@ -118,6 +118,53 @@
         }
     }
 
+    async function getAllSitesEnabled() {
+        try {
+            const result = await chrome.storage.sync.get(["allSitesEnabled"])
+            return result.allSitesEnabled === true
+        } catch (error) {
+            console.error("Error getting allSitesEnabled:", error)
+            return false
+        }
+    }
+
+    async function setAllSitesEnabled(enabled) {
+        try {
+            await chrome.storage.sync.set({ allSitesEnabled: enabled === true })
+        } catch (error) {
+            console.error("Error saving allSitesEnabled:", error)
+            throw error
+        }
+    }
+
+    async function getUserDisabledSites() {
+        try {
+            const result = await chrome.storage.sync.get(["userDisabledSites"])
+            const stored = result.userDisabledSites
+            return Array.isArray(stored) ? stored : []
+        } catch (error) {
+            console.error("Error getting disabled sites:", error)
+            return []
+        }
+    }
+
+    async function saveUserDisabledSites(domains) {
+        try {
+            await chrome.storage.sync.set({ userDisabledSites: domains })
+        } catch (error) {
+            console.error("Error saving disabled sites:", error)
+            throw error
+        }
+    }
+
+    async function getActiveSiteState() {
+        const allSitesEnabled = await getAllSitesEnabled()
+        const domains = allSitesEnabled
+            ? await getUserDisabledSites()
+            : await getUserWhitelist()
+        return { allSitesEnabled, domains }
+    }
+
     /**
      * Update notes are opt-out: a missing key means "on", so existing installs
      * inherit the default without a migration.
@@ -183,6 +230,11 @@
             getText("languageLabel")
         document.getElementById("linkBehaviorHeading").textContent =
             getText("linkBehaviorHeading")
+        document.getElementById("allSitesLabel").textContent =
+            getText("allSitesLabel")
+        const allSitesToggle = document.getElementById("allSitesToggle")
+        allSitesToggle.setAttribute("aria-label", getText("allSitesLabel"))
+        allSitesToggle.closest(".toggle-switch").title = getText("allSitesLabel")
         document.getElementById("openInBackgroundLabel").textContent =
             getText("openInBackgroundLabel")
         document.getElementById("openInBackgroundDesc").textContent =
@@ -213,8 +265,7 @@
         )
         document.getElementById("releaseNotesLink").textContent =
             getText("releaseNotesLink")
-        document.getElementById("whitelistHeading").textContent =
-            getText("whitelistHeading")
+        await syncSiteListHeading()
         document.getElementById("importExportLabel").textContent =
             getText("importExportLabel")
         document.getElementById("exportBtnText").textContent =
@@ -254,7 +305,7 @@
             { count }
         )
         if (emptyState) {
-            emptyState.textContent = getText("noDomains")
+            emptyState.textContent = await getEmptyListText()
         }
 
         document.documentElement.lang = i18n.normalizeLocale(currentLanguage)
@@ -338,6 +389,18 @@
         }, 3000)
     }
 
+    async function syncSiteListHeading() {
+        const allSitesEnabled = await getAllSitesEnabled()
+        document.getElementById("siteListTitle").textContent = getText(
+            allSitesEnabled ? "disabledSitesTitle" : "enabledSitesTitle"
+        )
+    }
+
+    async function getEmptyListText() {
+        const allSitesEnabled = await getAllSitesEnabled()
+        return getText(allSitesEnabled ? "noDisabledSites" : "noEnabledSites")
+    }
+
     /**
      * Add a domain to the whitelist.
      *
@@ -373,8 +436,8 @@
 
             const { domains } = mergeWhitelist(userWhitelist, [normalized])
             await saveUserWhitelist(domains)
-            showNotification(`${normalized} ${getText("addedToWhitelist")}`)
-            await loadWhitelist()
+            showNotification(`${normalized} ${getText("siteEnabled")}`)
+            await loadSiteList()
         } catch (error) {
             console.error("Error adding domain:", error)
             showNotification(getText("errorAddingDomain"))
@@ -402,8 +465,8 @@
 
             userWhitelist.splice(index, 1)
             await saveUserWhitelist(userWhitelist)
-            showNotification(`${target} ${getText("removedFromWhitelist")}`)
-            await loadWhitelist()
+            showNotification(`${target} ${getText("siteDisabled")}`)
+            await loadSiteList()
         } catch (error) {
             console.error("Error removing domain:", error)
             showNotification(getText("errorRemovingDomain"))
@@ -453,40 +516,125 @@
     }
 
     /**
-     * Load and display whitelist
+     * Add a domain to the list currently on screen.
+     * Chosen-sites mode enables the site; all-sites mode disables it.
+     * @param {string} domain
      */
-    async function loadWhitelist() {
+    async function addDomainToActiveList(domain) {
+        const allSitesEnabled = await getAllSitesEnabled()
+        if (!allSitesEnabled) {
+            await addDomainToWhitelist(domain)
+            return
+        }
+
         try {
-            const userWhitelist = await getUserWhitelist()
-            const domainsList = document.getElementById("domainsList")
-            const domainsCount = document.getElementById("domainsCount")
+            const { normalizeDomain, findCoveringDomain, mergeWhitelist } =
+                await getPolicy()
+            const normalized = normalizeDomain(domain)
 
-            domainsCount.textContent = getText("domainsCount", {
-                count: userWhitelist.length,
-            })
+            if (!normalized) {
+                showNotification(getText("invalidDomain", { domain }))
+                return
+            }
 
-            renderDomainList(
-                domainsList,
-                userWhitelist,
-                getText("noDomains"),
-                getText("removeButton"),
-                removeDomainFromWhitelist
-            )
+            const disabledSites = await getUserDisabledSites()
+            const covering = findCoveringDomain(normalized, disabledSites)
+
+            if (covering) {
+                showNotification(
+                    getText("domainAlreadyCovered", {
+                        domain: normalized,
+                        parent: covering,
+                    })
+                )
+                return
+            }
+
+            const { domains } = mergeWhitelist(disabledSites, [normalized])
+            await saveUserDisabledSites(domains)
+            showNotification(`${normalized} ${getText("siteDisabled")}`)
+            await loadSiteList()
         } catch (error) {
-            console.error("Error loading whitelist:", error)
+            console.error("Error adding disabled site:", error)
+            showNotification(getText("errorAddingDomain"))
         }
     }
 
     /**
-     * Export whitelist to JSON file
+     * Remove one row from the list currently on screen.
+     * @param {string} domain
+     */
+    async function removeDomainFromActiveList(domain) {
+        const allSitesEnabled = await getAllSitesEnabled()
+        if (!allSitesEnabled) {
+            await removeDomainFromWhitelist(domain)
+            return
+        }
+
+        try {
+            const { normalizeDomain } = await getPolicy()
+            const target = normalizeDomain(domain) || domain
+            const disabledSites = await getUserDisabledSites()
+            const index = disabledSites.findIndex(
+                (entry) =>
+                    typeof entry === "string" &&
+                    (normalizeDomain(entry) || entry) === target
+            )
+
+            if (index === -1) {
+                return
+            }
+
+            disabledSites.splice(index, 1)
+            await saveUserDisabledSites(disabledSites)
+            showNotification(`${target} ${getText("siteEnabled")}`)
+            await loadSiteList()
+        } catch (error) {
+            console.error("Error removing disabled site:", error)
+            showNotification(getText("errorRemovingDomain"))
+        }
+    }
+
+    /**
+     * Load and display the list for the active mode.
+     */
+    async function loadSiteList() {
+        try {
+            await syncSiteListHeading()
+            const { domains } = await getActiveSiteState()
+            const domainsList = document.getElementById("domainsList")
+            const domainsCount = document.getElementById("domainsCount")
+
+            domainsCount.textContent = getText("domainsCount", {
+                count: domains.length,
+            })
+
+            renderDomainList(
+                domainsList,
+                domains,
+                await getEmptyListText(),
+                getText("removeButton"),
+                removeDomainFromActiveList
+            )
+        } catch (error) {
+            console.error("Error loading site list:", error)
+        }
+    }
+
+    /**
+     * Export the current lists and mode. Old importers still read `whitelist`.
      */
     async function exportWhitelist() {
         try {
             const userWhitelist = await getUserWhitelist()
+            const userDisabledSites = await getUserDisabledSites()
+            const allSitesEnabled = await getAllSitesEnabled()
             const data = {
                 version: chrome.runtime.getManifest().version,
                 exportDate: new Date().toISOString(),
                 whitelist: userWhitelist,
+                disabledSites: userDisabledSites,
+                allSitesEnabled,
             }
 
             const blob = new Blob([JSON.stringify(data, null, 2)], {
@@ -518,37 +666,73 @@
      */
     async function importWhitelist(file) {
         try {
-            const { extractDomainsFromPayload, mergeWhitelist } = await getPolicy()
+            const {
+                extractDomainsFromPayload,
+                extractDisabledSitesFromPayload,
+                extractAllSitesEnabledFromPayload,
+                mergeWhitelist,
+            } = await getPolicy()
             const text = await file.text()
             const data = JSON.parse(text)
             const incoming = extractDomainsFromPayload(data)
+            const incomingDisabled = extractDisabledSitesFromPayload(data)
+            const importedMode = extractAllSitesEnabledFromPayload(data)
 
-            if (incoming.length === 0) {
+            if (
+                incoming.length === 0 &&
+                incomingDisabled.length === 0 &&
+                importedMode === null
+            ) {
                 showNotification(getText("importError"))
                 return
             }
 
             const userWhitelist = await getUserWhitelist()
-            const { domains, added, duplicate, invalid } = mergeWhitelist(
-                userWhitelist,
-                incoming
+            const whitelistMerge = mergeWhitelist(userWhitelist, incoming)
+            const disabledMerge = mergeWhitelist(
+                await getUserDisabledSites(),
+                incomingDisabled
             )
+            const added = whitelistMerge.added + disabledMerge.added
+            const skipped =
+                whitelistMerge.duplicate +
+                whitelistMerge.invalid +
+                disabledMerge.duplicate +
+                disabledMerge.invalid
 
-            if (added === 0) {
+            if (whitelistMerge.added > 0) {
+                await saveUserWhitelist(whitelistMerge.domains)
+            }
+            if (disabledMerge.added > 0) {
+                await saveUserDisabledSites(disabledMerge.domains)
+            }
+            if (importedMode !== null) {
+                await setAllSitesEnabled(importedMode)
+                const allSitesToggle = document.getElementById("allSitesToggle")
+                if (allSitesToggle) {
+                    allSitesToggle.checked = importedMode
+                }
+            }
+
+            if (added === 0 && importedMode === null) {
                 showNotification(
-                    getText("importNothingAdded", { duplicate, invalid })
+                    getText("importNothingAdded", {
+                        duplicate:
+                            whitelistMerge.duplicate + disabledMerge.duplicate,
+                        invalid: whitelistMerge.invalid + disabledMerge.invalid,
+                    })
                 )
+                await loadSiteList()
                 return
             }
 
-            await saveUserWhitelist(domains)
             showNotification(
                 getText("importSummary", {
                     added,
-                    skipped: duplicate + invalid,
+                    skipped,
                 })
             )
-            await loadWhitelist()
+            await loadSiteList()
         } catch (error) {
             console.error("Error importing whitelist:", error)
             showNotification(getText("importError"))
@@ -569,6 +753,20 @@
                 await saveUserWhitelist(domains)
             } catch (error) {
                 console.error("Error repairing whitelist:", error)
+            }
+        }
+        return domains
+    }
+
+    async function sanitizeStoredDisabledSites() {
+        const { sanitizeWhitelist } = await getPolicy()
+        const stored = await getUserDisabledSites()
+        const { domains, changed } = sanitizeWhitelist(stored)
+        if (changed) {
+            try {
+                await saveUserDisabledSites(domains)
+            } catch (error) {
+                console.error("Error repairing disabled sites:", error)
             }
         }
         return domains
@@ -605,6 +803,17 @@
                 await updateLanguage(lang)
             })
 
+            const allSitesToggle = document.getElementById("allSitesToggle")
+            allSitesToggle.checked = await getAllSitesEnabled()
+            allSitesToggle.addEventListener("change", async () => {
+                try {
+                    await setAllSitesEnabled(allSitesToggle.checked)
+                    await loadSiteList()
+                } catch (error) {
+                    allSitesToggle.checked = await getAllSitesEnabled()
+                }
+            })
+
             const openInBackgroundToggle = document.getElementById(
                 "openInBackgroundToggle"
             )
@@ -631,7 +840,7 @@
             addBtn.addEventListener("click", () => {
                 const domain = input.value.trim()
                 if (domain) {
-                    addDomainToWhitelist(domain)
+                    addDomainToActiveList(domain)
                     input.value = ""
                 }
             })
@@ -660,8 +869,26 @@
                 }
             })
 
+            chrome.storage.onChanged.addListener((changes, area) => {
+                if (area !== "sync") {
+                    return
+                }
+                if (
+                    changes.userWhitelist ||
+                    changes.userDisabledSites ||
+                    changes.allSitesEnabled
+                ) {
+                    if (changes.allSitesEnabled) {
+                        allSitesToggle.checked =
+                            changes.allSitesEnabled.newValue === true
+                    }
+                    loadSiteList()
+                }
+            })
+
             await sanitizeStoredWhitelist()
-            await loadWhitelist()
+            await sanitizeStoredDisabledSites()
+            await loadSiteList()
         } catch (error) {
             console.error("Error initializing options:", error)
         }

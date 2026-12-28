@@ -136,16 +136,16 @@ async function waitForPopupReady(popup) {
         const state = await evaluate(
             popup,
             `(() => {
-                const btn = document.getElementById("quickAddBtn")
-                const text = document.getElementById("quickAddBtnText")
+                const toggle = document.getElementById("currentSiteToggle")
                 const hint = document.getElementById("restrictedHint")
                 const domain = document.getElementById("currentDomainValue")
                 const list = document.getElementById("domainsList")
-                if (!btn || !text || !hint || !domain || !list) return null
+                if (!toggle || !hint || !domain || !list) return null
                 return {
                     domain: domain.textContent,
-                    disabled: btn.disabled,
-                    label: text.textContent,
+                    disabled: toggle.disabled,
+                    checked: toggle.checked,
+                    label: toggle.getAttribute("aria-label"),
                     hintHidden: hint.hidden,
                     hint: hint.textContent,
                     listReady: list.children.length > 0,
@@ -166,7 +166,7 @@ async function waitForPopupReady(popup) {
         if (state.disabled && state.hintHidden === false && state.hint) {
             return state
         }
-        // Ordinary: enabled Add/Remove once the probe finished.
+        // Ordinary: enabled switch once the probe finished.
         if (
             !state.disabled &&
             state.label &&
@@ -493,7 +493,11 @@ async function main() {
 
                 await evaluate(
                     popup.page,
-                    `document.getElementById("quickAddBtn").click()`
+                    `(() => {
+                        const toggle = document.getElementById("currentSiteToggle")
+                        toggle.checked = !toggle.checked
+                        toggle.dispatchEvent(new Event("change"))
+                    })()`
                 )
                 await sleep(400)
                 const after = await readWhitelist(popup.page)

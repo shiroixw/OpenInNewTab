@@ -3,11 +3,15 @@ import { describe, it } from "node:test"
 import {
     CONTENT_SCRIPT_PING,
     classifyContentScriptProbe,
+    extractAllSitesEnabledFromPayload,
+    extractDisabledSitesFromPayload,
     extractDomainsFromPayload,
     findCoveringDomain,
+    isAllSitesEnabled,
     isHostAllowed,
     isPageRestrictedForQuickAdd,
     isRestrictedUrl,
+    isSiteEnabled,
     mergeWhitelist,
     normalizeDomain,
     removeHostFromWhitelist,
@@ -29,6 +33,70 @@ describe("isHostAllowed", () => {
         assert.equal(isHostAllowed("github.com", list), true)
         assert.equal(isHostAllowed("gist.github.com", list), true)
         assert.equal(isHostAllowed("notgithub.com", list), false)
+    })
+})
+
+describe("isAllSitesEnabled", () => {
+    it("treats a missing or non-true value as chosen-sites mode", () => {
+        assert.equal(isAllSitesEnabled(undefined), false)
+        assert.equal(isAllSitesEnabled(null), false)
+        assert.equal(isAllSitesEnabled(false), false)
+        assert.equal(isAllSitesEnabled("true"), false)
+        assert.equal(isAllSitesEnabled(1), false)
+    })
+
+    it("enables all-sites mode only for a stored true", () => {
+        assert.equal(isAllSitesEnabled(true), true)
+    })
+})
+
+describe("isSiteEnabled", () => {
+    const whitelist = ["github.com"]
+    const disabledSites = ["ads.example.com", "tracker.test"]
+
+    it("matches today's whitelist behavior when the mode is absent", () => {
+        assert.equal(
+            isSiteEnabled("github.com", { whitelist, disabledSites }),
+            true
+        )
+        assert.equal(
+            isSiteEnabled("gist.github.com", { whitelist, disabledSites }),
+            true
+        )
+        assert.equal(
+            isSiteEnabled("example.com", { whitelist, disabledSites }),
+            false
+        )
+        assert.equal(
+            isSiteEnabled("github.com", {
+                allSitesEnabled: false,
+                whitelist,
+                disabledSites,
+            }),
+            true
+        )
+    })
+
+    it("enables every host in all-sites mode unless a disabled entry covers it", () => {
+        const prefs = {
+            allSitesEnabled: true,
+            whitelist,
+            disabledSites,
+        }
+        assert.equal(isSiteEnabled("example.com", prefs), true)
+        assert.equal(isSiteEnabled("github.com", prefs), true)
+        assert.equal(isSiteEnabled("ads.example.com", prefs), false)
+        assert.equal(isSiteEnabled("cdn.ads.example.com", prefs), false)
+        assert.equal(isSiteEnabled("tracker.test", prefs), false)
+        assert.equal(isSiteEnabled("notads.example.com", prefs), true)
+    })
+
+    it("rejects an empty hostname in either mode", () => {
+        assert.equal(isSiteEnabled("", { whitelist }), false)
+        assert.equal(
+            isSiteEnabled("", { allSitesEnabled: true, disabledSites: [] }),
+            false
+        )
     })
 })
 
@@ -529,6 +597,60 @@ describe("extractDomainsFromPayload", () => {
         assert.deepEqual(extractDomainsFromPayload({ whitelist: "github.com" }), [])
         assert.deepEqual(extractDomainsFromPayload({ domains: { 0: "x.com" } }), [])
         assert.deepEqual(extractDomainsFromPayload({ userWhitelist: null }), [])
+    })
+})
+
+describe("extractDisabledSitesFromPayload", () => {
+    it("reads disabledSites or the storage-key form", () => {
+        assert.deepEqual(
+            extractDisabledSitesFromPayload({
+                disabledSites: ["ads.example.com"],
+            }),
+            ["ads.example.com"]
+        )
+        assert.deepEqual(
+            extractDisabledSitesFromPayload({
+                userDisabledSites: ["tracker.test"],
+            }),
+            ["tracker.test"]
+        )
+    })
+
+    it("returns [] for old whitelist-only files", () => {
+        assert.deepEqual(
+            extractDisabledSitesFromPayload({
+                whitelist: ["github.com"],
+            }),
+            []
+        )
+        assert.deepEqual(extractDisabledSitesFromPayload(["github.com"]), [])
+        assert.deepEqual(extractDisabledSitesFromPayload(null), [])
+    })
+})
+
+describe("extractAllSitesEnabledFromPayload", () => {
+    it("returns null when an old file has no mode", () => {
+        assert.equal(
+            extractAllSitesEnabledFromPayload({ whitelist: ["github.com"] }),
+            null
+        )
+        assert.equal(extractAllSitesEnabledFromPayload(["github.com"]), null)
+    })
+
+    it("reads a boolean flag or a mode string", () => {
+        assert.equal(
+            extractAllSitesEnabledFromPayload({ allSitesEnabled: true }),
+            true
+        )
+        assert.equal(
+            extractAllSitesEnabledFromPayload({ allSitesEnabled: false }),
+            false
+        )
+        assert.equal(extractAllSitesEnabledFromPayload({ mode: "all" }), true)
+        assert.equal(
+            extractAllSitesEnabledFromPayload({ mode: "whitelist" }),
+            false
+        )
     })
 })
 

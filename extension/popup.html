@@ -3,13 +3,13 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Open In New Tab - Whitelist Manager</title>
+        <title>Open In New Tab</title>
         <link rel="stylesheet" href="popup.css" />
     </head>
     <body>
         <div class="container">
             <header class="header">
-                <h1 id="modalTitle">Whitelist Management</h1>
+                <h1 id="modalTitle">Open In New Tab</h1>
                 <div class="header-buttons">
                     <button
                         id="settingsButton"
@@ -36,20 +36,25 @@
                                 >Loading...</span
                             >
                         </div>
-                        <button
-                            id="quickAddBtn"
-                            class="quick-add-btn"
-                            title="Add current domain to whitelist"
+                        <label
+                            class="toggle-switch"
+                            id="currentSiteToggleWrap"
+                            title="Open links on this site in a new tab"
                         >
-                            <span id="quickAddBtnText">Add</span>
-                        </button>
+                            <input
+                                type="checkbox"
+                                id="currentSiteToggle"
+                                aria-label="Open links on this site in a new tab"
+                            />
+                            <span class="toggle-slider" aria-hidden="true"></span>
+                        </label>
                     </div>
                     <p class="domain-hint" id="restrictedHint" hidden></p>
                 </div>
 
                 <div class="domains-section">
-                    <div class="section-title" id="whitelistTitle">
-                        Whitelist
+                    <div class="section-title" id="siteListTitle">
+                        Enabled sites
                     </div>
                     <div id="domainsList" class="domains-list">
                         <!-- Domains will be added here -->
@@ -160,6 +165,25 @@
                             <option value="ko">한국어</option>
                             <option value="ru">Русский</option>
                         </select>
+                    </div>
+
+                    <!-- All-sites mode -->
+                    <div class="setting-item setting-item-row">
+                        <div class="setting-copy">
+                            <span
+                                class="setting-label setting-label-inline"
+                                id="allSitesLabel"
+                                >Enable on all sites</span
+                            >
+                        </div>
+                        <label class="toggle-switch" title="Enable on all sites">
+                            <input
+                                type="checkbox"
+                                id="allSitesToggle"
+                                aria-label="Enable on all sites"
+                            />
+                            <span class="toggle-slider" aria-hidden="true"></span>
+                        </label>
                     </div>
 
                     <!-- Open in background -->

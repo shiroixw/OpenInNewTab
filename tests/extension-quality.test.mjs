@@ -125,6 +125,12 @@ describe("extension quality contracts", () => {
         assert.doesNotMatch(websiteI18n, /privacyPermScripting/)
     })
 
+    it("popup current-site and all-sites toggles have accessible names", () => {
+        assert.match(popupHtml, /id="currentSiteToggle"[^>]*aria-label=/s)
+        assert.match(popupHtml, /id="allSitesToggle"[^>]*aria-label=/s)
+        assert.match(optionsHtml, /id="allSitesToggle"[^>]*aria-label=/s)
+    })
+
     it("popup background toggle has a programmatic accessible name", () => {
         const hasAriaLabel = /id="openInBackgroundToggle"[^>]*aria-label=/.test(
             popupHtml
@@ -187,8 +193,13 @@ describe("extension quality contracts", () => {
         }
         assert.match(
             popupScript,
-            /isHostAllowed/,
-            "popup.js must use the shared host policy for the quick-add state"
+            /isSiteEnabled/,
+            "popup.js must use the shared host policy for the current-site switch"
+        )
+        assert.match(
+            contentScript,
+            /isSiteEnabled/,
+            "content.js must use the shared host policy for intercepting"
         )
     })
 

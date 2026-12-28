@@ -152,6 +152,71 @@
     }
 
     /**
+     * All-sites mode is opt-in. A missing key keeps whitelist behavior.
+     * @returns {Promise<boolean>}
+     */
+    async function getAllSitesEnabled() {
+        try {
+            const result = await chrome.storage.sync.get(["allSitesEnabled"])
+            return result.allSitesEnabled === true
+        } catch (error) {
+            console.error("Error getting allSitesEnabled:", error)
+            return false
+        }
+    }
+
+    /**
+     * @param {boolean} enabled
+     */
+    async function setAllSitesEnabled(enabled) {
+        try {
+            await chrome.storage.sync.set({ allSitesEnabled: enabled === true })
+        } catch (error) {
+            console.error("Error saving allSitesEnabled:", error)
+            throw error
+        }
+    }
+
+    /**
+     * @returns {Promise<string[]>}
+     */
+    async function getUserDisabledSites() {
+        try {
+            const result = await chrome.storage.sync.get(["userDisabledSites"])
+            const stored = result.userDisabledSites
+            return Array.isArray(stored) ? stored : []
+        } catch (error) {
+            console.error("Error getting disabled sites:", error)
+            return []
+        }
+    }
+
+    /**
+     * @param {string[]} domains
+     */
+    async function saveUserDisabledSites(domains) {
+        try {
+            await chrome.storage.sync.set({ userDisabledSites: domains })
+        } catch (error) {
+            console.error("Error saving disabled sites:", error)
+            throw error
+        }
+    }
+
+    /**
+     * The list the popup currently shows: whitelist in chosen-sites mode,
+     * disabled sites in all-sites mode.
+     * @returns {Promise<{ allSitesEnabled: boolean, domains: string[] }>}
+     */
+    async function getActiveSiteState() {
+        const allSitesEnabled = await getAllSitesEnabled()
+        const domains = allSitesEnabled
+            ? await getUserDisabledSites()
+            : await getUserWhitelist()
+        return { allSitesEnabled, domains }
+    }
+
+    /**
      * Get text by language
      * @param {string} key Text key
      * @returns {string} Localized text
@@ -270,8 +335,7 @@
             getText("modalTitle")
         document.getElementById("currentDomainLabel").textContent =
             getText("currentDomainLabel")
-        document.getElementById("whitelistTitle").textContent =
-            getText("whitelistTitle")
+        await syncSiteListHeading()
 
         // Update settings modal elements
         document.getElementById("settingsTitle").textContent =
@@ -294,12 +358,18 @@
             getText("themeAutoText")
         document.getElementById("languageLabel").textContent =
             getText("languageLabel")
+        document.getElementById("allSitesLabel").textContent =
+            getText("allSitesLabel")
+        const allSitesToggle = document.getElementById("allSitesToggle")
+        allSitesToggle.setAttribute("aria-label", getText("allSitesLabel"))
+        allSitesToggle.closest(".toggle-switch").title = getText("allSitesLabel")
         document.getElementById("openInBackgroundLabel").textContent =
             getText("openInBackgroundLabel")
         document.getElementById("openInBackgroundDesc").textContent =
             getText("openInBackgroundDesc")
-        document.querySelector(".toggle-switch").title =
-            getText("openInBackgroundTitle")
+        document
+            .getElementById("openInBackgroundToggle")
+            .closest(".toggle-switch").title = getText("openInBackgroundTitle")
         document.getElementById("openInBackgroundToggle").setAttribute(
             "aria-label",
             getText("openInBackgroundTitle")
@@ -314,8 +384,7 @@
             currentLanguage
         )
 
-        // Update quick add button label synchronously from its current state
-        syncQuickAddLabel()
+        syncCurrentSiteToggleLabel()
 
         // Update existing remove buttons
         document.querySelectorAll(".remove-btn").forEach((btn) => {
@@ -327,7 +396,7 @@
         // updated above), so a language switch causes only one layout pass.
         const emptyState = document.querySelector("#domainsList .empty-state")
         if (emptyState) {
-            emptyState.textContent = getText("noDomains")
+            emptyState.textContent = await getEmptyListText()
         }
 
         document.documentElement.lang = i18n.normalizeLocale(currentLanguage)
@@ -434,88 +503,54 @@
     }
 
     /**
-     * Render the protected-page state: a disabled button plus the reason below
-     * it. A disabled button shows no tooltip and takes no focus, so the
+     * Heading and empty copy follow the active mode.
+     */
+    async function syncSiteListHeading() {
+        const allSitesEnabled = await getAllSitesEnabled()
+        document.getElementById("siteListTitle").textContent = getText(
+            allSitesEnabled ? "disabledSitesTitle" : "enabledSitesTitle"
+        )
+    }
+
+    /**
+     * @returns {Promise<string>}
+     */
+    async function getEmptyListText() {
+        const allSitesEnabled = await getAllSitesEnabled()
+        return getText(allSitesEnabled ? "noDisabledSites" : "noEnabledSites")
+    }
+
+    /**
+     * Render the protected-page state: a disabled switch plus the reason below
+     * it. A disabled control shows no tooltip and takes no focus, so the
      * explanation cannot live in `title` alone.
      */
     function renderRestrictedState() {
-        const quickAddBtn = document.getElementById("quickAddBtn")
+        const toggle = document.getElementById("currentSiteToggle")
+        const wrap = document.getElementById("currentSiteToggleWrap")
         const hint = document.getElementById("restrictedHint")
-        quickAddBtn.classList.remove("added")
-        quickAddBtn.classList.remove("remove-state")
-        quickAddBtn.disabled = true
-        quickAddBtn.title = getText("restrictedPageHint")
-        document.getElementById("quickAddBtnText").textContent =
-            getText("quickAddUnavailable")
+        toggle.checked = false
+        toggle.disabled = true
+        wrap.title = getText("restrictedPageHint")
+        toggle.setAttribute("aria-label", getText("restrictedPageHint"))
         hint.textContent = getText("restrictedPageHint")
         hint.hidden = false
     }
 
     /**
-     * Update quick add button state.
-     *
-     * Uses `isHostAllowed` rather than an exact array lookup: the content script
-     * treats a parent entry (`github.com`) as covering every subdomain, so a
-     * strict `includes` here would offer "Add" on a page that is already
-     * intercepted.
+     * Keep the current-site switch label in the active language.
      */
-    async function updateQuickAddButton() {
+    function syncCurrentSiteToggleLabel() {
         if (currentPageRestricted) {
             renderRestrictedState()
             return
         }
 
-        const quickAddBtn = document.getElementById("quickAddBtn")
-        const quickAddBtnText = document.getElementById("quickAddBtnText")
-        const hint = document.getElementById("restrictedHint")
-        const userWhitelist = await getUserWhitelist()
-        const { isHostAllowed } = await getPolicy()
-
-        hint.hidden = true
-        hint.textContent = ""
-
-        if (currentDomain && isHostAllowed(currentDomain, userWhitelist)) {
-            quickAddBtn.classList.add("remove-state")
-            quickAddBtn.classList.remove("added")
-            quickAddBtn.disabled = false
-            quickAddBtnText.textContent = getText("quickAddBtnRemove")
-            quickAddBtn.title = getText("quickAddBtnRemoveTitle")
-        } else {
-            quickAddBtn.classList.remove("added")
-            quickAddBtn.classList.remove("remove-state")
-            quickAddBtn.disabled = false
-            quickAddBtnText.textContent = getText("quickAddBtnText")
-            quickAddBtn.title = getText("quickAddBtnAddTitle")
-        }
-
-        // Quick-add stays usable; only explain that this tab needs a refresh
-        // before the entry takes effect here.
-        if (currentPageProbeMissing) {
-            hint.textContent = getText("pendingReloadHint")
-            hint.hidden = false
-        }
-    }
-
-    /**
-     * Refresh the quick-add label synchronously from its current state.
-     * Used on language switches so no storage round-trip (and thus no second
-     * layout/resize pass) is needed.
-     */
-    function syncQuickAddLabel() {
-        if (currentPageRestricted) {
-            renderRestrictedState()
-            return
-        }
-
-        const quickAddBtn = document.getElementById("quickAddBtn")
-        const quickAddBtnText = document.getElementById("quickAddBtnText")
-        const removing = quickAddBtn.classList.contains("remove-state")
-        quickAddBtnText.textContent = removing
-            ? getText("quickAddBtnRemove")
-            : getText("quickAddBtnText")
-        quickAddBtn.title = removing
-            ? getText("quickAddBtnRemoveTitle")
-            : getText("quickAddBtnAddTitle")
+        const toggle = document.getElementById("currentSiteToggle")
+        const wrap = document.getElementById("currentSiteToggleWrap")
+        const label = getText("currentSiteToggleLabel")
+        wrap.title = label
+        toggle.setAttribute("aria-label", label)
 
         if (currentPageProbeMissing) {
             const hint = document.getElementById("restrictedHint")
@@ -525,30 +560,83 @@
     }
 
     /**
-     * Handle quick add button click
+     * Update the current-site switch.
+     *
+     * On means this site opens links in a new tab. Parent-domain coverage is
+     * the same matcher the content script uses, so a subdomain of an enabled
+     * (or disabled) parent shows the same state as that parent.
      */
-    async function handleQuickAdd() {
-        // The button is disabled in this state; the guard keeps a programmatic
-        // click from writing an entry that could never apply.
+    async function updateCurrentSiteToggle() {
         if (currentPageRestricted) {
+            renderRestrictedState()
+            return
+        }
+
+        const toggle = document.getElementById("currentSiteToggle")
+        const hint = document.getElementById("restrictedHint")
+        const { isSiteEnabled } = await getPolicy()
+        const { allSitesEnabled, domains } = await getActiveSiteState()
+        const whitelist = allSitesEnabled
+            ? await getUserWhitelist()
+            : domains
+        const disabledSites = allSitesEnabled
+            ? domains
+            : await getUserDisabledSites()
+
+        hint.hidden = true
+        hint.textContent = ""
+        toggle.disabled = false
+        toggle.checked = Boolean(
+            currentDomain &&
+                isSiteEnabled(currentDomain, {
+                    allSitesEnabled,
+                    whitelist,
+                    disabledSites,
+                })
+        )
+        syncCurrentSiteToggleLabel()
+
+        // The switch stays usable; only explain that this tab needs a refresh
+        // before the change takes effect here.
+        if (currentPageProbeMissing) {
+            hint.textContent = getText("pendingReloadHint")
+            hint.hidden = false
+        }
+    }
+
+    /**
+     * Handle the current-site switch.
+     */
+    async function handleCurrentSiteToggle() {
+        const toggle = document.getElementById("currentSiteToggle")
+        if (currentPageRestricted) {
+            toggle.checked = false
             showNotification(getText("restrictedPageHint"))
             return
         }
 
         if (!currentDomain) {
+            toggle.checked = false
             showNotification(getText("cannotDetectCurrentDomain"))
             return
         }
 
-        const { isHostAllowed } = await getPolicy()
-        const userWhitelist = await getUserWhitelist()
+        const enable = toggle.checked
+        const allSitesEnabled = await getAllSitesEnabled()
 
-        if (isHostAllowed(currentDomain, userWhitelist)) {
+        if (allSitesEnabled) {
+            if (enable) {
+                await enableCurrentSiteInAllMode()
+            } else {
+                await disableCurrentSiteInAllMode()
+            }
+        } else if (enable) {
+            await addDomainToWhitelist(currentDomain)
+        } else {
             await removeCurrentDomain()
-            return
         }
 
-        await addDomainToWhitelist(currentDomain)
+        await updateCurrentSiteToggle()
     }
 
     /**
@@ -565,6 +653,24 @@
                 await saveUserWhitelist(domains)
             } catch (error) {
                 console.error("Error repairing whitelist:", error)
+            }
+        }
+        return domains
+    }
+
+    /**
+     * Repair the disabled-sites list the same way as the whitelist.
+     * @returns {Promise<string[]>}
+     */
+    async function sanitizeStoredDisabledSites() {
+        const { sanitizeWhitelist } = await getPolicy()
+        const stored = await getUserDisabledSites()
+        const { domains, changed } = sanitizeWhitelist(stored)
+        if (changed) {
+            try {
+                await saveUserDisabledSites(domains)
+            } catch (error) {
+                console.error("Error repairing disabled sites:", error)
             }
         }
         return domains
@@ -686,9 +792,9 @@
 
             const { domains } = mergeWhitelist(userWhitelist, [normalized])
             await saveUserWhitelist(domains)
-            showNotification(`${normalized} ${getText("addedToWhitelist")}`)
-            await loadWhitelist()
-            await updateQuickAddButton()
+            showNotification(`${normalized} ${getText("siteEnabled")}`)
+            await loadSiteList()
+            await updateCurrentSiteToggle()
         } catch (error) {
             console.error("Error adding domain:", error)
             showNotification(getText("errorAddingDomain"))
@@ -716,9 +822,9 @@
 
             userWhitelist.splice(index, 1)
             await saveUserWhitelist(userWhitelist)
-            showNotification(`${target} ${getText("removedFromWhitelist")}`)
-            await loadWhitelist()
-            await updateQuickAddButton()
+            showNotification(`${target} ${getText("siteDisabled")}`)
+            await loadSiteList()
+            await updateCurrentSiteToggle()
         } catch (error) {
             console.error("Error removing domain:", error)
             showNotification(getText("errorRemovingDomain"))
@@ -740,16 +846,16 @@
             )
 
             if (removed.length === 0) {
-                showNotification(getText("alreadyNotInWhitelist"))
+                await updateCurrentSiteToggle()
                 return
             }
 
             await saveUserWhitelist(domains)
             showNotification(
-                `${removed.join(", ")} ${getText("removedFromWhitelist")}`
+                `${removed.join(", ")} ${getText("siteDisabled")}`
             )
-            await loadWhitelist()
-            await updateQuickAddButton()
+            await loadSiteList()
+            await updateCurrentSiteToggle()
         } catch (error) {
             console.error("Error removing current domain:", error)
             showNotification(getText("errorRemovingDomain"))
@@ -799,22 +905,124 @@
     }
 
     /**
-     * Load and display whitelist
+     * Turn the current site off in all-sites mode by adding it to the
+     * disabled-sites list.
      */
-    async function loadWhitelist() {
+    async function disableCurrentSiteInAllMode() {
         try {
-            const userWhitelist = await getUserWhitelist()
+            const { normalizeDomain, findCoveringDomain, mergeWhitelist } =
+                await getPolicy()
+            const normalized = normalizeDomain(currentDomain)
+            if (!normalized) {
+                showNotification(getText("invalidDomain", { domain: currentDomain }))
+                await updateCurrentSiteToggle()
+                return
+            }
+
+            const disabledSites = await getUserDisabledSites()
+            if (findCoveringDomain(normalized, disabledSites)) {
+                await loadSiteList()
+                await updateCurrentSiteToggle()
+                return
+            }
+
+            const { domains } = mergeWhitelist(disabledSites, [normalized])
+            await saveUserDisabledSites(domains)
+            showNotification(`${normalized} ${getText("siteDisabled")}`)
+            await loadSiteList()
+            await updateCurrentSiteToggle()
+        } catch (error) {
+            console.error("Error disabling current site:", error)
+            showNotification(getText("errorRemovingDomain"))
+            await updateCurrentSiteToggle()
+        }
+    }
+
+    /**
+     * Turn the current site back on in all-sites mode, including a parent
+     * disabled entry that covers it.
+     */
+    async function enableCurrentSiteInAllMode() {
+        try {
+            const { removeHostFromWhitelist } = await getPolicy()
+            const disabledSites = await getUserDisabledSites()
+            const { domains, removed } = removeHostFromWhitelist(
+                disabledSites,
+                currentDomain
+            )
+
+            if (removed.length === 0) {
+                await updateCurrentSiteToggle()
+                return
+            }
+
+            await saveUserDisabledSites(domains)
+            showNotification(`${removed.join(", ")} ${getText("siteEnabled")}`)
+            await loadSiteList()
+            await updateCurrentSiteToggle()
+        } catch (error) {
+            console.error("Error enabling current site:", error)
+            showNotification(getText("errorAddingDomain"))
+            await updateCurrentSiteToggle()
+        }
+    }
+
+    /**
+     * Remove one row from the list currently on screen.
+     * Chosen-sites mode: drop the whitelist entry (the site turns off).
+     * All-sites mode: drop the disabled entry (the site turns back on).
+     * @param {string} domain
+     */
+    async function removeDomainFromActiveList(domain) {
+        const allSitesEnabled = await getAllSitesEnabled()
+        if (!allSitesEnabled) {
+            await removeDomainFromWhitelist(domain)
+            return
+        }
+
+        try {
+            const { normalizeDomain } = await getPolicy()
+            const target = normalizeDomain(domain) || domain
+            const disabledSites = await getUserDisabledSites()
+            const index = disabledSites.findIndex(
+                (entry) =>
+                    typeof entry === "string" &&
+                    (normalizeDomain(entry) || entry) === target
+            )
+
+            if (index === -1) {
+                return
+            }
+
+            disabledSites.splice(index, 1)
+            await saveUserDisabledSites(disabledSites)
+            showNotification(`${target} ${getText("siteEnabled")}`)
+            await loadSiteList()
+            await updateCurrentSiteToggle()
+        } catch (error) {
+            console.error("Error removing disabled site:", error)
+            showNotification(getText("errorRemovingDomain"))
+        }
+    }
+
+    /**
+     * Load and display the list for the active mode.
+     */
+    async function loadSiteList() {
+        try {
+            await syncSiteListHeading()
+            const { domains } = await getActiveSiteState()
             const domainsList = document.getElementById("domainsList")
 
             renderDomainList(
                 domainsList,
-                userWhitelist,
-                getText("noDomains"),
+                domains,
+                await getEmptyListText(),
                 getText("removeButton"),
-                removeDomainFromWhitelist
+                removeDomainFromActiveList
             )
         } catch (error) {
-            console.error("Error loading whitelist:", error)
+            console.error("Error loading site list:", error)
         }
     }
 
@@ -842,6 +1050,11 @@
         toggle.checked = await getOpenInBackgroundPreference()
     }
 
+    async function syncAllSitesToggle() {
+        const toggle = document.getElementById("allSitesToggle")
+        toggle.checked = await getAllSitesEnabled()
+    }
+
     function initializeSettingsModal() {
         const settingsBtn = document.getElementById("settingsButton")
         const modalCloseBtn = document.getElementById("modalCloseBtn")
@@ -851,9 +1064,11 @@
         const openInBackgroundToggle = document.getElementById(
             "openInBackgroundToggle"
         )
+        const allSitesToggle = document.getElementById("allSitesToggle")
 
         // Open modal
         settingsBtn.addEventListener("click", async () => {
+            await syncAllSitesToggle()
             await syncOpenInBackgroundToggle()
             openSettingsModal()
         })
@@ -886,6 +1101,16 @@
 
         openInBackgroundToggle.addEventListener("change", async () => {
             await setOpenInBackgroundPreference(openInBackgroundToggle.checked)
+        })
+
+        allSitesToggle.addEventListener("change", async () => {
+            try {
+                await setAllSitesEnabled(allSitesToggle.checked)
+                await loadSiteList()
+                await updateCurrentSiteToggle()
+            } catch (error) {
+                allSitesToggle.checked = await getAllSitesEnabled()
+            }
         })
 
         // Open the full options page
@@ -934,19 +1159,32 @@
             await initUpdateNote()
 
             // Set up event listeners
-            const quickAddBtn = document.getElementById("quickAddBtn")
+            const currentSiteToggle = document.getElementById("currentSiteToggle")
 
-            quickAddBtn.addEventListener("click", handleQuickAdd)
+            currentSiteToggle.addEventListener("change", handleCurrentSiteToggle)
+
+            chrome.storage.onChanged.addListener((changes, area) => {
+                if (area !== "sync") {
+                    return
+                }
+                if (
+                    changes.userWhitelist ||
+                    changes.userDisabledSites ||
+                    changes.allSitesEnabled
+                ) {
+                    loadSiteList()
+                    updateCurrentSiteToggle()
+                    syncAllSitesToggle()
+                }
+            })
 
             // Repair legacy entries before rendering, so the list and the
-            // quick-add state reflect what the content script will match.
+            // current-site switch reflect what the content script will match.
             await sanitizeStoredWhitelist()
+            await sanitizeStoredDisabledSites()
 
-            // Load initial whitelist
-            await loadWhitelist()
-
-            // Update quick add button state
-            await updateQuickAddButton()
+            await loadSiteList()
+            await updateCurrentSiteToggle()
         } catch (error) {
             console.error("Error initializing popup:", error)
         }

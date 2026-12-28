@@ -81,6 +81,37 @@ export function isHostAllowed(hostname, whitelist) {
 }
 
 /**
+ * All-sites mode is opt-in. A missing key, or any value other than `true`,
+ * keeps the historical whitelist behavior so upgraded installs do not change.
+ * @param {unknown} value
+ * @returns {boolean}
+ */
+export function isAllSitesEnabled(value) {
+    return value === true
+}
+
+/**
+ * Whether links on `hostname` should open in a new tab.
+ *
+ * Chosen-sites mode (the default, including a missing mode key) is the
+ * existing whitelist, with parent-domain coverage. All-sites mode enables
+ * every host except those covered by the disabled-sites list, using the same
+ * parent-domain matching.
+ * @param {string} hostname
+ * @param {{ allSitesEnabled?: unknown, whitelist?: unknown, disabledSites?: unknown }} [prefs]
+ * @returns {boolean}
+ */
+export function isSiteEnabled(hostname, prefs = {}) {
+    if (!hostname) {
+        return false
+    }
+    if (isAllSitesEnabled(prefs.allSitesEnabled)) {
+        return !isHostAllowed(hostname, prefs.disabledSites)
+    }
+    return isHostAllowed(hostname, prefs.whitelist)
+}
+
+/**
  * Schemes of documents the browser never lets an extension script: internal
  * pages, other extensions' pages, and the viewer wrappers it serves for them.
  * Kept as a synchronous fast path.
@@ -366,6 +397,62 @@ export function extractDomainsFromPayload(parsed) {
         }
     }
     return []
+}
+
+/**
+ * Extract the disabled-sites array from an imported payload.
+ * Old whitelist-only files have no such key and yield `[]`.
+ * @param {unknown} parsed
+ * @returns {unknown[]}
+ */
+export function extractDisabledSitesFromPayload(parsed) {
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        if (
+            Array.isArray(
+                /** @type {{ disabledSites?: unknown }} */ (parsed).disabledSites
+            )
+        ) {
+            return /** @type {{ disabledSites: unknown[] }} */ (parsed)
+                .disabledSites
+        }
+        if (
+            Array.isArray(
+                /** @type {{ userDisabledSites?: unknown }} */ (parsed)
+                    .userDisabledSites
+            )
+        ) {
+            return /** @type {{ userDisabledSites: unknown[] }} */ (parsed)
+                .userDisabledSites
+        }
+    }
+    return []
+}
+
+/**
+ * Read the all-sites flag from an imported payload.
+ * `null` means the file did not specify a mode, so the current setting stays.
+ * @param {unknown} parsed
+ * @returns {boolean|null}
+ */
+export function extractAllSitesEnabledFromPayload(parsed) {
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return null
+    }
+    const payload =
+        /** @type {{ allSitesEnabled?: unknown, mode?: unknown }} */ (parsed)
+    if (payload.allSitesEnabled === true) {
+        return true
+    }
+    if (payload.allSitesEnabled === false) {
+        return false
+    }
+    if (payload.mode === "all") {
+        return true
+    }
+    if (payload.mode === "whitelist") {
+        return false
+    }
+    return null
 }
 
 /**

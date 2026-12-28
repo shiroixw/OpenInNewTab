@@ -98,6 +98,29 @@
                     <div class="settings-card">
                         <div class="setting-row">
                             <div class="setting-info">
+                                <label
+                                    class="setting-title"
+                                    id="allSitesLabel"
+                                    >Enable on all sites</label
+                                >
+                            </div>
+                            <label class="toggle-switch" title="Enable on all sites">
+                                <input
+                                    type="checkbox"
+                                    id="allSitesToggle"
+                                    aria-label="Enable on all sites"
+                                />
+                                <span
+                                    class="toggle-slider"
+                                    aria-hidden="true"
+                                ></span>
+                            </label>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
                                 <div class="setting-copy">
                                     <label
                                         class="setting-title"
@@ -185,8 +208,8 @@
 
                 <!-- Whitelist Management Section -->
                 <section class="settings-section">
-                    <h2 class="section-heading" id="whitelistHeading">
-                        Whitelist Management
+                    <h2 class="section-heading" id="siteListTitle">
+                        Enabled sites
                     </h2>
                     <div class="settings-card">
                         <!-- Import/Export -->

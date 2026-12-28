@@ -9,7 +9,7 @@
 [![许可证](https://img.shields.io/github/license/shiroixw/OpenInNewTab?color=0d9488&style=flat-square)](https://github.com/shiroixw/OpenInNewTab/blob/main/LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/shiroixw/OpenInNewTab?color=0d9488&style=flat-square)](https://github.com/shiroixw/OpenInNewTab)
 
-只在你加入白名单的网站上，让链接在新标签页中打开，其他网站不受影响。
+只在你启用的网站上，让链接在新标签页中打开，其他网站不受影响。
 
 点开一个链接，正在读的页面就被替换掉了；Ctrl+点击只在你想起来的时候才有用。把真正会打断阅读的那几个站点——论坛、信息流、搜索结果页——加进白名单，它们的链接就在新标签页打开，其余网站保持原样。
 
@@ -22,17 +22,18 @@
 
 **[官方网站](https://open-in-new-tab.vercel.app/)** | **[Chrome Web Store](https://chromewebstore.google.com/detail/open-in-new-tab/dncofijfkmdpjpidepjjicpmojdecgoo)** | **[Microsoft Edge 加载项](https://microsoftedge.microsoft.com/addons/detail/gjknapeebejebkihdfdckdpngejfpoao)** | **[Greasy Fork 脚本](https://greasyfork.org/zh-CN/scripts/551033-open-in-new-tab)** | **[在 GitHub 上 Star](https://github.com/shiroixw/OpenInNewTab)**
 
-## 白名单模式的工作原理
+## 网站匹配的工作原理
 
-基于白名单的方式意味着：
+默认仍是白名单：
 
-1. **默认情况下，不会影响任何网站** - 扩展/脚本在您添加域名之前不会执行任何操作
-2. **您可以控制要修改的网站** - 添加特定的域名（例如：github.com、reddit.com）到您的白名单
-3. **仅在白名单网站上的链接会在新标签页中打开** - 只有您添加的网站才会修改其链接行为
-4. **易于管理** - 随时通过弹窗界面或菜单命令添加或删除域名
-5. **部分页面不在管辖范围** - Chrome 禁止扩展在应用商店与浏览器内置页面上运行，这些页面扩展保持静默，弹窗会说明原因
+1. **默认情况下，不会影响任何网站** - 扩展/脚本在您启用网站之前不会执行任何操作
+2. **您可以控制要修改的网站** - 打开特定域名（例如：github.com、reddit.com）的开关
+3. **仅在已启用网站上的链接会在新标签页中打开** - 只有您打开的网站才会修改其链接行为
+4. **可选的全站模式** - 在扩展设置中打开「在所有网站生效」，再关掉不需要生效的网站
+5. **易于管理** - 在弹窗中切换当前网站，或在选项页编辑列表
+6. **部分页面不在管辖范围** - Chrome 禁止扩展在应用商店与浏览器内置页面上运行，这些页面扩展保持静默，弹窗会说明原因
 
-**示例**：如果您将 `github.com` 添加到白名单，GitHub 上的所有链接都会在新标签页中打开。其他网站（如 Google、Twitter 等）将保持不变，除非您也将它们添加到白名单中。
+**示例**：如果您打开 `github.com`，GitHub 上的所有链接都会在新标签页中打开。其他网站（如 Google、Twitter 等）将保持不变，除非您也启用它们。升级后，已有的白名单会继续生效。
 
 一个 Monorepo，提供两种白名单实现，强制链接在新标签页打开。**Chrome 扩展是主产品**；油猴脚本按自己的节奏发布。
 

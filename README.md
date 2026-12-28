@@ -9,7 +9,7 @@
 [![License](https://img.shields.io/github/license/shiroixw/OpenInNewTab?color=0d9488&style=flat-square)](https://github.com/shiroixw/OpenInNewTab/blob/main/LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/shiroixw/OpenInNewTab?color=0d9488&style=flat-square)](https://github.com/shiroixw/OpenInNewTab)
 
-Links open in a new tab on the sites you whitelist, and nowhere else.
+Links open in a new tab on the sites you enable, and nowhere else.
 
 Every link you click replaces the page you were reading, and Ctrl+click only
 helps when you remember it. Add the handful of sites where that hurts — a forum,
@@ -25,17 +25,18 @@ of the web keeps behaving normally.
 
 **[Official Website](https://open-in-new-tab.vercel.app/)** | **[Chrome Web Store](https://chromewebstore.google.com/detail/open-in-new-tab/dncofijfkmdpjpidepjjicpmojdecgoo)** | **[Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/gjknapeebejebkihdfdckdpngejfpoao)** | **[Greasy Fork Script](https://greasyfork.org/en/scripts/551033-open-in-new-tab)** | **[Star on GitHub](https://github.com/shiroixw/OpenInNewTab)**
 
-## How Whitelist Mode Works
+## How site matching works
 
-The whitelist-based approach means:
+The default is still the whitelist:
 
-1. **By default, NO websites are affected** - The extension/script does nothing until you add domains
-2. **You control which sites to modify** - Add specific domains (e.g., github.com, reddit.com) to your whitelist
-3. **Links open in new tabs only on whitelisted sites** - Only the websites you add will have their links modified
-4. **Easy to manage** - Add or remove domains anytime through the popup interface or menu commands
-5. **Some pages stay out of reach** - Chrome blocks extensions on the Web Store and browser-internal pages; the extension stays silent there and the popup explains why
+1. **By default, NO websites are affected** - The extension/script does nothing until you enable a site
+2. **You control which sites to modify** - Turn on specific domains (e.g., github.com, reddit.com)
+3. **Links open in new tabs only on enabled sites** - Only the websites you turn on will have their links modified
+4. **Optional all-sites mode** - In the extension settings, turn on **Enable on all sites**, then switch off the sites that should stay unchanged
+5. **Easy to manage** - Flip the current-site switch in the popup, or edit the list on the options page
+6. **Some pages stay out of reach** - Chrome blocks extensions on the Web Store and browser-internal pages; the extension stays silent there and the popup explains why
 
-**Example**: If you add `github.com` to your whitelist, all links on GitHub will open in new tabs. Other websites like Google, Twitter, etc., will remain unchanged unless you also add them to the whitelist.
+**Example**: If you turn on `github.com`, all links on GitHub will open in new tabs. Other websites like Google, Twitter, etc., will remain unchanged unless you also enable them. Existing whitelist entries keep working after an upgrade.
 
 A monorepo with two whitelist-based implementations that force links to open
 in a new tab. **The Chrome extension is the primary product**; the Tampermonkey
@@ -93,7 +94,8 @@ Choose your preferred version:
 
 ## Features
 
--   **Whitelist mode**: only the domains you add are affected, for better control and performance
+-   **Whitelist mode by default**: only the domains you enable are affected, for better control and performance
+-   **All-sites mode**: optional setting that enables every site except the ones you turn off
 -   **Dynamic content**: handles links that already exist and links added later
 -   **Safe by default**: rewritten links get `rel="noopener noreferrer"`
 -   **Lightweight**: DOM monitoring is batched, so the page stays responsive
