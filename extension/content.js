@@ -48,9 +48,29 @@
     const { isHostAllowed, resolveHref, shouldSkipClick } = await import(
         chrome.runtime.getURL("link-policy.js")
     )
+    const {
+        STORAGE_KEY_MARK_VISITED,
+        STORAGE_KEY_OPENED_LINKS,
+        STORAGE_KEY_VISITED_BOLD,
+        STORAGE_KEY_VISITED_COLOR,
+        STORAGE_KEY_VISITED_ITALIC,
+        STORAGE_KEY_VISITED_UNDERLINE,
+        isMarkVisitedEnabled,
+        normalizeVisitedColor,
+        readVisitedStyle,
+        rememberOpenedUrl,
+        sanitizeOpenedLinks,
+    } = await import(chrome.runtime.getURL("visited-links.js"))
 
     const MSG_OPEN_TAB = "OPEN_TAB"
     const PATCHED_ATTR = "data-oint-patched"
+    const OPENED_ATTR = "data-oint-opened"
+    const OPENED_STYLE_PROPS = [
+        "color",
+        "font-weight",
+        "font-style",
+        "text-decoration-line",
+    ]
 
     const state = {
         whitelist: [],
@@ -59,7 +79,14 @@
         observer: null,
         pending: [],
         scheduled: false,
+        markVisited: false,
+        visitedColor: normalizeVisitedColor(undefined),
+        visitedStyle: readVisitedStyle({}),
+        openedLinks: new Set(),
     }
+
+    /** @type {WeakMap<Element, Record<string, string>>} */
+    const originalInlineStyles = new WeakMap()
 
     /**
      * Whether this content script still has a live extension runtime. Reading
@@ -158,6 +185,8 @@
         event.stopPropagation()
         event.stopImmediatePropagation()
 
+        rememberOpenedLink(url)
+
         chrome.runtime
             .sendMessage({
                 type: MSG_OPEN_TAB,
@@ -189,7 +218,34 @@
     }
 
     function processLink(link) {
-        patchLinkTarget(link)
+        if (!state.openInBackground) {
+            patchLinkTarget(link)
+        }
+        syncOpenedMark(link)
+    }
+
+    /**
+     * Walk anchors in `root` and any open shadow trees under it. Closed roots
+     * stay unreachable, matching click interception.
+     * @param {ParentNode|Element|ShadowRoot|null|undefined} root
+     * @param {(link: Element) => void} visit
+     */
+    function forEachAnchor(root, visit) {
+        if (!root || typeof root.querySelectorAll !== "function") {
+            return
+        }
+        if (
+            root.nodeType === Node.ELEMENT_NODE &&
+            /** @type {Element} */ (root).matches?.("a[href]")
+        ) {
+            visit(/** @type {Element} */ (root))
+        }
+        root.querySelectorAll("a[href]").forEach(visit)
+        root.querySelectorAll("*").forEach((element) => {
+            if (element.shadowRoot) {
+                forEachAnchor(element.shadowRoot, visit)
+            }
+        })
     }
 
     function patchLinksUnder(root) {
@@ -200,6 +256,161 @@
             processLink(root)
         }
         root.querySelectorAll?.("a[href]").forEach(processLink)
+        if (state.markVisited && state.intercepting) {
+            forEachAnchor(root, syncOpenedMark)
+        }
+    }
+
+    /**
+     * Snapshot the inline values we are about to override so turning the
+     * feature off can put the site's own declarations back.
+     * @param {Element} link
+     */
+    function rememberInlineStyles(link) {
+        if (originalInlineStyles.has(link)) {
+            return
+        }
+        /** @type {Record<string, string>} */
+        const snapshot = {}
+        for (const prop of OPENED_STYLE_PROPS) {
+            snapshot[prop] = link.style.getPropertyValue(prop)
+            snapshot[`${prop}:priority`] = link.style.getPropertyPriority(prop)
+        }
+        originalInlineStyles.set(link, snapshot)
+    }
+
+    /**
+     * @param {Element} link
+     */
+    function restoreInlineStyles(link) {
+        const snapshot = originalInlineStyles.get(link)
+        if (!snapshot) {
+            for (const prop of OPENED_STYLE_PROPS) {
+                link.style.removeProperty(prop)
+            }
+            return
+        }
+        for (const prop of OPENED_STYLE_PROPS) {
+            const value = snapshot[prop]
+            if (value) {
+                link.style.setProperty(
+                    prop,
+                    value,
+                    snapshot[`${prop}:priority`] || ""
+                )
+            } else {
+                link.style.removeProperty(prop)
+            }
+        }
+        originalInlineStyles.delete(link)
+    }
+
+    /**
+     * Paint one recorded link. Colour always applies; underline, italic and
+     * bold stay off unless the user turned that compact toggle on, because
+     * those three change text width.
+     * @param {Element} link
+     */
+    function applyOpenedStyles(link) {
+        rememberInlineStyles(link)
+        link.setAttribute(OPENED_ATTR, "1")
+        link.style.setProperty("color", state.visitedColor, "important")
+        if (state.visitedStyle.bold) {
+            link.style.setProperty("font-weight", "700", "important")
+        } else {
+            restoreOneStyle(link, "font-weight")
+        }
+        if (state.visitedStyle.italic) {
+            link.style.setProperty("font-style", "italic", "important")
+        } else {
+            restoreOneStyle(link, "font-style")
+        }
+        if (state.visitedStyle.underline) {
+            link.style.setProperty("text-decoration-line", "underline", "important")
+        } else {
+            restoreOneStyle(link, "text-decoration-line")
+        }
+    }
+
+    /**
+     * @param {Element} link
+     * @param {string} prop
+     */
+    function restoreOneStyle(link, prop) {
+        const snapshot = originalInlineStyles.get(link)
+        const value = snapshot?.[prop]
+        if (value) {
+            link.style.setProperty(
+                prop,
+                value,
+                snapshot?.[`${prop}:priority`] || ""
+            )
+        } else {
+            link.style.removeProperty(prop)
+        }
+    }
+
+    /**
+     * @param {Element} link
+     */
+    function unmarkOpenedLink(link) {
+        if (!link.hasAttribute(OPENED_ATTR)) {
+            return
+        }
+        restoreInlineStyles(link)
+        link.removeAttribute(OPENED_ATTR)
+    }
+
+    /**
+     * @param {Element} link
+     */
+    function syncOpenedMark(link) {
+        if (!state.markVisited || !state.intercepting) {
+            unmarkOpenedLink(link)
+            return
+        }
+        const url = linkUrl(link)
+        if (url && state.openedLinks.has(url)) {
+            applyOpenedStyles(link)
+        } else {
+            unmarkOpenedLink(link)
+        }
+    }
+
+    function syncOpenedMarks() {
+        if (!document.documentElement) {
+            return
+        }
+        forEachAnchor(document, syncOpenedMark)
+    }
+
+    function clearOpenedMarks() {
+        if (!document.documentElement) {
+            return
+        }
+        forEachAnchor(document, unmarkOpenedLink)
+    }
+
+    /**
+     * Record a URL this extension just opened, then mark every matching link
+     * on this page. Other tabs pick the same URL up through storage.
+     * @param {string} url
+     */
+    function rememberOpenedLink(url) {
+        if (!state.markVisited || !url) {
+            return
+        }
+        const next = rememberOpenedUrl([...state.openedLinks], url)
+        state.openedLinks = new Set(next)
+        syncOpenedMarks()
+        if (!hasLiveRuntime()) {
+            return
+        }
+        chrome.storage.local
+            .set({ [STORAGE_KEY_OPENED_LINKS]: next })
+            .catch((error) => {
+                console.error("Error saving opened links:", error)
+            })
     }
 
     function removePatchedTargets() {
@@ -285,17 +496,48 @@
         }
     }
 
+    function startMarkObserver() {
+        const onReady = () => {
+            if (!state.intercepting || !state.markVisited) {
+                return
+            }
+            syncOpenedMarks()
+            startObserver()
+        }
+        if (document.body) {
+            onReady()
+        } else {
+            document.addEventListener("DOMContentLoaded", onReady, {
+                once: true,
+            })
+        }
+    }
+
     function teardownPatching() {
         stopObserver()
         removePatchedTargets()
     }
 
     function syncPatching() {
-        if (!state.intercepting || state.openInBackground) {
+        if (!state.intercepting) {
             teardownPatching()
+            stopObserver()
+            clearOpenedMarks()
             return
         }
-        startPatching()
+        if (state.openInBackground) {
+            removePatchedTargets()
+        } else {
+            startPatching()
+        }
+        if (state.markVisited) {
+            startMarkObserver()
+        } else {
+            clearOpenedMarks()
+            if (state.openInBackground) {
+                stopObserver()
+            }
+        }
     }
 
     function applyToPage() {
@@ -305,22 +547,53 @@
         syncPatching()
     }
 
+    function applyVisitedPrefs(result) {
+        state.markVisited = isMarkVisitedEnabled(result[STORAGE_KEY_MARK_VISITED])
+        state.visitedColor = normalizeVisitedColor(
+            result[STORAGE_KEY_VISITED_COLOR]
+        )
+        state.visitedStyle = readVisitedStyle(result)
+    }
+
     function applyStorage(result) {
         state.whitelist = Array.isArray(result.userWhitelist)
             ? result.userWhitelist
             : []
         state.openInBackground = !!result.openInBackground
+        applyVisitedPrefs(result)
+        state.openedLinks = new Set(
+            sanitizeOpenedLinks(result[STORAGE_KEY_OPENED_LINKS])
+        )
         applyToPage()
     }
 
-    chrome.storage.sync
-        .get(["userWhitelist", "openInBackground"])
-        .then(applyStorage)
+    Promise.all([
+        chrome.storage.sync.get([
+            "userWhitelist",
+            "openInBackground",
+            STORAGE_KEY_MARK_VISITED,
+            STORAGE_KEY_VISITED_COLOR,
+            STORAGE_KEY_VISITED_UNDERLINE,
+            STORAGE_KEY_VISITED_ITALIC,
+            STORAGE_KEY_VISITED_BOLD,
+        ]),
+        chrome.storage.local.get([STORAGE_KEY_OPENED_LINKS]),
+    ])
+        .then(([syncResult, localResult]) =>
+            applyStorage({ ...syncResult, ...localResult })
+        )
         .catch((error) => {
             console.error("Error loading intercept state:", error)
         })
 
     chrome.storage.onChanged.addListener((changes, area) => {
+        if (area === "local" && changes[STORAGE_KEY_OPENED_LINKS]) {
+            state.openedLinks = new Set(
+                sanitizeOpenedLinks(changes[STORAGE_KEY_OPENED_LINKS].newValue)
+            )
+            syncOpenedMarks()
+            return
+        }
         if (area !== "sync") {
             return
         }
@@ -331,7 +604,42 @@
         if (changes.openInBackground) {
             state.openInBackground = !!changes.openInBackground.newValue
         }
-        if (changes.userWhitelist || changes.openInBackground) {
+        if (
+            changes[STORAGE_KEY_MARK_VISITED] ||
+            changes[STORAGE_KEY_VISITED_COLOR] ||
+            changes[STORAGE_KEY_VISITED_UNDERLINE] ||
+            changes[STORAGE_KEY_VISITED_ITALIC] ||
+            changes[STORAGE_KEY_VISITED_BOLD]
+        ) {
+            applyVisitedPrefs({
+                [STORAGE_KEY_MARK_VISITED]: changes[STORAGE_KEY_MARK_VISITED]
+                    ? changes[STORAGE_KEY_MARK_VISITED].newValue
+                    : state.markVisited,
+                [STORAGE_KEY_VISITED_COLOR]: changes[STORAGE_KEY_VISITED_COLOR]
+                    ? changes[STORAGE_KEY_VISITED_COLOR].newValue
+                    : state.visitedColor,
+                [STORAGE_KEY_VISITED_UNDERLINE]: changes[
+                    STORAGE_KEY_VISITED_UNDERLINE
+                ]
+                    ? changes[STORAGE_KEY_VISITED_UNDERLINE].newValue
+                    : state.visitedStyle.underline,
+                [STORAGE_KEY_VISITED_ITALIC]: changes[STORAGE_KEY_VISITED_ITALIC]
+                    ? changes[STORAGE_KEY_VISITED_ITALIC].newValue
+                    : state.visitedStyle.italic,
+                [STORAGE_KEY_VISITED_BOLD]: changes[STORAGE_KEY_VISITED_BOLD]
+                    ? changes[STORAGE_KEY_VISITED_BOLD].newValue
+                    : state.visitedStyle.bold,
+            })
+        }
+        if (
+            changes.userWhitelist ||
+            changes.openInBackground ||
+            changes[STORAGE_KEY_MARK_VISITED] ||
+            changes[STORAGE_KEY_VISITED_COLOR] ||
+            changes[STORAGE_KEY_VISITED_UNDERLINE] ||
+            changes[STORAGE_KEY_VISITED_ITALIC] ||
+            changes[STORAGE_KEY_VISITED_BOLD]
+        ) {
             applyToPage()
         }
     })

@@ -17,6 +17,9 @@
     const policyReady = import(chrome.runtime.getURL("link-policy.js"))
     /** @type {typeof import("./link-policy.js") | null} */
     let policy = null
+    const visitedReady = import(chrome.runtime.getURL("visited-links.js"))
+    /** @type {typeof import("./visited-links.js") | null} */
+    let visited = null
 
     /**
      * @returns {Promise<typeof import("./link-policy.js")>}
@@ -26,6 +29,16 @@
             policy = await policyReady
         }
         return policy
+    }
+
+    /**
+     * @returns {Promise<typeof import("./visited-links.js")>}
+     */
+    async function getVisited() {
+        if (!visited) {
+            visited = await visitedReady
+        }
+        return visited
     }
 
     let currentTheme = "auto"
@@ -146,6 +159,85 @@
         }
     }
 
+    async function getVisitedLinkPreferences() {
+        const api = await getVisited()
+        try {
+            const result = await chrome.storage.sync.get([
+                api.STORAGE_KEY_MARK_VISITED,
+                api.STORAGE_KEY_VISITED_COLOR,
+                api.STORAGE_KEY_VISITED_UNDERLINE,
+                api.STORAGE_KEY_VISITED_ITALIC,
+                api.STORAGE_KEY_VISITED_BOLD,
+            ])
+            return {
+                enabled: api.isMarkVisitedEnabled(
+                    result[api.STORAGE_KEY_MARK_VISITED]
+                ),
+                color: api.normalizeVisitedColor(
+                    result[api.STORAGE_KEY_VISITED_COLOR]
+                ),
+                style: api.readVisitedStyle(result),
+            }
+        } catch (error) {
+            console.error("Error getting visited-link preferences:", error)
+            return {
+                enabled: false,
+                color: api.DEFAULT_VISITED_COLOR,
+                style: { underline: false, italic: false, bold: false },
+            }
+        }
+    }
+
+    /**
+     * @param {Record<string, unknown>} updates
+     */
+    async function setVisitedLinkPreferences(updates) {
+        try {
+            await chrome.storage.sync.set(updates)
+        } catch (error) {
+            console.error("Error saving visited-link preferences:", error)
+        }
+    }
+
+    function setVisitedOptionsVisible(enabled) {
+        const panel = document.getElementById("visitedLinkOptions")
+        if (enabled) {
+            panel.removeAttribute("hidden")
+        } else {
+            panel.setAttribute("hidden", "")
+        }
+    }
+
+    function applyVisitedPreview() {
+        const preview = document.getElementById("visitedLinkPreview")
+        const color = document.getElementById("visitedLinkColor").value
+        const underline =
+            document
+                .getElementById("visitedLinkUnderlineToggle")
+                .getAttribute("aria-pressed") === "true"
+        const italic =
+            document
+                .getElementById("visitedLinkItalicToggle")
+                .getAttribute("aria-pressed") === "true"
+        const bold =
+            document
+                .getElementById("visitedLinkBoldToggle")
+                .getAttribute("aria-pressed") === "true"
+
+        preview.style.color = color
+        preview.style.fontWeight = bold ? "700" : ""
+        preview.style.fontStyle = italic ? "italic" : ""
+        preview.style.textDecorationLine = underline ? "underline" : "none"
+    }
+
+    /**
+     * @param {HTMLElement} button
+     * @param {boolean} pressed
+     */
+    function setStyleToggle(button, pressed) {
+        button.setAttribute("aria-pressed", pressed ? "true" : "false")
+    }
+
 
     /**
      * Get text by language
@@ -197,6 +289,46 @@
         openInBackgroundToggle.closest(".toggle-switch").title = getText(
             "openInBackgroundLabel"
         )
+        document.getElementById("markVisitedLinksLabel").textContent =
+            getText("markVisitedLinksLabel")
+        document.getElementById("markVisitedLinksDesc").textContent =
+            getText("markVisitedLinksDesc")
+        const markVisitedLinksToggle = document.getElementById(
+            "markVisitedLinksToggle"
+        )
+        markVisitedLinksToggle.setAttribute(
+            "aria-label",
+            getText("markVisitedLinksLabel")
+        )
+        markVisitedLinksToggle.closest(".toggle-switch").title = getText(
+            "markVisitedLinksLabel"
+        )
+        document.getElementById("visitedLinkPreview").textContent = getText(
+            "visitedLinkPreviewText"
+        )
+        document.getElementById("visitedLinkColorLabel").textContent =
+            getText("visitedLinkColorLabel")
+        document.getElementById("visitedLinkColor").setAttribute(
+            "aria-label",
+            getText("visitedLinkColorLabel")
+        )
+        const underlineToggle = document.getElementById(
+            "visitedLinkUnderlineToggle"
+        )
+        underlineToggle.title = getText("visitedLinkUnderlineLabel")
+        underlineToggle.setAttribute(
+            "aria-label",
+            getText("visitedLinkUnderlineLabel")
+        )
+        const italicToggle = document.getElementById("visitedLinkItalicToggle")
+        italicToggle.title = getText("visitedLinkItalicLabel")
+        italicToggle.setAttribute(
+            "aria-label",
+            getText("visitedLinkItalicLabel")
+        )
+        const boldToggle = document.getElementById("visitedLinkBoldToggle")
+        boldToggle.title = getText("visitedLinkBoldLabel")
+        boldToggle.setAttribute("aria-label", getText("visitedLinkBoldLabel"))
         document.getElementById("updatesHeading").textContent =
             getText("updatesHeading")
         document.getElementById("updateNoticesLabel").textContent =
@@ -615,6 +747,78 @@
                     openInBackgroundToggle.checked
                 )
             })
+
+            const visitedPrefs = await getVisitedLinkPreferences()
+            const visitedApi = await getVisited()
+            const markVisitedToggle = document.getElementById(
+                "markVisitedLinksToggle"
+            )
+            const visitedColorInput = document.getElementById("visitedLinkColor")
+            const visitedUnderlineToggle = document.getElementById(
+                "visitedLinkUnderlineToggle"
+            )
+            const visitedItalicToggle = document.getElementById(
+                "visitedLinkItalicToggle"
+            )
+            const visitedBoldToggle = document.getElementById(
+                "visitedLinkBoldToggle"
+            )
+            markVisitedToggle.checked = visitedPrefs.enabled
+            visitedColorInput.value = visitedPrefs.color
+            setStyleToggle(
+                visitedUnderlineToggle,
+                visitedPrefs.style.underline
+            )
+            setStyleToggle(visitedItalicToggle, visitedPrefs.style.italic)
+            setStyleToggle(visitedBoldToggle, visitedPrefs.style.bold)
+            setVisitedOptionsVisible(visitedPrefs.enabled)
+            applyVisitedPreview()
+
+            markVisitedToggle.addEventListener("change", async () => {
+                setVisitedOptionsVisible(markVisitedToggle.checked)
+                await setVisitedLinkPreferences({
+                    [visitedApi.STORAGE_KEY_MARK_VISITED]:
+                        markVisitedToggle.checked,
+                })
+            })
+            visitedColorInput.addEventListener("input", async () => {
+                applyVisitedPreview()
+                await setVisitedLinkPreferences({
+                    [visitedApi.STORAGE_KEY_VISITED_COLOR]:
+                        visitedApi.normalizeVisitedColor(
+                            visitedColorInput.value
+                        ),
+                })
+            })
+            /**
+             * @param {HTMLElement} button
+             * @param {string} key
+             */
+            function bindStyleToggle(button, key) {
+                button.addEventListener("click", async () => {
+                    const next = button.getAttribute("aria-pressed") !== "true"
+                    setStyleToggle(button, next)
+                    applyVisitedPreview()
+                    await setVisitedLinkPreferences({ [key]: next })
+                })
+            }
+            bindStyleToggle(
+                visitedUnderlineToggle,
+                visitedApi.STORAGE_KEY_VISITED_UNDERLINE
+            )
+            bindStyleToggle(
+                visitedItalicToggle,
+                visitedApi.STORAGE_KEY_VISITED_ITALIC
+            )
+            bindStyleToggle(
+                visitedBoldToggle,
+                visitedApi.STORAGE_KEY_VISITED_BOLD
+            )
+            document
+                .getElementById("visitedLinkPreview")
+                .addEventListener("click", (event) => {
+                    event.preventDefault()
+                })
 
             const updateNoticeToggle = document.getElementById(
                 "updateNoticeToggle"

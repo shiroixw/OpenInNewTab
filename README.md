@@ -89,11 +89,12 @@ Choose your preferred version:
 
 -   **Best for**: Production use, better performance, native browser integration in Chrome, Edge and other Chromium browsers
 -   **Install from**: [Chrome Web Store](https://chromewebstore.google.com/detail/open-in-new-tab/dncofijfkmdpjpidepjjicpmojdecgoo) | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/gjknapeebejebkihdfdckdpngejfpoao) | [Manual install](extension/README.md#installation) ([中文](extension/README.zh-CN.md#安装))
--   **Features**: Popup interface, auto-updates, Web Store distribution
+-   **Features**: Popup interface, auto-updates, Web Store distribution, optional opened-link marking
 
 ## Features
 
 -   **Whitelist mode**: only the domains you add are affected, for better control and performance
+-   **Mark opened links** (optional, off by default): recolours links the extension opened, with a colour picker and optional underline, italic, and bold
 -   **Dynamic content**: handles links that already exist and links added later
 -   **Safe by default**: rewritten links get `rel="noopener noreferrer"`
 -   **Lightweight**: DOM monitoring is batched, so the page stays responsive

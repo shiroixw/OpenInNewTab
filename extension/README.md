@@ -43,6 +43,7 @@ You can also manually add domains by typing them in the input field (e.g., `stac
 -   **Modern UI**: Clean, responsive design with smooth animations and hover effects
 -   **Internationalization**: Automatic language detection (English / 简体中文 / 繁體中文 / 日本語 / 한국어 / Русский) based on browser settings
 -   **Open in background** (optional): New tabs open without stealing focus from the current page
+-   **Mark opened links** (optional, off by default): Recolours links this extension opened, with a colour picker and optional underline, italic, and bold. Only links opened after the option is turned on are marked
 -   **Onboarding**: A welcome page opens on first install to explain whitelist mode and guide first-time setup
 -   **Update notes**: A release that changes how the extension behaves says so in one dismissible line at the bottom of the popup (`v1.8.0 · …` plus a link to the full release notes), out of the way of the whitelist. Silent releases stay silent, nothing is opened automatically, and `Settings → Updates` turns the notes off
 
@@ -95,6 +96,10 @@ The extension comes with an empty default whitelist. Users can add domains throu
 ### Open in background
 
 In the popup **Settings** (gear icon) or on the **Options** page, enable **Open in background**. On whitelisted sites, ordinary left-clicks on links open a new tab without switching focus. Modifier clicks (Ctrl/Cmd/Shift) and middle-click are not intercepted.
+
+### Mark opened links
+
+On the **Options** page, under **Link behavior**, enable **Mark opened links**. The switch is off by default. When it is on, links this extension opened take the chosen colour (default `#8B008B`). Underline, italic, and bold stay off unless you turn them on. The list of opened URLs is stored locally, capped at 2000, and is not taken from browser history. Turning the option off restores the site's original link styles immediately; turning it back on shows the URLs recorded while it was previously enabled.
 
 ### Update notes
 
