@@ -11,7 +11,11 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..")
  * keeps `checkJs` off on purpose, so deleting a pragma would silently drop
  * coverage to zero while `lint:tsc` stayed green — this list is the guard.
  */
-const OPTED_IN = ["shared/i18n.js", "extension/link-policy.js"]
+const OPTED_IN = [
+    "shared/i18n.js",
+    "extension/link-policy.js",
+    "extension/visited-links.js",
+]
 
 /**
  * Files emitted by `scripts/sync-locales.mjs`. They are byte-for-byte copies

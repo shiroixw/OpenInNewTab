@@ -134,6 +134,105 @@
                             </label>
                         </div>
 
+                        <div class="divider"></div>
+
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <div class="setting-copy">
+                                    <label
+                                        class="setting-title"
+                                        id="markVisitedLinksLabel"
+                                        >Mark opened links</label
+                                    >
+                                    <span class="setting-hint">
+                                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="10" />
+                                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                                            <path d="M12 17h.01" />
+                                        </svg>
+                                        <span
+                                            class="setting-hint-tooltip"
+                                            role="tooltip"
+                                            id="markVisitedLinksDesc"
+                                            >Recolor links this extension opened
+                                            after the option is turned on</span
+                                        >
+                                    </span>
+                                </div>
+                            </div>
+                            <label class="toggle-switch" title="Mark opened links">
+                                <input
+                                    type="checkbox"
+                                    id="markVisitedLinksToggle"
+                                    aria-label="Mark opened links"
+                                    aria-describedby="markVisitedLinksDesc"
+                                />
+                                <span
+                                    class="toggle-slider"
+                                    aria-hidden="true"
+                                ></span>
+                            </label>
+                        </div>
+
+                        <div
+                            id="visitedLinkOptions"
+                            class="visited-link-options"
+                            hidden
+                        >
+                            <div class="visited-link-preview-row">
+                                <a
+                                    id="visitedLinkPreview"
+                                    class="visited-link-preview"
+                                    href="#visited-link-preview"
+                                    >Sample link</a
+                                >
+                                <div class="visited-link-controls">
+                                    <label
+                                        class="visited-link-color"
+                                        for="visitedLinkColor"
+                                    >
+                                        <span id="visitedLinkColorLabel"
+                                            >Color</span
+                                        >
+                                        <input
+                                            type="color"
+                                            id="visitedLinkColor"
+                                            value="#8B008B"
+                                        />
+                                    </label>
+                                    <div
+                                        class="visited-style-toggles"
+                                        role="group"
+                                    >
+                                        <button
+                                            type="button"
+                                            class="visited-style-btn"
+                                            id="visitedLinkUnderlineToggle"
+                                            aria-pressed="false"
+                                        >
+                                            U
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="visited-style-btn is-italic"
+                                            id="visitedLinkItalicToggle"
+                                            aria-pressed="false"
+                                        >
+                                            I
+                                        </button>
+                                        <button
+                                            type="button"
+                                            class="visited-style-btn is-bold"
+                                            id="visitedLinkBoldToggle"
+                                            aria-pressed="false"
+                                        >
+                                            B
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </section>
 

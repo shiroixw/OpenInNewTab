@@ -16,6 +16,14 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ### [Unreleased]
 
+#### Added
+- **Mark opened links** (options page, off by default). Intercepted clicks
+  often leave the source page without the browser's own visited colour, so the
+  extension can recolour links it opened itself. The options page shows a live
+  preview, a colour picker (default `#8B008B`), and optional underline, italic,
+  and bold. Only URLs opened while the option is on are stored, locally, up to
+  2000. Already open tabs update without a reload.
+
 ### [1.10.0] — 2026-12-28
 
 #### Added

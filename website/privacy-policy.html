@@ -163,7 +163,7 @@
 
                     <p style="text-align: center; color: var(--color-text-tertiary); margin-bottom: 3rem;">
                         <strong data-i18n="privacyLastUpdated">Last updated:</strong>
-                        <span data-i18n="privacyLastUpdatedDate">August 24, 2026</span>
+                        <span data-i18n="privacyLastUpdatedDate">December 29, 2026</span>
                     </p>
 
                     <p data-i18n="privacyScope">
@@ -180,16 +180,26 @@
                     <div class="policy-section">
                         <h2 data-i18n="privacySyncStorageTitle">Sync Storage</h2>
                         <p data-i18n="privacySyncStorageDesc1">
-                            The extension stores these four fields in your browser's sync storage (chrome.storage.sync):
+                            The extension stores these fields in your browser's sync storage (chrome.storage.sync):
                         </p>
                         <ul>
                             <li data-i18n="privacySyncStorageItem1">userWhitelist — your whitelist of domain names</li>
                             <li data-i18n="privacySyncStorageItem2">openInBackground — whether new tabs open in the background</li>
                             <li data-i18n="privacySyncStorageItem3">userTheme — your theme preference (light, dark, or auto)</li>
                             <li data-i18n="privacySyncStorageItem4">userLanguage — your language preference</li>
+                            <li data-i18n="privacySyncStorageItem5">markVisitedLinks — whether opened links are marked (off by default)</li>
+                            <li data-i18n="privacySyncStorageItem6">visitedLinkColor — the colour used for marked links</li>
+                            <li data-i18n="privacySyncStorageItem7">visitedLinkUnderline / visitedLinkItalic / visitedLinkBold — optional styles for marked links</li>
                         </ul>
                         <p data-i18n="privacySyncStorageDesc2">
                             This data stays in your browser's storage. When you're signed in to your browser, it may synchronize this data across your signed-in browsers. We do not have access to this data.
+                        </p>
+                    </div>
+
+                    <div class="policy-section">
+                        <h2 data-i18n="privacyLocalStorageTitle">Local Storage</h2>
+                        <p data-i18n="privacyLocalStorageDesc">
+                            When Mark opened links is on, the extension keeps up to 2000 URLs it opened itself in chrome.storage.local under openedLinks. The list stays on this device, is not read from browser history, and is not sent to any server.
                         </p>
                     </div>
 
@@ -198,7 +208,7 @@
                         <ul>
                             <li>
                                 <strong>storage</strong>:
-                                <span data-i18n="privacyPermStorage">Used to save the four fields listed above via chrome.storage.sync</span>
+                                <span data-i18n="privacyPermStorage">Used to save the fields listed above via chrome.storage.sync and chrome.storage.local</span>
                             </li>
                             <li>
                                 <strong>activeTab</strong>:

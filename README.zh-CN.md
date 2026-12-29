@@ -83,11 +83,12 @@
 
 -   **适合场景**：生产环境使用、更好的性能、在 Chrome、Edge 及其他 Chromium 浏览器中的原生集成
 -   **安装方式**：[Chrome Web Store](https://chromewebstore.google.com/detail/open-in-new-tab/dncofijfkmdpjpidepjjicpmojdecgoo) | [Microsoft Edge 加载项](https://microsoftedge.microsoft.com/addons/detail/gjknapeebejebkihdfdckdpngejfpoao) | [手动安装](extension/README.zh-CN.md#安装) ([English](extension/README.md#installation))
--   **功能特性**：弹窗界面、自动更新、Web Store 分发
+-   **功能特性**：弹窗界面、自动更新、Web Store 分发、可选的已打开链接标记
 
 ## 功能特性
 
 -   **白名单模式**：只影响您添加的域名，控制更精确、性能更好
+-   **标记已打开的链接**（可选，默认关闭）：为本扩展打开过的链接着色，可改颜色，也可加下划线、斜体或粗体
 -   **动态内容**：既处理已有链接，也处理后来插入的链接
 -   **默认安全**：改写过的链接会带上 `rel="noopener noreferrer"`
 -   **轻量**：DOM 监控按批处理，页面不会卡顿

@@ -23,7 +23,7 @@
 
     "web_accessible_resources": [
         {
-            "resources": ["link-policy.js"],
+            "resources": ["link-policy.js", "visited-links.js"],
             "matches": ["*://*/*"]
         }
     ],
